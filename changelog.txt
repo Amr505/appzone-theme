@@ -1,0 +1,109 @@
+# Change Log
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](http://keepachangelog.com/)
+and this project adheres to [Semantic Versioning](http://semver.org/).
+
+## 2026-06-28 - v2.7.8
+### Fixed
+- Fix automatic updater failing with "A valid URL was not provided" by using wp_remote_get instead of wp_safe_remote_get
+- Fix URL parsing bug that corrupted the base64 download token when appending query parameters in HttpRequest
+
+### IMPORTANT
+- This update must be installed **manually**. The automatic updater in previous versions will fail to download this zip file due to a URL query parameter corruption issue.
+
+## 2026-06-28 - v2.7.7
+### Fixed
+- Fix theme activation failing silently by correctly mapping API JSON errors to the UI under the activation key field
+- Fix API error messages (like missing license) not displaying when checking for theme updates
+- Fix the latest version in the theme settings not syncing if the API returns a version equal to the currently installed version
+
+## 2026-06-28 - v2.7.6
+### Fixed
+- Fix theme updater failing to find the latest version because API parameters (PHP version and serial key) were being stripped from GET requests
+- Fix critical bug where clicking "Check for updates" would delete all existing theme backups
+- Improve HTTP request debugging output
+
+## 2026-06-27 - v2.7.5
+### Fixed
+- Fix duplicate page_view events on homepage caused by race condition in lazy script loading
+- Fix Google Analytics tracking ID (G-XXXXX) not working when added from theme settings
+- Fix analytics not loading when lazy scripts option is disabled
+- Fix preconnect link using full URL instead of origin domain
+- Fix custom footer codes not rendering due to wrong option key check
+
+## 2024-05-14
+### Fixed
+### Added
+
+## 2024-05-14
+### Fixed
+- Fix random order of posts
+- Fix related posts options 
+- Fix option to disable header & footer ad on post page
+### Added
+- Add new option to disable counter on the download page
+- Add new option to customize the description displayed on the download page
+- Add new feature to sponsor an app
+- Add new option to add notes on download page
+
+## 2020-05-28
+### Fixed
+- Ads responsivity
+- Some css bugs
+- View software before been published
+### Added
+- Add new schemas type 'TechArticle' and 'FAQPage'
+- Add new options concerns schemas. Now you can enable or disable the schema provided by the theme also you can choose between the available schemas
+- Add new box to add FAQ and can be disabled and enabled from theme setting
+- Add a new option to add screenshots of an application
+- Add new option to enable or disable comments section
+- Add new option to choose the position of download button in sofware page
+- Add new feature to upload and host files
+- Add option to disable ads in a specific page
+- Add tags block
+- Add new download button to top of page
+
+### Fixed
+- Fix icons of list in post page
+
+## 2020-02-10
+### Fixed
+- Ads responsivity
+- Some css bugs
+- View software before been published
+### Added
+- New ad unit that can be injected automatically after a number of paragraphs
+
+## 2020-01-24
+### Added
+- Now you can rate a software before publish it
+- Add alignement to text in editor box alert
+- To top button 
+- Control title of softwares in category page
+- Add new option to show links after timer finished
+
+### Fixed
+- Fix small bugs
+
+## 2019-12-21
+### Modified
+- New mobile menu style
+### Fixed
+- Fix small bugs
+
+## 2019-11-03
+### Added
+- Fix alert box shortcode
+### Fixed
+- Fix alert box shortcode
+
+## 2019-10-30
+### Fixed
+- Fix some bugs in widgets 
+- Fix some bugs in page builder 
+
+## 2019-10-29
+### Fixed
+- Fix category option in page builder not showing 
+- Fix slug post and quick edit elements not updated after change

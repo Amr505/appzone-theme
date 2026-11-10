@@ -1,0 +1,4603 @@
+# WordPress Blank Pot
+# Copyright (C) 2014 ...
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Baramij 1.0\n"
+"Report-Msgid-Bugs-To: Translator Name <translations@example.com>\n"
+"POT-Creation-Date: 2023-06-13 22:02+0000\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: zouazou_2007@hotmail.com\n"
+"Language: ar_MA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Textdomain-Support: yesX-Generator: Poedit 1.6.4\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;esc_html_e;esc_html_x:1,2c;esc_html__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_attr__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;"
+"_x:1,2c;_n:1,2;_n_noop:1,2;__ngettext:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Generator: Poedit 3.3.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: app/admin/app.php:61
+msgid "A new update available for "
+msgstr "تحديث متوفر لــ"
+
+#: app/admin/app.php:61
+msgid "Please visit your account to download latest version. "
+msgstr "المرجو زيارة حسابك لتحميل آخر تحديث"
+
+#: app/admin/app.php:61
+msgid "What's new in this release?"
+msgstr "ما الجديد في هذا التحديث؟"
+
+#: app/admin/app.php:126
+msgid "You need to update your PHP version to run "
+msgstr "تحتاج إلى تحديث نسخة الـــ PHP من أجل تشغيل "
+
+#: app/admin/app.php:127
+msgid "Actual version is:"
+msgstr "النسخة الحالية هي:"
+
+#: app/admin/app.php:127
+msgid "required is"
+msgstr "والنسخة المطلوبة هي"
+
+#: app/admin/app.php:130
+msgid "You need to install <strong>ionCube Loader</strong> extension to run "
+msgstr "تحتاج إلى تثبيت إضافة <strong>ionCube Loader</strong> من أجل تشغيل "
+
+#: app/admin/app.php:163
+msgid "SoftDown Dashboard"
+msgstr "لوحة تحكم القالب"
+
+#: app/admin/app.php:172 app/admin/dashboard/Panels/AdminPanel.php:49
+#: app/admin/dashboard/Panels/AdminPanel.php:53
+msgid "Theme settings"
+msgstr "إعدادات القالب"
+
+#: app/admin/app.php:181 app/admin/dashboard/Panels/AdminPanel.php:66
+msgid "Migrate settings"
+msgstr "تصدير الإعدادات"
+
+#: app/admin/app.php:190 app/admin/dashboard/Panels/AdminPanel.php:79
+msgid "Google Play"
+msgstr "جوجل"
+
+#: app/admin/app.php:199 app/admin/dashboard/Panels/AdminPanel.php:88
+#: app/admin/dashboard/Panels/AdminPanel.php:92
+msgid "About"
+msgstr "عن القالب"
+
+#: app/admin/app.php:213
+msgid "Views"
+msgstr "المشاهدات"
+
+#: app/admin/app.php:264 app/shortcodes/ShortcodeManager.php:76
+#: app/translations/shortcodes.php:3
+msgid "QALAB.DEV"
+msgstr "QALAB.DEV"
+
+#: app/admin/app.php:265 app/admin/dashboard/Blocks/CategoryBlock.php:57
+#: app/translations/shortcodes.php:4 app/widgets/category-widget.php:112
+msgid "Box"
+msgstr "مربع"
+
+#: app/admin/app.php:266 app/translations/shortcodes.php:5
+msgid "Add post"
+msgstr "إضافة مقال"
+
+#: app/admin/app.php:267 app/translations/shortcodes.php:6
+#: app/widgets/footer-widget.php:76
+msgid "Post type"
+msgstr "نوع المقال"
+
+#: app/admin/app.php:268 app/translations/shortcodes.php:7
+msgid "Post ID"
+msgstr "معرف المقال"
+
+#: app/admin/app.php:269 app/translations/shortcodes.php:8
+msgid "Style:"
+msgstr "المظهر:"
+
+#: app/admin/app.php:270 app/translations/shortcodes.php:9
+msgid "Shadow"
+msgstr "الظل"
+
+#: app/admin/app.php:271 app/translations/shortcodes.php:10
+msgid "Info"
+msgstr "معلومات"
+
+#: app/admin/app.php:272 app/translations/shortcodes.php:11
+msgid "Success"
+msgstr "نجاح"
+
+#: app/admin/app.php:273 app/translations/shortcodes.php:12
+msgid "Warning"
+msgstr "تحدير"
+
+#: app/admin/app.php:274 app/translations/shortcodes.php:13
+msgid "Error"
+msgstr "خطأ"
+
+#: app/admin/app.php:275 app/admin/dashboard/Metaboxes/SoftwareMetabox.php:266
+#: app/admin/dashboard/Panels/AdminPanel.php:1133
+#: app/admin/dashboard/Panels/AdminPanel.php:1260 app/functions/setup.php:355
+#: app/functions/translations.php:132 app/translations/shortcodes.php:14
+#: app/views/blocks/partials/button.php:5 app/views/common/breadcrumbs.php:39
+#: single-software.php:90
+msgid "Download"
+msgstr "تحميل"
+
+#: app/admin/app.php:276 app/translations/shortcodes.php:15
+msgid "Note"
+msgstr "ملاحظة"
+
+#: app/admin/app.php:277 app/admin/dashboard/Blocks/PostBlock.php:156
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:176
+#: app/admin/dashboard/Panels/AdminPanel.php:363
+#: app/admin/dashboard/Panels/AdminPanel.php:3008
+#: app/admin/dashboard/Panels/AdminPanel.php:3232
+#: app/admin/dashboard/Panels/AdminPanel.php:3872
+#: app/admin/dashboard/Panels/AdminPanel.php:3906
+#: app/admin/dashboard/Panels/AdminPanel.php:3973
+#: app/admin/dashboard/Panels/AdminPanel.php:4012
+#: app/admin/dashboard/Panels/AdminPanel.php:4133
+#: app/admin/dashboard/Panels/AdminPanel.php:4389
+#: app/admin/dashboard/Panels/AdminPanel.php:4423
+#: app/admin/dashboard/Panels/AdminPanel.php:4490
+#: app/admin/dashboard/Panels/AdminPanel.php:4529
+#: app/admin/dashboard/Panels/AdminPanel.php:4651
+#: app/admin/dashboard/Panels/AdminPanel.php:5017
+#: app/admin/dashboard/Panels/AdminPanel.php:5092
+#: app/admin/dashboard/Panels/AdminPanel.php:5181
+#: app/translations/shortcodes.php:16
+msgid "Right"
+msgstr "يمين"
+
+#: app/admin/app.php:278 app/admin/dashboard/Blocks/PostBlock.php:164
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:184
+#: app/admin/dashboard/Panels/AdminPanel.php:367
+#: app/admin/dashboard/Panels/AdminPanel.php:3012
+#: app/admin/dashboard/Panels/AdminPanel.php:4137
+#: app/admin/dashboard/Panels/AdminPanel.php:4655
+#: app/admin/dashboard/Panels/AdminPanel.php:5021
+#: app/admin/dashboard/Panels/AdminPanel.php:5096
+#: app/admin/dashboard/Panels/AdminPanel.php:5185
+#: app/translations/shortcodes.php:17
+msgid "Left"
+msgstr "يسار"
+
+#: app/admin/app.php:279 app/admin/dashboard/Blocks/PostBlock.php:160
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:180
+#: app/admin/dashboard/Panels/AdminPanel.php:3004
+#: app/admin/dashboard/Panels/AdminPanel.php:3022
+#: app/admin/dashboard/Panels/AdminPanel.php:3228
+#: app/admin/dashboard/Panels/AdminPanel.php:3868
+#: app/admin/dashboard/Panels/AdminPanel.php:3902
+#: app/admin/dashboard/Panels/AdminPanel.php:3969
+#: app/admin/dashboard/Panels/AdminPanel.php:4008
+#: app/admin/dashboard/Panels/AdminPanel.php:4129
+#: app/admin/dashboard/Panels/AdminPanel.php:4147
+#: app/admin/dashboard/Panels/AdminPanel.php:4385
+#: app/admin/dashboard/Panels/AdminPanel.php:4419
+#: app/admin/dashboard/Panels/AdminPanel.php:4486
+#: app/admin/dashboard/Panels/AdminPanel.php:4525
+#: app/admin/dashboard/Panels/AdminPanel.php:4647
+#: app/admin/dashboard/Panels/AdminPanel.php:4665
+#: app/admin/dashboard/Panels/AdminPanel.php:5013
+#: app/admin/dashboard/Panels/AdminPanel.php:5031
+#: app/admin/dashboard/Panels/AdminPanel.php:5088
+#: app/admin/dashboard/Panels/AdminPanel.php:5177
+#: app/translations/shortcodes.php:18
+msgid "Center"
+msgstr "وسط"
+
+#: app/admin/app.php:280 app/translations/shortcodes.php:19
+msgid "Width:"
+msgstr "الطول:"
+
+#: app/admin/app.php:281 app/translations/shortcodes.php:20
+msgid "Content:"
+msgstr "المحتوى"
+
+#: app/admin/app.php:282 app/admin/app.php:301
+#: app/translations/shortcodes.php:21 app/translations/shortcodes.php:40
+msgid "Button"
+msgstr "زر"
+
+#: app/admin/app.php:283 app/translations/shortcodes.php:22
+msgid "Color:"
+msgstr "اللون:"
+
+#: app/admin/app.php:284 app/translations/shortcodes.php:23
+msgid "Link:"
+msgstr "الرابط:"
+
+#: app/admin/app.php:285 app/translations/shortcodes.php:24
+msgid "Text:"
+msgstr "النص:"
+
+#: app/admin/app.php:286 app/translations/shortcodes.php:25
+msgid "Icon:"
+msgstr "الأيقونة:"
+
+#: app/admin/app.php:287 app/translations/shortcodes.php:26
+msgid "Vertical"
+msgstr "عمودي "
+
+#: app/admin/app.php:288 app/translations/shortcodes.php:27
+msgid "Horizontal"
+msgstr "أفقي"
+
+#: app/admin/app.php:289 app/translations/shortcodes.php:28
+msgid "Opened"
+msgstr ""
+
+#: app/admin/app.php:290 app/translations/shortcodes.php:29
+msgid "Closed"
+msgstr ""
+
+#: app/admin/app.php:291 app/translations/shortcodes.php:30
+msgid "South"
+msgstr ""
+
+#: app/admin/app.php:292 app/translations/shortcodes.php:31
+msgid "Lists"
+msgstr ""
+
+#: app/admin/app.php:293 app/translations/shortcodes.php:32
+msgid "Star"
+msgstr "نجمة"
+
+#: app/admin/app.php:294 app/translations/shortcodes.php:33
+msgid "Check"
+msgstr ""
+
+#: app/admin/app.php:295 app/shortcodes/ShortcodeManager.php:463
+#: app/translations/shortcodes.php:34
+msgid "Cons"
+msgstr ""
+
+#: app/admin/app.php:296 app/admin/dashboard/Metaboxes/PostMetabox.php:132
+#: app/admin/dashboard/Panels/AdminPanel.php:205
+#: app/admin/dashboard/Panels/AdminPanel.php:449
+#: app/admin/dashboard/Panels/AdminPanel.php:569
+#: app/admin/dashboard/Panels/AdminPanel.php:1439
+#: app/admin/dashboard/Panels/AdminPanel.php:1785
+#: app/admin/dashboard/Panels/AdminPanel.php:1916
+#: app/admin/dashboard/Panels/AdminPanel.php:2015
+#: app/admin/dashboard/Panels/AdminPanel.php:2107
+#: app/admin/dashboard/Panels/AdminPanel.php:2208
+#: app/admin/dashboard/Panels/AdminPanel.php:2307
+#: app/admin/dashboard/Panels/AdminPanel.php:2401
+#: app/admin/dashboard/Panels/AdminPanel.php:2465
+#: app/admin/dashboard/Panels/AdminPanel.php:2500
+#: app/admin/dashboard/Panels/AdminPanel.php:2662
+#: app/shortcodes/ShortcodeManager.php:516 app/translations/shortcodes.php:35
+msgid "Ads"
+msgstr "إعلانات"
+
+#: app/admin/app.php:297 app/translations/shortcodes.php:36
+msgid "Ads Shortcode 1"
+msgstr ""
+
+#: app/admin/app.php:298 app/translations/shortcodes.php:37
+msgid "Ads Shortcode 2"
+msgstr ""
+
+#: app/admin/app.php:299 app/translations/shortcodes.php:38
+msgid "Ads Shortcode 3"
+msgstr ""
+
+#: app/admin/app.php:300 app/translations/shortcodes.php:39
+msgid "Add content here"
+msgstr ""
+
+#: app/admin/app.php:302 app/admin/dashboard/Panels/AdminPanel.php:2920
+#: app/admin/dashboard/Panels/AdminPanel.php:4045
+#: app/admin/dashboard/Panels/AdminPanel.php:4562
+#: app/admin/dashboard/Panels/AdminPanel.php:4929
+#: app/translations/shortcodes.php:41
+msgid "Color"
+msgstr "اللون"
+
+#: app/admin/app.php:303 app/translations/shortcodes.php:42
+msgid "Red"
+msgstr "أحمر"
+
+#: app/admin/app.php:304 app/translations/shortcodes.php:43
+msgid "Orange"
+msgstr "برتقالي"
+
+#: app/admin/app.php:305 app/translations/shortcodes.php:44
+msgid "Blue"
+msgstr "أزرق"
+
+#: app/admin/app.php:306 app/translations/shortcodes.php:45
+msgid "Green"
+msgstr "أخضر"
+
+#: app/admin/app.php:307 app/translations/shortcodes.php:46
+msgid "Black"
+msgstr "اسود"
+
+#: app/admin/app.php:308 app/translations/shortcodes.php:47
+msgid "Gray"
+msgstr "رمادي"
+
+#: app/admin/app.php:309 app/translations/shortcodes.php:48
+msgid "White"
+msgstr "أبيض"
+
+#: app/admin/app.php:310 app/translations/shortcodes.php:49
+msgid "Pink"
+msgstr "زهري"
+
+#: app/admin/app.php:311 app/translations/shortcodes.php:50
+msgid "Purple"
+msgstr "أرجواني"
+
+#: app/admin/app.php:312 app/admin/dashboard/Panels/AdminPanel.php:2635
+#: app/admin/dashboard/Panels/AdminPanel.php:2652
+#: app/admin/dashboard/Panels/AdminPanel.php:2984
+#: app/admin/dashboard/Panels/AdminPanel.php:4109
+#: app/admin/dashboard/Panels/AdminPanel.php:4627
+#: app/admin/dashboard/Panels/AdminPanel.php:4993
+#: app/translations/shortcodes.php:51
+msgid "Size"
+msgstr "بحجم"
+
+#: app/admin/app.php:313 app/translations/shortcodes.php:52
+msgid "Small"
+msgstr "صغير"
+
+#: app/admin/app.php:314 app/translations/shortcodes.php:53
+msgid "Medium"
+msgstr "متوسط"
+
+#: app/admin/app.php:315 app/translations/shortcodes.php:54
+msgid "Big"
+msgstr ""
+
+#: app/admin/app.php:316 app/translations/shortcodes.php:55
+msgid "New window"
+msgstr ""
+
+#: app/admin/app.php:317 app/translations/shortcodes.php:56
+msgid "No follow attribute"
+msgstr ""
+
+#: app/admin/app.php:318 app/translations/shortcodes.php:57
+msgid "h1"
+msgstr "h1"
+
+#: app/admin/app.php:319 app/translations/shortcodes.php:58
+msgid "h2"
+msgstr "h2"
+
+#: app/admin/app.php:320 app/translations/shortcodes.php:59
+msgid "h3"
+msgstr "h3"
+
+#: app/admin/app.php:321 app/translations/shortcodes.php:60
+msgid "h4"
+msgstr "h4"
+
+#: app/admin/app.php:322 app/admin/dashboard/Blocks/BannerBlock.php:29
+#: app/admin/dashboard/Blocks/CategoryBlock.php:38
+#: app/admin/dashboard/Blocks/PostBlock.php:42
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:42
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:169
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:175
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:215
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:265
+#: app/admin/dashboard/Panels/AdminPanel.php:1001
+#: app/admin/dashboard/Panels/AdminPanel.php:1134
+#: app/admin/dashboard/Panels/AdminPanel.php:1261
+#: app/admin/dashboard/Panels/AdminPanel.php:2529
+#: app/admin/dashboard/Panels/AdminPanel.php:2587
+#: app/functions/translations.php:104 app/translations/shortcodes.php:61
+#: app/widgets/ad-widget.php:64 app/widgets/category-widget.php:99
+#: app/widgets/footer-category-widget.php:69 app/widgets/footer-widget.php:72
+#: app/widgets/post-widget.php:108 app/widgets/software-widget.php:123
+#: app/widgets/tabbed-widget.php:122
+msgid "Title"
+msgstr "عنوان"
+
+#: app/admin/app.php:323 app/translations/shortcodes.php:62
+msgid "Custom Title"
+msgstr ""
+
+#: app/admin/app.php:324 app/translations/shortcodes.php:63
+msgid "Title format:"
+msgstr ""
+
+#: app/admin/app.php:325 app/translations/shortcodes.php:64
+msgid "Font size:"
+msgstr ""
+
+#: app/admin/app.php:326 app/admin/dashboard/Blocks/PostBlock.php:123
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:143
+#: app/admin/dashboard/Panels/AdminPanel.php:2928
+#: app/admin/dashboard/Panels/AdminPanel.php:3317
+#: app/admin/dashboard/Panels/AdminPanel.php:3369
+#: app/admin/dashboard/Panels/AdminPanel.php:3504
+#: app/admin/dashboard/Panels/AdminPanel.php:3556
+#: app/admin/dashboard/Panels/AdminPanel.php:3813
+#: app/admin/dashboard/Panels/AdminPanel.php:4053
+#: app/admin/dashboard/Panels/AdminPanel.php:4330
+#: app/admin/dashboard/Panels/AdminPanel.php:4570
+#: app/admin/dashboard/Panels/AdminPanel.php:4937
+#: app/translations/shortcodes.php:65
+msgid "Background color"
+msgstr ""
+
+#: app/admin/app.php:327 app/translations/shortcodes.php:66
+msgid "Text Alignement"
+msgstr ""
+
+#: app/admin/app.php:328 app/translations/shortcodes.php:67
+msgid "Align right"
+msgstr ""
+
+#: app/admin/app.php:329 app/translations/shortcodes.php:68
+msgid "Align center"
+msgstr ""
+
+#: app/admin/app.php:330 app/translations/shortcodes.php:69
+msgid "Align left"
+msgstr ""
+
+#: app/admin/config.php:132
+msgid "All rights reserved to %site% &#169; %year%"
+msgstr ""
+
+#: app/admin/config.php:133
+msgid ""
+"Developed By <a href=\"https://qalab.dev\" target=\"_blank\" rel=\"nofollow "
+"noopener noreferrer\">QALAB.DEV</a>"
+msgstr ""
+
+#: app/admin/config.php:191
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:35
+#: app/admin/dashboard/Panels/AdminPanel.php:898
+#: app/functions/translations.php:112
+msgid "Software details"
+msgstr ""
+
+#: app/admin/config.php:206 app/admin/dashboard/Panels/AdminPanel.php:1073
+msgid "Screenshots"
+msgstr ""
+
+#: app/admin/config.php:213
+msgid "References"
+msgstr ""
+
+#: app/admin/config.php:222 app/admin/dashboard/Panels/AdminPanel.php:1373
+#: app/admin/dashboard/Panels/AdminPanel.php:1742
+msgid "Frequently asked questions"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/BannerBlock.php:23
+#: app/admin/dashboard/Blocks/BannerBlock.php:27
+#: app/admin/dashboard/Blocks/BannerBlock.php:28
+msgid "Banner block"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/BannerBlock.php:31
+msgid "Key"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/BannerBlock.php:34
+#: app/admin/dashboard/Panels/AdminPanel.php:2594
+msgid "Banner code"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:30
+#: app/admin/dashboard/Blocks/CategoryBlock.php:34
+msgid "Category block"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:41
+#: app/admin/dashboard/Blocks/PostBlock.php:44
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:54
+#: app/admin/dashboard/Panels/AdminPanel.php:779
+#: app/admin/dashboard/Panels/AdminPanel.php:856
+#: app/admin/dashboard/Panels/AdminPanel.php:1565
+#: app/admin/dashboard/Panels/AdminPanel.php:1634
+#: app/functions/translations.php:106
+msgid "Category"
+msgstr "فئة"
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:49
+msgid "Display"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:53
+#: app/widgets/category-widget.php:112
+msgid "List"
+msgstr "قائمة"
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:66
+#: app/widgets/category-widget.php:108
+msgid "Show posts count"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:68
+msgid "Show category icon"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:70
+msgid "Show category childrens"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:72
+msgid "Show children icon"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:82
+msgid "How many childrens to show?"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:95
+msgid "Custom CSS classes"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:97
+#: app/admin/dashboard/Blocks/PostBlock.php:81
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:101
+msgid "Block width"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:127
+#: app/admin/dashboard/Blocks/PostBlock.php:111
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:131
+msgid "Custom style"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:131
+#: app/admin/dashboard/Blocks/PostBlock.php:115
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:135
+msgid "Block background color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:133
+#: app/admin/dashboard/Blocks/PostBlock.php:117
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:137
+msgid "Block header style"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:139
+#: app/admin/dashboard/Blocks/PostBlock.php:129
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:149
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:268
+#: app/admin/dashboard/Panels/AdminPanel.php:994
+#: app/admin/dashboard/Panels/AdminPanel.php:1006
+#: app/admin/dashboard/Panels/AdminPanel.php:1136
+#: app/admin/dashboard/Panels/AdminPanel.php:1263
+#: app/admin/dashboard/Panels/AdminPanel.php:2796
+#: app/admin/dashboard/Panels/AdminPanel.php:2803
+#: app/classes/CategoryIcon.php:159 app/classes/CategoryIcon.php:428
+#: app/functions/translations.php:105
+msgid "Icon"
+msgstr "ايقون"
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:144
+#: app/admin/dashboard/Blocks/CategoryBlock.php:185
+#: app/admin/dashboard/Blocks/CategoryBlock.php:219
+#: app/admin/dashboard/Blocks/CategoryBlock.php:258
+#: app/admin/dashboard/Blocks/CategoryBlock.php:292
+#: app/admin/dashboard/Blocks/PostBlock.php:138
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:158
+#: app/admin/dashboard/Panels/AdminPanel.php:3319
+#: app/admin/dashboard/Panels/AdminPanel.php:3371
+#: app/admin/dashboard/Panels/AdminPanel.php:3506
+#: app/admin/dashboard/Panels/AdminPanel.php:3558
+#: app/admin/dashboard/Panels/AdminPanel.php:3679
+#: app/admin/dashboard/Panels/AdminPanel.php:3704
+#: app/admin/dashboard/Panels/AdminPanel.php:3743
+#: app/admin/dashboard/Panels/AdminPanel.php:3769
+#: app/admin/dashboard/Panels/AdminPanel.php:5322
+msgid "Icon color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:156
+#: app/admin/dashboard/Blocks/PostBlock.php:152
+#: app/admin/dashboard/Blocks/PostBlock.php:216
+#: app/admin/dashboard/Blocks/PostBlock.php:281
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:172
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:246
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:311
+#: app/admin/dashboard/Panels/AdminPanel.php:3848
+#: app/admin/dashboard/Panels/AdminPanel.php:4365
+msgid "Title color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:167
+msgid "Parent category style"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:172
+#: app/admin/dashboard/Blocks/CategoryBlock.php:245
+#: app/admin/dashboard/Blocks/PostBlock.php:188
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:208
+#: app/admin/dashboard/Panels/AdminPanel.php:3098
+#: app/admin/dashboard/Panels/AdminPanel.php:3257
+#: app/admin/dashboard/Panels/AdminPanel.php:3442
+#: app/admin/dashboard/Panels/AdminPanel.php:3609
+#: app/admin/dashboard/Panels/AdminPanel.php:3659
+#: app/admin/dashboard/Panels/AdminPanel.php:3730
+#: app/admin/dashboard/Panels/AdminPanel.php:4233
+#: app/admin/dashboard/Panels/AdminPanel.php:4751
+#: app/admin/dashboard/Panels/AdminPanel.php:5111
+#: app/admin/dashboard/Panels/AdminPanel.php:5200
+#: app/admin/dashboard/Panels/AdminPanel.php:5266
+msgid "Default state"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:173
+#: app/admin/dashboard/Blocks/CategoryBlock.php:246
+#: app/admin/dashboard/Blocks/PostBlock.php:189
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:209
+#: app/admin/dashboard/Panels/AdminPanel.php:3099
+#: app/admin/dashboard/Panels/AdminPanel.php:3258
+#: app/admin/dashboard/Panels/AdminPanel.php:3443
+#: app/admin/dashboard/Panels/AdminPanel.php:3610
+#: app/admin/dashboard/Panels/AdminPanel.php:4234
+#: app/admin/dashboard/Panels/AdminPanel.php:4752
+#: app/admin/dashboard/Panels/AdminPanel.php:5112
+#: app/admin/dashboard/Panels/AdminPanel.php:5201
+#: app/admin/dashboard/Panels/AdminPanel.php:5267
+msgid "Hover state"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:178
+#: app/admin/dashboard/Blocks/PostBlock.php:194
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:214
+msgid "Cursor state"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:182
+#: app/admin/dashboard/Blocks/CategoryBlock.php:216
+#: app/admin/dashboard/Blocks/CategoryBlock.php:255
+#: app/admin/dashboard/Blocks/CategoryBlock.php:289
+msgid "Category background"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:202
+#: app/admin/dashboard/Blocks/CategoryBlock.php:226
+#: app/admin/dashboard/Blocks/CategoryBlock.php:275
+#: app/admin/dashboard/Blocks/CategoryBlock.php:299
+#: app/admin/dashboard/Panels/AdminPanel.php:3270
+#: app/admin/dashboard/Panels/AdminPanel.php:3282
+#: app/admin/dashboard/Panels/AdminPanel.php:3294
+#: app/admin/dashboard/Panels/AdminPanel.php:3455
+#: app/admin/dashboard/Panels/AdminPanel.php:3469
+#: app/admin/dashboard/Panels/AdminPanel.php:3481
+#: app/admin/dashboard/Panels/AdminPanel.php:3619
+#: app/admin/dashboard/Panels/AdminPanel.php:3632
+#: app/admin/dashboard/Panels/AdminPanel.php:4195
+#: app/admin/dashboard/Panels/AdminPanel.php:4243
+#: app/admin/dashboard/Panels/AdminPanel.php:4276
+#: app/admin/dashboard/Panels/AdminPanel.php:4713
+#: app/admin/dashboard/Panels/AdminPanel.php:4761
+#: app/admin/dashboard/Panels/AdminPanel.php:4794
+#: app/admin/dashboard/Panels/AdminPanel.php:4846
+#: app/admin/dashboard/Panels/AdminPanel.php:4860
+#: app/admin/dashboard/Panels/AdminPanel.php:4874
+#: app/admin/dashboard/Panels/AdminPanel.php:5073
+#: app/admin/dashboard/Panels/AdminPanel.php:5123
+#: app/admin/dashboard/Panels/AdminPanel.php:5135
+#: app/admin/dashboard/Panels/AdminPanel.php:5147
+#: app/admin/dashboard/Panels/AdminPanel.php:5164
+#: app/admin/dashboard/Panels/AdminPanel.php:5210
+#: app/admin/dashboard/Panels/AdminPanel.php:5223
+#: app/admin/dashboard/Panels/AdminPanel.php:5243
+msgid "Text color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:240
+msgid "Childrens category style"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/CategoryBlock.php:251
+#: app/admin/dashboard/Panels/AdminPanel.php:3264
+#: app/admin/dashboard/Panels/AdminPanel.php:3449
+msgid "Menu item state"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:52
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:63
+#: app/widgets/footer-widget.php:92 app/widgets/post-widget.php:116
+#: app/widgets/software-widget.php:135 app/widgets/tabbed-widget.php:144
+msgid "Order by"
+msgstr "ترتيب حسب"
+
+#: app/admin/dashboard/Blocks/PostBlock.php:55
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:66
+#: app/admin/dashboard/Panels/AdminPanel.php:2012
+#: app/admin/dashboard/Panels/AdminPanel.php:2304
+#: app/widgets/footer-widget.php:100 app/widgets/post-widget.php:124
+#: app/widgets/software-widget.php:143 app/widgets/tabbed-widget.php:152
+msgid "Results number"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:59
+msgid "Custom posts"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:70
+msgid "Hide author"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:72
+msgid "Hide time"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:75
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:95
+msgid "Custom classes"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:77
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:97
+msgid "Class name"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:125
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:145
+#: app/admin/dashboard/Panels/AdminPanel.php:3220
+#: app/admin/dashboard/Panels/AdminPanel.php:3357
+#: app/admin/dashboard/Panels/AdminPanel.php:3424
+#: app/admin/dashboard/Panels/AdminPanel.php:3457
+#: app/admin/dashboard/Panels/AdminPanel.php:3544
+#: app/admin/dashboard/Panels/AdminPanel.php:5075
+msgid "Border color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:136
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:156
+#: app/admin/dashboard/Panels/AdminPanel.php:3677
+#: app/admin/dashboard/Panels/AdminPanel.php:3702
+#: app/admin/dashboard/Panels/AdminPanel.php:3741
+#: app/admin/dashboard/Panels/AdminPanel.php:3767
+#: app/admin/dashboard/Panels/AdminPanel.php:5320
+msgid "Icon background"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:181
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:201
+msgid "Block content style"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:185
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:205
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:308
+#: app/admin/dashboard/Panels/AdminPanel.php:1189
+#: app/admin/dashboard/Panels/AdminPanel.php:1304
+#: app/admin/dashboard/Panels/AdminPanel.php:3109
+#: app/admin/dashboard/Panels/AdminPanel.php:3131
+#: app/admin/dashboard/Panels/AdminPanel.php:3218
+#: app/admin/dashboard/Panels/AdminPanel.php:3268
+#: app/admin/dashboard/Panels/AdminPanel.php:3280
+#: app/admin/dashboard/Panels/AdminPanel.php:3292
+#: app/admin/dashboard/Panels/AdminPanel.php:3422
+#: app/admin/dashboard/Panels/AdminPanel.php:3453
+#: app/admin/dashboard/Panels/AdminPanel.php:3467
+#: app/admin/dashboard/Panels/AdminPanel.php:3479
+#: app/admin/dashboard/Panels/AdminPanel.php:4844
+#: app/admin/dashboard/Panels/AdminPanel.php:4858
+#: app/admin/dashboard/Panels/AdminPanel.php:4872
+#: app/admin/dashboard/Panels/AdminPanel.php:5071
+#: app/admin/dashboard/Panels/AdminPanel.php:5121
+#: app/admin/dashboard/Panels/AdminPanel.php:5133
+#: app/admin/dashboard/Panels/AdminPanel.php:5145
+#: app/admin/dashboard/Panels/AdminPanel.php:5162
+#: app/admin/dashboard/Panels/AdminPanel.php:5241
+#: app/admin/dashboard/Panels/AdminPanel.php:5276
+#: app/admin/dashboard/Panels/AdminPanel.php:5286
+msgid "Background"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:199
+#: app/admin/dashboard/Blocks/PostBlock.php:269
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:219
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:299
+msgid "List element background"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:233
+#: app/admin/dashboard/Blocks/PostBlock.php:283
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:263
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:313
+msgid "Excerpt color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/PostBlock.php:250
+#: app/admin/dashboard/Blocks/PostBlock.php:285
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:280
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:315
+#: app/admin/dashboard/Panels/AdminPanel.php:3940
+#: app/admin/dashboard/Panels/AdminPanel.php:4457
+msgid "Meta color"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:45
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:90
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:127
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:290
+#: app/admin/dashboard/Panels/AdminPanel.php:961
+#: app/admin/dashboard/Panels/AdminPanel.php:1170
+#: app/admin/dashboard/Panels/AdminPanel.php:1285
+msgid "Operating system"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:48
+#: app/functions/translations.php:72
+msgid "All"
+msgstr "الكل"
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:70
+msgid "Custom applications"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:81
+msgid "Hide download button"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:83
+msgid "Hide app size"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:87
+msgid "Hide app version"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:89
+msgid "Hide app rate"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:92
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:62
+#: app/functions/translations.php:64 app/shortcodes/ShortcodeManager.php:549
+#: app/widgets/software-widget.php:147 app/widgets/tabbed-widget.php:156
+msgid "Custom title"
+msgstr ""
+
+#: app/admin/dashboard/Blocks/SoftwareBlock.php:223
+msgid "List element border color"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/BuilderMetabox.php:36
+msgid "Enable page builder"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/BuilderMetabox.php:54
+msgid "Page builder"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/BuilderMetabox.php:75
+#: app/admin/dashboard/Metaboxes/CategoryMetabox.php:134
+#: app/admin/dashboard/Metaboxes/PermalinkMetabox.php:52
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:200
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:175
+#: app/admin/dashboard/Panels/AdminPanel.php:5420
+#: app/admin/dashboard/Panels/GooglePlay.php:59
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: app/admin/dashboard/Metaboxes/BuilderMetabox.php:93
+msgid "Blocks has been saved successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/BuilderMetabox.php:97
+#: app/admin/dashboard/Metaboxes/CategoryMetabox.php:83
+#: app/admin/dashboard/Metaboxes/PermalinkMetabox.php:65
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:233
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:358
+#: app/admin/dashboard/Panels/AboutTheme.php:240
+#: app/admin/dashboard/Panels/AdminPanel.php:5488
+#: app/classes/SoftwareMetabox.php:41
+msgid "Malformed data!"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/CategoryMetabox.php:34
+#: app/admin/dashboard/Metaboxes/SoftDownMetabox.php:51
+msgid "Qalab SoftDown"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/CategoryMetabox.php:90
+msgid "Category options has been saved successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/CategoryMetabox.php:107
+msgid "Category Layout"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PermalinkMetabox.php:30
+msgid "Software Permalink"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PermalinkMetabox.php:86
+msgid "Software permalink has been updated successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:31
+#: app/classes/CategoryIcon.php:335
+msgid "Post options"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:50
+msgid "Enable software box"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:60
+msgid "Schema type"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:63
+msgid "Tech schema"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:67
+msgid "News schema"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:83
+msgid "Enable post cover"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:87
+msgid "Post header display"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:90
+msgid "Featured image"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:94
+msgid "Custom image"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:103
+msgid "Custom cover image"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:118
+msgid "Cover image height (in pixels) on desktop"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:121
+msgid "Cover image height (in pixels) on mobile"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:138
+#: app/admin/dashboard/Panels/AdminPanel.php:2510
+msgid "Disable ads"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:142
+msgid "Ads account"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:154
+#: app/admin/dashboard/Panels/AdminPanel.php:471
+#: app/admin/dashboard/Panels/AdminPanel.php:590
+#: app/admin/dashboard/Panels/AdminPanel.php:1460
+#: app/admin/dashboard/Panels/AdminPanel.php:1806
+#: app/admin/dashboard/Panels/AdminPanel.php:1938
+#: app/admin/dashboard/Panels/AdminPanel.php:2037
+#: app/admin/dashboard/Panels/AdminPanel.php:2129
+#: app/admin/dashboard/Panels/AdminPanel.php:2230
+#: app/admin/dashboard/Panels/AdminPanel.php:2329
+#: app/admin/dashboard/Panels/AdminPanel.php:2423
+#: app/admin/dashboard/Panels/AdminPanel.php:2487
+msgid "Display header banner"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:156
+#: app/admin/dashboard/Panels/AdminPanel.php:473
+#: app/admin/dashboard/Panels/AdminPanel.php:592
+#: app/admin/dashboard/Panels/AdminPanel.php:1462
+#: app/admin/dashboard/Panels/AdminPanel.php:1808
+#: app/admin/dashboard/Panels/AdminPanel.php:1940
+#: app/admin/dashboard/Panels/AdminPanel.php:2039
+#: app/admin/dashboard/Panels/AdminPanel.php:2131
+#: app/admin/dashboard/Panels/AdminPanel.php:2232
+#: app/admin/dashboard/Panels/AdminPanel.php:2331
+#: app/admin/dashboard/Panels/AdminPanel.php:2425
+#: app/admin/dashboard/Panels/AdminPanel.php:2489
+msgid "Display footer banner"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:171
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:177
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:213
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:219
+#: app/admin/dashboard/Panels/AdminPanel.php:2799
+#: app/admin/dashboard/Panels/AdminPanel.php:2805
+msgid "Link"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:185
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:191
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:159
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:165
+msgid "Questin"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:187
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:193
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:161
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:167
+msgid "Answer"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/PostMetabox.php:251
+msgid "Post options has been saved successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:51
+#: app/admin/dashboard/Panels/AdminPanel.php:953
+msgid "Application name"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:52
+msgid "Package name"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:65
+msgid "Developer name"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:66
+msgid "Developer website"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:69
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:282
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:332
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:338
+#: app/admin/dashboard/Panels/AdminPanel.php:965
+#: app/admin/dashboard/Panels/AdminPanel.php:1162
+#: app/admin/dashboard/Panels/AdminPanel.php:1277
+msgid "Release date"
+msgstr "تاريخ النشر"
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:70
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:286
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:330
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:336
+#: app/admin/dashboard/Panels/AdminPanel.php:985
+#: app/admin/dashboard/Panels/AdminPanel.php:1166
+#: app/admin/dashboard/Panels/AdminPanel.php:1281
+msgid "Release number"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:73
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:278
+#: app/admin/dashboard/Panels/AdminPanel.php:973
+#: app/admin/dashboard/Panels/AdminPanel.php:1158
+#: app/admin/dashboard/Panels/AdminPanel.php:1273
+msgid "Application size"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:76
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:294
+#: app/admin/dashboard/Panels/AdminPanel.php:969
+#: app/admin/dashboard/Panels/AdminPanel.php:981
+#: app/admin/dashboard/Panels/AdminPanel.php:1174
+#: app/admin/dashboard/Panels/AdminPanel.php:1289
+msgid "Application license"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:77
+#: app/admin/dashboard/Panels/AdminPanel.php:977
+msgid "Application price"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:93
+#: app/functions/translations.php:48 single-software.php:132
+msgid "Your rating"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:96
+msgid "Application schema"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:121
+msgid "Application schema category"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:125
+msgid "Other operating systems"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:133
+#: app/admin/dashboard/Panels/AdminPanel.php:989
+msgid "Application languages"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:135
+msgid "language"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:141
+msgid "Application logo"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:148
+msgid "Application screenshots"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:179
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:221
+msgid "Open link in new windows?"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:224
+msgid "Button style customization"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:245
+#: app/admin/dashboard/Panels/AdminPanel.php:1113
+#: app/admin/dashboard/Panels/AdminPanel.php:1240
+msgid "Button template"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:248
+#: app/admin/dashboard/Panels/AdminPanel.php:1116
+#: app/admin/dashboard/Panels/AdminPanel.php:1243
+msgid "Button edges"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:251
+#: app/admin/dashboard/Panels/AdminPanel.php:1119
+#: app/admin/dashboard/Panels/AdminPanel.php:1246
+msgid "Normal"
+msgstr "عادي"
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:255
+#: app/admin/dashboard/Panels/AdminPanel.php:1123
+#: app/admin/dashboard/Panels/AdminPanel.php:1250
+msgid "Rounded"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:272
+#: app/admin/dashboard/Panels/AdminPanel.php:1152
+#: app/admin/dashboard/Panels/AdminPanel.php:1267
+msgid "Safe & Virus Free"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:273
+#: app/admin/dashboard/Panels/AdminPanel.php:1153
+#: app/admin/dashboard/Panels/AdminPanel.php:1268
+msgid "Subtitle"
+msgstr "عنوان فرعي"
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:275
+#: app/admin/dashboard/Panels/AdminPanel.php:1155
+#: app/admin/dashboard/Panels/AdminPanel.php:1270
+msgid "App info"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:310
+#: app/admin/dashboard/Panels/AdminPanel.php:1191
+#: app/admin/dashboard/Panels/AdminPanel.php:1306
+msgid "Font color"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:312
+#: app/admin/dashboard/Panels/AdminPanel.php:1196
+#: app/admin/dashboard/Panels/AdminPanel.php:1311
+#: app/admin/dashboard/Panels/AdminPanel.php:3821
+#: app/admin/dashboard/Panels/AdminPanel.php:4338
+msgid "Separator color"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:341
+msgid "Changes log"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:344
+msgid "Releases"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:375
+msgid "Software details has been removed successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Metaboxes/SoftwareMetabox.php:403
+msgid "Software details has been saved successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:60
+#: app/admin/dashboard/Panels/AboutTheme.php:96
+msgid "Theme update"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:67
+#: app/admin/dashboard/Panels/AboutTheme.php:172
+msgid "Theme activation"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:97
+msgid "Manage theme update settings."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:105
+msgid "Enable auto update"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:106
+msgid "Enable this option to update the theme automatically."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:108
+msgid "Create Backup"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:109
+msgid "A backup of the current theme will be created."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:112
+msgid "Theme backups"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:115
+msgid "Created At"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:116
+#: app/admin/dashboard/Panels/AdminPanel.php:997
+#: app/admin/dashboard/Panels/AdminPanel.php:1003
+msgid "Name"
+msgstr "اسم"
+
+#: app/admin/dashboard/Panels/AboutTheme.php:125
+msgid "Current version"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:129
+msgid "Latest version"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:134
+msgid ""
+"There is a new update available! Click the bellow button to update your "
+"theme."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:135
+msgid "Congratulations! Your theme is up to date."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:140
+msgid "Update Now"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:155
+msgid "Save Changes"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:159
+msgid "Check update"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:173
+msgid "Activate your theme to unlock all theme features."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:180
+msgid "Activation Key"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:185
+msgid ""
+"Your theme is not activated. Enter your activation key to take advantage of "
+"all theme features."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:189
+#, php-format
+msgid "Your free trial will expire in %1$s. Think to buy a new license key."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:192
+msgid "Your theme is activated. You have a lifetime license."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:200
+msgid "Activate Now"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:200
+msgid "Update key"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:265
+msgid "A new update is available!"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:265
+msgid "Your theme is up to date."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:274
+msgid "Your theme is already activated."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:280
+msgid "Congratulations! Your theme has been activated."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:296 app/classes/ACL.php:91
+msgid "Please, provide a valid activation key."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:307
+msgid "Theme has been updated successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:311
+msgid ""
+"Unable to update the theme. Please try again, and if the problem persists, "
+"contact us."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AboutTheme.php:316
+msgid "Options has been saved successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:62
+msgid "Import & Export"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:75
+msgid "Google play"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:119
+msgid "General settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:126
+#: app/admin/dashboard/Panels/AdminPanel.php:288
+msgid "Theme header"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:132
+#: app/admin/dashboard/Panels/AdminPanel.php:345
+msgid "Theme footer"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:138
+msgid "Pages settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:145
+#: app/admin/dashboard/Panels/AdminPanel.php:398
+msgid "Homepage"
+msgstr "الصفحة الرئيسية"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:149
+#: app/admin/dashboard/Panels/AdminPanel.php:484
+msgid "App page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:153
+#: app/admin/dashboard/Panels/AdminPanel.php:1405
+msgid "Post page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:157
+#: app/admin/dashboard/Panels/AdminPanel.php:1755
+msgid "Download page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:161
+msgid "Releases page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:165
+#: app/admin/dashboard/Panels/AdminPanel.php:1958
+msgid "Category page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:169
+#: app/admin/dashboard/Panels/AdminPanel.php:2149
+msgid "Apps category page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:173
+#: app/admin/dashboard/Panels/AdminPanel.php:2050
+msgid "Developer page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:177
+#: app/admin/dashboard/Panels/AdminPanel.php:2250
+msgid "Tag page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:181
+#: app/admin/dashboard/Panels/AdminPanel.php:2342
+msgid "Search page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:185
+#: app/admin/dashboard/Panels/AdminPanel.php:2436
+msgid "Normal page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:189
+#: app/admin/dashboard/Panels/AdminPanel.php:2677
+msgid "Shortcodes"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:193
+#: app/admin/dashboard/Panels/AdminPanel.php:2692
+msgid "Comments section"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:199
+#: app/admin/dashboard/Panels/AdminPanel.php:2873
+msgid "Appearance"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:210
+msgid "Miscellaneous settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:215
+#: app/admin/dashboard/Panels/AdminPanel.php:2713
+msgid "Socials"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:219
+#: app/admin/dashboard/Panels/AdminPanel.php:2811
+msgid "Website performance"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:223
+#: app/admin/dashboard/Panels/AdminPanel.php:2843
+#: app/admin/dashboard/Panels/AdminPanel.php:4172
+#: app/admin/dashboard/Panels/AdminPanel.php:4690
+msgid "Typography"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:246
+msgid "General theme settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:247
+msgid "Customize your theme layout and more options"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:263
+msgid "Theme style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:269
+msgid "Theme width"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:274
+msgid "Theme logo"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:281
+msgid "Theme favicon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:289
+msgid "Customize header elements and style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:302
+msgid "Options on device"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:307
+#: app/admin/dashboard/Panels/AdminPanel.php:325
+msgid "Stick menu"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:308
+#: app/admin/dashboard/Panels/AdminPanel.php:326
+msgid "Make menu fixed to the top of page."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:312
+#: app/admin/dashboard/Panels/AdminPanel.php:330
+msgid "Enable menu icons"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:313
+#: app/admin/dashboard/Panels/AdminPanel.php:331
+msgid "Enable icons in the primary menu."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:342
+msgid "Add custom style and javascript codes."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:346
+msgid "Customize footer elements and style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:354
+msgid "Hide footer"
+msgstr "اخفاء  تذييل"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:355
+msgid "Hide the footer widgets area."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:357
+msgid "Go to top"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:358
+msgid "Enable button to scroll to the top of page."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:373
+msgid "Button position"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:375
+msgid "Button icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:386
+msgid "Copyright text"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:391
+msgid "Custom code"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:394
+msgid "You can add custom style and javascript code."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:399
+msgid "Customize Home page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:419
+msgid "Home template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:432
+msgid "Home display"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:437
+msgid "Show as posts"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:441
+msgid "Show as apps"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:447
+msgid "Home layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:455
+#: app/admin/dashboard/Panels/AdminPanel.php:574
+#: app/admin/dashboard/Panels/AdminPanel.php:1444
+#: app/admin/dashboard/Panels/AdminPanel.php:1790
+#: app/admin/dashboard/Panels/AdminPanel.php:1922
+#: app/admin/dashboard/Panels/AdminPanel.php:2021
+#: app/admin/dashboard/Panels/AdminPanel.php:2113
+#: app/admin/dashboard/Panels/AdminPanel.php:2214
+#: app/admin/dashboard/Panels/AdminPanel.php:2313
+#: app/admin/dashboard/Panels/AdminPanel.php:2407
+#: app/admin/dashboard/Panels/AdminPanel.php:2471
+msgid "Enable ads"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:459
+#: app/admin/dashboard/Panels/AdminPanel.php:578
+#: app/admin/dashboard/Panels/AdminPanel.php:1448
+#: app/admin/dashboard/Panels/AdminPanel.php:1794
+#: app/admin/dashboard/Panels/AdminPanel.php:1926
+#: app/admin/dashboard/Panels/AdminPanel.php:2025
+#: app/admin/dashboard/Panels/AdminPanel.php:2117
+#: app/admin/dashboard/Panels/AdminPanel.php:2218
+#: app/admin/dashboard/Panels/AdminPanel.php:2317
+#: app/admin/dashboard/Panels/AdminPanel.php:2411
+#: app/admin/dashboard/Panels/AdminPanel.php:2475
+#: app/admin/dashboard/Panels/AdminPanel.php:2513
+msgid "Default ads account"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:485
+msgid "Customize app page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:505
+msgid "App page layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:511
+msgid "Default category"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:515
+#: app/classes/SoftwareTaxonomy.php:21
+msgid "Apps category"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:518
+msgid "Default taxonomy"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:522
+msgid "Enable application schema"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:524
+#: app/admin/dashboard/Panels/AdminPanel.php:1436
+msgid "Enable FAQ schema"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:527
+#: app/admin/dashboard/Panels/AdminPanel.php:564
+msgid "Operating systems"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:532
+msgid ""
+"In this section you can add/remove operating system as well as customize the "
+"OS permalink base structure (In case you add apps in the apps section)."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:538
+#: app/admin/dashboard/Panels/AdminPanel.php:555
+msgid "OS title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:540
+msgid "OS slug"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:545
+msgid ""
+"The slug must be unique and must be entirely Unicode alpha-numeric "
+"characters (a-z) as well as ASCII dashes (-) and ASCII underscores (_)."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:549
+msgid "Unique ID"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:558
+msgid "Os slug"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:559
+#: app/admin/dashboard/Panels/AdminPanel.php:2063
+#: app/admin/dashboard/Panels/AdminPanel.php:2164
+msgid "Please, don't forget to save changes from "
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:559
+#: app/admin/dashboard/Panels/AdminPanel.php:2063
+#: app/admin/dashboard/Panels/AdminPanel.php:2164
+msgid "Settings > Permalinks."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:602
+msgid "App header"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:608
+#: app/admin/dashboard/Panels/AdminPanel.php:755
+#: app/admin/dashboard/Panels/AdminPanel.php:832
+#: app/admin/dashboard/Panels/AdminPanel.php:1479
+#: app/admin/dashboard/Panels/AdminPanel.php:1541
+#: app/admin/dashboard/Panels/AdminPanel.php:1610
+msgid "Layout #1"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:613
+#: app/admin/dashboard/Panels/AdminPanel.php:760
+#: app/admin/dashboard/Panels/AdminPanel.php:837
+#: app/admin/dashboard/Panels/AdminPanel.php:1484
+#: app/admin/dashboard/Panels/AdminPanel.php:1546
+#: app/admin/dashboard/Panels/AdminPanel.php:1615
+msgid "Layout #2"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:618
+#: app/admin/dashboard/Panels/AdminPanel.php:1489
+msgid "Layout #3"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:623
+#: app/admin/dashboard/Panels/AdminPanel.php:1494
+msgid "Layout #4"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:628
+msgid "Layout with cover #1"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:633
+msgid "Layout with cover #2"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:637
+msgid "App header layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:642
+#: app/admin/dashboard/Panels/AdminPanel.php:1503
+msgid "Breadcrumbs"
+msgstr "فتات الخبز"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:648
+#: app/admin/dashboard/Panels/AdminPanel.php:1509
+msgid "Enable breadcrumbs"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:649
+#: app/admin/dashboard/Panels/AdminPanel.php:1510
+msgid "Show breadcrumbs on top of the post."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:651
+#: app/admin/dashboard/Panels/AdminPanel.php:1512
+msgid "Separator"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:660
+msgid "App logo"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:670
+#: app/admin/dashboard/Panels/AdminPanel.php:750
+#: app/admin/dashboard/Panels/AdminPanel.php:1536
+#: app/admin/dashboard/Panels/AdminPanel.php:2370
+#: app/admin/dashboard/Panels/AdminPanel.php:3062
+msgid "Options based on device"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:675
+#: app/admin/dashboard/Panels/AdminPanel.php:706
+#: app/admin/dashboard/Panels/AdminPanel.php:3327
+#: app/admin/dashboard/Panels/AdminPanel.php:3379
+#: app/admin/dashboard/Panels/AdminPanel.php:3514
+#: app/admin/dashboard/Panels/AdminPanel.php:3566
+msgid "Square"
+msgstr "مربع"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:679
+#: app/admin/dashboard/Panels/AdminPanel.php:710
+#: app/admin/dashboard/Panels/AdminPanel.php:3331
+#: app/admin/dashboard/Panels/AdminPanel.php:3383
+#: app/admin/dashboard/Panels/AdminPanel.php:3518
+#: app/admin/dashboard/Panels/AdminPanel.php:3570
+msgid "Circle"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:685
+#: app/admin/dashboard/Panels/AdminPanel.php:716
+msgid "App logo form"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:689
+#: app/admin/dashboard/Panels/AdminPanel.php:720
+msgid "App logo width (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:692
+#: app/admin/dashboard/Panels/AdminPanel.php:723
+msgid "App logo height (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:735
+#: app/admin/dashboard/Panels/AdminPanel.php:4445
+msgid "App meta"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:740
+msgid "Enable app meta"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:764
+#: app/admin/dashboard/Panels/AdminPanel.php:841
+msgid "App meta layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:771
+#: app/admin/dashboard/Panels/AdminPanel.php:848
+#: app/admin/dashboard/Panels/AdminPanel.php:1557
+#: app/admin/dashboard/Panels/AdminPanel.php:1626
+msgid "Date"
+msgstr "تاريخ"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:775
+#: app/admin/dashboard/Panels/AdminPanel.php:852
+#: app/admin/dashboard/Panels/AdminPanel.php:1561
+#: app/admin/dashboard/Panels/AdminPanel.php:1630
+msgid "Author"
+msgstr "الكاتب"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:783
+#: app/admin/dashboard/Panels/AdminPanel.php:860
+#: app/admin/dashboard/Panels/AdminPanel.php:1569
+#: app/admin/dashboard/Panels/AdminPanel.php:1638
+#: app/admin/dashboard/Panels/AdminPanel.php:2703
+#: app/functions/translations.php:47
+msgid "Comments"
+msgstr "التعليقات"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:787
+#: app/admin/dashboard/Panels/AdminPanel.php:864
+#: app/admin/dashboard/Panels/AdminPanel.php:1341
+msgid "Rating"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:791
+#: app/admin/dashboard/Panels/AdminPanel.php:868
+msgid "Ribbon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:798
+#: app/admin/dashboard/Panels/AdminPanel.php:875
+msgid "App meta elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:799
+#: app/admin/dashboard/Panels/AdminPanel.php:1577
+msgid "Meta elements will be displayed according to the selection order"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:802
+#: app/admin/dashboard/Panels/AdminPanel.php:1580
+msgid "Published time"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:806
+#: app/admin/dashboard/Panels/AdminPanel.php:1584
+msgid "Updated time"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:812
+msgid "App date/time"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:894
+msgid "Software metabox"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:899
+msgid "Software box title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:902
+#: app/admin/dashboard/Panels/AdminPanel.php:1055
+#: app/admin/dashboard/Panels/AdminPanel.php:3030
+#: app/admin/dashboard/Panels/AdminPanel.php:4155
+#: app/admin/dashboard/Panels/AdminPanel.php:4673
+#: app/admin/dashboard/Panels/AdminPanel.php:5039
+msgid "Bottom"
+msgstr "الأسفل"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:906
+#: app/admin/dashboard/Panels/AdminPanel.php:1059
+#: app/admin/dashboard/Panels/AdminPanel.php:3026
+#: app/admin/dashboard/Panels/AdminPanel.php:4151
+#: app/admin/dashboard/Panels/AdminPanel.php:4669
+#: app/admin/dashboard/Panels/AdminPanel.php:5035
+msgid "Top"
+msgstr "أعلى"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:910
+msgid "In sidebar"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:916
+msgid "Software box position"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:936
+msgid "Table layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:940
+msgid "Color of spec title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:942
+msgid "Background color of spec title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:946
+msgid "Color of spec value"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:948
+msgid "Background color of spec value"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:957
+msgid "Developer"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1004
+msgid "The name must be a key of application specs array"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1013
+msgid "Related apps block"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1018
+msgid "Enable related apps box"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1021
+#: app/admin/dashboard/Panels/AdminPanel.php:1673
+#: app/functions/translations.php:131
+msgid "Number of results"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1032
+#: app/admin/dashboard/Panels/AdminPanel.php:1684
+msgid "Related box color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1034
+#: app/admin/dashboard/Panels/AdminPanel.php:1686
+msgid "Related box icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1035
+#: app/admin/dashboard/Panels/AdminPanel.php:1687
+#: app/functions/translations.php:140
+msgid "You may also like"
+msgstr "قد يعجبك أيضا "
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1036
+#: app/admin/dashboard/Panels/AdminPanel.php:1688
+msgid "Related box title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1046
+msgid "Screenshots block"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1051
+msgid "Show app screenshots"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1065
+msgid "Screenshots position"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1074
+msgid "Screenshots title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1085
+msgid "Download buttons"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1089
+msgid "Top download button"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1094
+#: app/admin/dashboard/Panels/AdminPanel.php:1221
+#: app/admin/dashboard/Panels/AdminPanel.php:2631
+#: app/admin/dashboard/Panels/AdminPanel.php:2647
+msgid "Enable"
+msgstr "تمكين"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1138
+msgid "Click behavior"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1141
+#: app/functions/translations.php:54
+msgid "Go to download page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1145
+msgid "Scroll to the bottom button"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1204
+#: app/admin/dashboard/Panels/AdminPanel.php:1319
+#: app/admin/dashboard/Panels/AdminPanel.php:4848
+#: app/admin/dashboard/Panels/AdminPanel.php:4862
+#: app/admin/dashboard/Panels/AdminPanel.php:4876
+msgid "Shadow color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1216
+msgid "Bottom download button"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1331
+msgid "Show google play link (If it's an android app)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1335
+msgid "Rating system"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1342
+msgid "Enable this to let visitors rate the applications."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1346
+msgid "Top rating"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1347
+msgid "Show rating in the top of the app page."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1357
+msgid "Bottom rating"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1358
+msgid "Show rating at the end of the app page."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1367
+#: app/admin/dashboard/Panels/AdminPanel.php:1736
+msgid "FAQ block"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1372
+#: app/admin/dashboard/Panels/AdminPanel.php:1741
+msgid "Enable FAQ box"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1374
+#: app/admin/dashboard/Panels/AdminPanel.php:1743
+msgid "FAQ title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1385
+#: app/admin/dashboard/Panels/AdminPanel.php:1698
+msgid "Tags block"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1390
+#: app/admin/dashboard/Panels/AdminPanel.php:1703
+msgid "Show tags"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1393
+#: app/admin/dashboard/Panels/AdminPanel.php:1706
+msgid "Tags title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1406
+msgid "Customize post page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1426
+msgid "Post template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1430
+#: app/admin/dashboard/Panels/AdminPanel.php:2461
+msgid "Enable software metabox"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1434
+msgid "Enable article schema"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1472
+msgid "Post header"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1498
+msgid "Post header layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1521
+#: app/admin/dashboard/Panels/AdminPanel.php:3928
+msgid "Post meta"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1526
+msgid "Enable post meta"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1550
+#: app/admin/dashboard/Panels/AdminPanel.php:1619
+msgid "Post meta layout"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1576
+#: app/admin/dashboard/Panels/AdminPanel.php:1645
+msgid "Post meta elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1590
+msgid "Post date/time"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1665
+msgid "Related posts block"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1670
+msgid "Enable related posts box"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1717
+msgid "References block"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1722
+msgid "Enable references"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1725
+msgid "References title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1756
+msgid "Customize download page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1776
+msgid "Download page template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1782
+msgid "Enable download page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1783
+msgid "If you disabled, links will be displayed at the end of app page."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1826
+msgid "Display app excerpt"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1836
+msgid "Show release button"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1846
+msgid "Download timer"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1849
+msgid "Redirect to link"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1853
+msgid "Show dowload link"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1859
+msgid "Download target"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1877
+msgid "Excerpt length"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1887
+msgid "ٍReleases page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1888
+msgid "Customize releases page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1896
+msgid "Enable releases page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1914
+msgid "Releases page template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1959
+msgid "Customize category page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1980
+msgid "Category template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1995
+#: app/admin/dashboard/Panels/AdminPanel.php:2287
+#: app/functions/translations.php:66 app/translations/dashboard.php:25
+msgid "Default"
+msgstr "افتراضي"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:1999
+#: app/admin/dashboard/Panels/AdminPanel.php:2291
+msgid "App name"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2003
+#: app/admin/dashboard/Panels/AdminPanel.php:2295
+msgid "App/Post title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2009
+#: app/admin/dashboard/Panels/AdminPanel.php:2301
+#: app/functions/translations.php:125
+msgid "Software title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2051
+msgid "Customize developer page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2059
+msgid "Enable developer page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2062
+msgid "Developer slug"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2090
+msgid "Developer page template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2104
+msgid "Developer page display"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2150
+msgid "Customize apps category page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2158
+msgid "Enable apps category page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2163
+msgid "Apps category slug"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2191
+msgid "Apps category page template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2205
+msgid "Apps category page display"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2251
+msgid "Customize tag page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2272
+msgid "Tag template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2343
+msgid "Customize search page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2374
+#: app/admin/dashboard/Panels/AdminPanel.php:2386
+msgid "Enable instant search"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2377
+msgid "Search loading icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2397
+#: app/functions/translations.php:86 header.php:98
+msgid "Search here"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2398
+msgid "Input search title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2437
+msgid "Customize page elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2457
+msgid "Page template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2501
+msgid "Ads settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2519
+#: app/admin/dashboard/Panels/AdminPanel.php:2523
+msgid "Publisher ID"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2527
+#: app/admin/dashboard/Panels/AdminPanel.php:2585
+msgid "Position"
+msgstr "موضع"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2533
+msgid "It's preferable to use a slot id than a full code."
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2540
+msgid "Ad in header"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2544
+msgid "Ad in footer"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2548
+msgid "Ad above content"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2552
+msgid "Ad below content"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2556
+msgid "Ad below post"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2560
+msgid "Ad in download page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2564
+msgid "Ad in version page"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2568
+msgid "Ad shortcode 1"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2572
+msgid "Ad shortcode 2"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2576
+msgid "Ad shortcode 3"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2580
+msgid "Auto ad in post content"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2590
+msgid "Slot ID"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2596
+msgid "Minimum height (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2598
+msgid "Set a minimum height to prevent CLS (Cumulative Layout Shift) problem"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2611
+msgid "After how many paragraphs will be inserted?"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2617
+msgid "How many time will be inserted?"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2666
+msgid "Ads accounts"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2678
+msgid "Shortcodes elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2686
+msgid "Pros icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2688
+msgid "Cons icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2693
+msgid "Customize comments section elements"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2701
+msgid "Enable comments"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2707
+msgid "Comments box color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2709
+msgid "Comments box icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2714
+msgid "Customize social buttons"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2723
+msgid "Enable open graph"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2727
+msgid "Enable top social buttons"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2731
+msgid "Enable bottom social buttons"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2735
+msgid "Enable post sharing"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2739
+msgid "Before bottom download button"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2743
+msgid "Before content"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2747
+msgid "After content"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2753
+msgid "Sharing box position"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2757
+#: app/functions/translations.php:61 app/parts/share.php:12
+msgid "Facebook"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2761 app/parts/share.php:18
+msgid "Whatsapp"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2765
+#: app/functions/translations.php:67 app/parts/share.php:26
+msgid "Twitter"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2769
+msgid "Linkedin"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2773 app/parts/share.php:33
+msgid "Pinterest"
+msgstr "بينتيريست"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2777 app/parts/share.php:47
+msgid "Tumblr"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2783
+msgid "Platforms to share on"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2812
+msgid "Website performance settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2844
+msgid "Customize fonts"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2874
+msgid "Customize theme styles"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2906
+msgid "Theme skin"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2910
+msgid "Body style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2916
+#: app/admin/dashboard/Panels/AdminPanel.php:4041
+#: app/admin/dashboard/Panels/AdminPanel.php:4558
+#: app/admin/dashboard/Panels/AdminPanel.php:4925
+msgid "Image"
+msgstr "صورة"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2926
+#: app/admin/dashboard/Panels/AdminPanel.php:4051
+#: app/admin/dashboard/Panels/AdminPanel.php:4568
+#: app/admin/dashboard/Panels/AdminPanel.php:4935
+msgid "Background type"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2952
+#: app/admin/dashboard/Panels/AdminPanel.php:4077
+#: app/admin/dashboard/Panels/AdminPanel.php:4595
+#: app/admin/dashboard/Panels/AdminPanel.php:4961
+msgid "Dont repeat"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2956
+#: app/admin/dashboard/Panels/AdminPanel.php:2970
+#: app/admin/dashboard/Panels/AdminPanel.php:4081
+#: app/admin/dashboard/Panels/AdminPanel.php:4095
+#: app/admin/dashboard/Panels/AdminPanel.php:4599
+#: app/admin/dashboard/Panels/AdminPanel.php:4613
+#: app/admin/dashboard/Panels/AdminPanel.php:4965
+#: app/admin/dashboard/Panels/AdminPanel.php:4979
+msgid "Repeat"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2960
+#: app/admin/dashboard/Panels/AdminPanel.php:4085
+#: app/admin/dashboard/Panels/AdminPanel.php:4603
+#: app/admin/dashboard/Panels/AdminPanel.php:4969
+msgid "Repeat vertically"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2964
+#: app/admin/dashboard/Panels/AdminPanel.php:4089
+#: app/admin/dashboard/Panels/AdminPanel.php:4607
+#: app/admin/dashboard/Panels/AdminPanel.php:4973
+msgid "Repeat horizontally"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2974
+#: app/admin/dashboard/Panels/AdminPanel.php:4099
+#: app/admin/dashboard/Panels/AdminPanel.php:4617
+#: app/admin/dashboard/Panels/AdminPanel.php:4983
+msgid "Cover"
+msgstr "غطاء"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2978
+#: app/admin/dashboard/Panels/AdminPanel.php:4103
+#: app/admin/dashboard/Panels/AdminPanel.php:4621
+#: app/admin/dashboard/Panels/AdminPanel.php:4987
+msgid "Auto"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2988
+#: app/admin/dashboard/Panels/AdminPanel.php:4113
+#: app/admin/dashboard/Panels/AdminPanel.php:4631
+#: app/admin/dashboard/Panels/AdminPanel.php:4997
+msgid "Scroll"
+msgstr "التمرير"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2992
+#: app/admin/dashboard/Panels/AdminPanel.php:4117
+#: app/admin/dashboard/Panels/AdminPanel.php:4635
+#: app/admin/dashboard/Panels/AdminPanel.php:5001
+msgid "Fixed"
+msgstr "ثابت"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:2998
+#: app/admin/dashboard/Panels/AdminPanel.php:4123
+#: app/admin/dashboard/Panels/AdminPanel.php:4641
+#: app/admin/dashboard/Panels/AdminPanel.php:5007
+msgid "Attachment"
+msgstr "المرفق"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3018
+#: app/admin/dashboard/Panels/AdminPanel.php:4143
+#: app/admin/dashboard/Panels/AdminPanel.php:4661
+#: app/admin/dashboard/Panels/AdminPanel.php:5027
+msgid "X position"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3036
+#: app/admin/dashboard/Panels/AdminPanel.php:4161
+#: app/admin/dashboard/Panels/AdminPanel.php:4679
+#: app/admin/dashboard/Panels/AdminPanel.php:5045
+msgid "Y position"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3048
+msgid "Header style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3052
+msgid "Logo style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3065
+#: app/admin/dashboard/Panels/AdminPanel.php:3079
+msgid "Logo width"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3068
+#: app/admin/dashboard/Panels/AdminPanel.php:3082
+msgid "Logo Height"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3093
+msgid "Menu icon opener style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3104
+msgid "Button state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3111
+#: app/admin/dashboard/Panels/AdminPanel.php:3133
+msgid "color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3152
+msgid "Primary menu style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3162
+msgid "Template based on device"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3173
+msgid "Desktop menu template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3203
+msgid "Header template"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3236
+#: app/admin/dashboard/Panels/AdminPanel.php:3876
+#: app/admin/dashboard/Panels/AdminPanel.php:3910
+#: app/admin/dashboard/Panels/AdminPanel.php:3977
+#: app/admin/dashboard/Panels/AdminPanel.php:4016
+#: app/admin/dashboard/Panels/AdminPanel.php:4393
+#: app/admin/dashboard/Panels/AdminPanel.php:4427
+#: app/admin/dashboard/Panels/AdminPanel.php:4494
+#: app/admin/dashboard/Panels/AdminPanel.php:4533
+msgid "left"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3259
+#: app/admin/dashboard/Panels/AdminPanel.php:3444
+msgid "Active state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3303
+#: app/admin/dashboard/Panels/AdminPanel.php:3490
+msgid "Icons style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3313
+#: app/admin/dashboard/Panels/AdminPanel.php:3500
+#: app/admin/dashboard/Panels/AdminPanel.php:3655
+#: app/admin/dashboard/Panels/AdminPanel.php:3857
+#: app/admin/dashboard/Panels/AdminPanel.php:3953
+#: app/admin/dashboard/Panels/AdminPanel.php:4374
+#: app/admin/dashboard/Panels/AdminPanel.php:4470
+msgid "Style based on device"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3337
+#: app/admin/dashboard/Panels/AdminPanel.php:3389
+#: app/admin/dashboard/Panels/AdminPanel.php:3524
+#: app/admin/dashboard/Panels/AdminPanel.php:3576
+msgid "Background form"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3349
+#: app/admin/dashboard/Panels/AdminPanel.php:3401
+#: app/admin/dashboard/Panels/AdminPanel.php:3536
+#: app/admin/dashboard/Panels/AdminPanel.php:3588
+msgid "Icon width"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3352
+#: app/admin/dashboard/Panels/AdminPanel.php:3404
+#: app/admin/dashboard/Panels/AdminPanel.php:3539
+#: app/admin/dashboard/Panels/AdminPanel.php:3591
+msgid "Icon Height"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3417
+msgid "Submenu style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3604
+#: app/admin/dashboard/Panels/AdminPanel.php:5195
+msgid "Social icons style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3615
+#: app/admin/dashboard/Panels/AdminPanel.php:5206
+msgid "Icon state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3645
+msgid "Search bar style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3660
+#: app/admin/dashboard/Panels/AdminPanel.php:3731
+msgid "Focus state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3665
+#: app/admin/dashboard/Panels/AdminPanel.php:3736
+msgid "Input state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3670
+#: app/admin/dashboard/Panels/AdminPanel.php:3700
+msgid "Search icon"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3683
+#: app/admin/dashboard/Panels/AdminPanel.php:3708
+#: app/admin/dashboard/Panels/AdminPanel.php:3750
+#: app/admin/dashboard/Panels/AdminPanel.php:3773
+msgid "Input background"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3685
+#: app/admin/dashboard/Panels/AdminPanel.php:3710
+#: app/admin/dashboard/Panels/AdminPanel.php:3752
+#: app/admin/dashboard/Panels/AdminPanel.php:3775
+msgid "Input color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3794
+msgid "Post page style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3798
+#: app/admin/dashboard/Panels/AdminPanel.php:4315
+msgid "Breadcrumbs style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3815
+#: app/admin/dashboard/Panels/AdminPanel.php:4332
+msgid "Links color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3817
+#: app/admin/dashboard/Panels/AdminPanel.php:4334
+msgid "Color of the current link"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3834
+msgid "Post header style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3838
+#: app/functions/translations.php:98 app/widgets/footer-widget.php:84
+#: app/widgets/post-widget.php:128
+msgid "Post title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3942
+#: app/admin/dashboard/Panels/AdminPanel.php:4459
+msgid "Meta links color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:3944
+#: app/admin/dashboard/Panels/AdminPanel.php:4461
+msgid "Meta icon color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4035
+#: app/admin/dashboard/Panels/AdminPanel.php:4552
+msgid "Content style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4228
+#: app/admin/dashboard/Panels/AdminPanel.php:4746
+msgid "Links style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4239
+#: app/admin/dashboard/Panels/AdminPanel.php:4757
+msgid "Content links state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4247
+#: app/admin/dashboard/Panels/AdminPanel.php:4280
+#: app/admin/dashboard/Panels/AdminPanel.php:4765
+#: app/admin/dashboard/Panels/AdminPanel.php:4798
+msgid "Nothing"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4251
+#: app/admin/dashboard/Panels/AdminPanel.php:4284
+#: app/admin/dashboard/Panels/AdminPanel.php:4769
+#: app/admin/dashboard/Panels/AdminPanel.php:4802
+msgid "Overline"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4255
+#: app/admin/dashboard/Panels/AdminPanel.php:4288
+#: app/admin/dashboard/Panels/AdminPanel.php:4773
+#: app/admin/dashboard/Panels/AdminPanel.php:4806
+msgid "Underline"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4259
+#: app/admin/dashboard/Panels/AdminPanel.php:4292
+#: app/admin/dashboard/Panels/AdminPanel.php:4777
+#: app/admin/dashboard/Panels/AdminPanel.php:4810
+msgid "Line through"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4266
+#: app/admin/dashboard/Panels/AdminPanel.php:4299
+#: app/admin/dashboard/Panels/AdminPanel.php:4784
+#: app/admin/dashboard/Panels/AdminPanel.php:4817
+msgid "Decoration"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4311
+msgid "App page style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4351
+msgid "App header style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4355
+msgid "App title"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4828
+msgid "License ribbon style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4833
+#: app/functions/translations.php:109
+msgid "Free"
+msgstr "مجانا"
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4834
+#: app/functions/translations.php:111
+msgid "Trial"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4835
+#: app/functions/translations.php:110
+msgid "Paid"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4840
+msgid "License type"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4892
+msgid "Rating style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4897
+msgid "Empty star color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4899
+msgid "Filled star color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4903
+msgid "Rating score background"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4905
+msgid "Rating score color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:4919
+msgid "Footer style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5066
+msgid "Footer widgets style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5106
+msgid "Footer links style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5117
+msgid "Footer links state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5157
+msgid "Footer 2 style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5236
+msgid "Scroll to top button style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5253
+msgid "Scroll bar style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5272
+msgid "Scroll bar state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5296
+msgid "Widgets style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5301
+msgid "Widget background"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5303
+msgid "Widget text color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5309
+msgid "Title font family"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5312
+msgid "Title font size (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5317
+msgid "Icon size (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5326
+msgid "FAQ block style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5333
+msgid "Question font"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5336
+msgid "Question font size (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5343
+msgid "Answer font"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5346
+msgid "Answer font size (in pixels)"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5350
+msgid "Collapsed"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5351
+msgid "Expanded"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5356
+msgid "Question state"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5359
+#: app/admin/dashboard/Panels/AdminPanel.php:5371
+msgid "Question color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5361
+#: app/admin/dashboard/Panels/AdminPanel.php:5373
+msgid "Answer color"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5383
+msgid "Export & import style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5388
+msgid "Export style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5393
+msgid "Style export code"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5402
+msgid "Import style"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5407
+msgid "Style import code"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5408
+msgid "Enter your style code"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5445
+msgid "Themes settings has been saved successfully!"
+msgstr ""
+
+#: app/admin/dashboard/Panels/AdminPanel.php:5453
+msgid "Style has been imported successfully! Refresh the page to see changes."
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:49
+#: app/admin/dashboard/Panels/ImportExport.php:101
+msgid "Export settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:55
+#: app/admin/dashboard/Panels/ImportExport.php:79
+msgid "Import settings"
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:80
+msgid "Import your theme settings from another website."
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:87
+#: app/admin/dashboard/Panels/ImportExport.php:109
+msgid "Settings code"
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:88
+msgid "Enter your settings code"
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:96
+msgid "Import"
+msgstr "استيراد"
+
+#: app/admin/dashboard/Panels/ImportExport.php:102
+msgid "Export your theme settings to use on another website."
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:126
+msgid "Theme settings import code is invalid."
+msgstr ""
+
+#: app/admin/dashboard/Panels/ImportExport.php:139
+msgid "Settings has been imported successfully!"
+msgstr ""
+
+#: app/classes/AdminPanel.php:116
+msgid "Settings has been updated successfully!"
+msgstr ""
+
+#: app/classes/CategoryIcon.php:101
+msgid "Term Icon"
+msgstr ""
+
+#: app/classes/CategoryIcon.php:102
+msgid "Terms can have unique icons to help separate them from each other."
+msgstr ""
+
+#: app/classes/CategoryLayout.php:161 app/classes/CategoryLayout.php:214
+#: app/classes/CategoryLayout.php:331 app/classes/CategoryLayout.php:385
+msgid "Category layout"
+msgstr ""
+
+#: app/classes/CategoryLayout.php:162
+msgid "This option allows to customize category layout ."
+msgstr ""
+
+#: app/classes/CategoryLayout.php:334 app/classes/CategoryLayout.php:361
+#: app/classes/CategoryLayout.php:388
+msgid "Softwares block"
+msgstr ""
+
+#: app/classes/CategoryLayout.php:335 app/classes/CategoryLayout.php:362
+#: app/classes/CategoryLayout.php:389
+msgid "Articles block"
+msgstr ""
+
+#: app/classes/CustomField.php:200
+msgid "Upload"
+msgstr "رفع"
+
+#: app/classes/CustomField.php:223 app/translations/dashboard.php:22
+msgid "Delete"
+msgstr "حذف"
+
+#: app/classes/CustomMenu.php:205
+msgid "Menu Icon"
+msgstr ""
+
+#: app/classes/CustomMenu.php:327
+#, php-format
+msgid "%s (Invalid)"
+msgstr ""
+
+#: app/classes/CustomMenu.php:331
+#, php-format
+msgid "%s (Pending)"
+msgstr ""
+
+#: app/classes/CustomMenu.php:344
+msgid "sub item"
+msgstr ""
+
+#: app/classes/CustomMenu.php:359
+msgid "Move up"
+msgstr ""
+
+#: app/classes/CustomMenu.php:372
+msgid "Move down"
+msgstr ""
+
+#: app/classes/CustomMenu.php:374 app/classes/CustomMenu.php:376
+msgid "Edit Menu Item"
+msgstr ""
+
+#: app/classes/CustomMenu.php:385
+msgid "URL"
+msgstr "رابط"
+
+#: app/classes/CustomMenu.php:392
+msgid "Navigation Label"
+msgstr "التسمية"
+
+#: app/classes/CustomMenu.php:398
+msgid "Title Attribute"
+msgstr "العنوان"
+
+#: app/classes/CustomMenu.php:405
+msgid "Open link in a new window/tab"
+msgstr ""
+
+#: app/classes/CustomMenu.php:410
+msgid "CSS Classes (optional)"
+msgstr "تصنيفات CSS (اختياري)"
+
+#: app/classes/CustomMenu.php:416
+msgid "Link Relationship (XFN)"
+msgstr ""
+
+#: app/classes/CustomMenu.php:422
+msgid "Description"
+msgstr "وصف"
+
+#: app/classes/CustomMenu.php:424
+msgid ""
+"The description will be displayed in the menu if the current theme supports "
+"it."
+msgstr "سيتم عرض الوصف في القائمة إذا كان القالب الحالي يدعم ذلك."
+
+#: app/classes/CustomMenu.php:439
+msgid "Move"
+msgstr ""
+
+#: app/classes/CustomMenu.php:440
+msgid "Up one"
+msgstr ""
+
+#: app/classes/CustomMenu.php:441
+msgid "Down one"
+msgstr ""
+
+#: app/classes/CustomMenu.php:444
+msgid "To the top"
+msgstr ""
+
+#: app/classes/CustomMenu.php:451
+#, php-format
+msgid "Original: %s"
+msgstr "أصلي: %s"
+
+#: app/classes/CustomMenu.php:464
+msgid "Remove"
+msgstr "حذف"
+
+#: app/classes/CustomMenu.php:465
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: app/classes/DeveloperTaxonomy.php:11
+msgctxt "taxonomy general name"
+msgid "Developer"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:12
+msgctxt "taxonomy singular name"
+msgid "Developer"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:13
+msgid "Search developers"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:14
+msgid "All developers"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:15 app/classes/DeveloperTaxonomy.php:16
+msgid "Parent developer category"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:17
+msgid "Edit developer category"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:18
+msgid "Update developer category"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:19
+msgid "Add New developer category"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:20
+msgid "New developer category Name"
+msgstr ""
+
+#: app/classes/DeveloperTaxonomy.php:21
+msgid "Developers"
+msgstr ""
+
+#: app/classes/HttpRequest.php:59 app/classes/HttpRequest.php:86
+msgid "Error handling body response"
+msgstr ""
+
+#: app/classes/HttpRequest.php:64
+msgid "An error occured"
+msgstr ""
+
+#: app/classes/HttpRequest.php:90
+msgid "The distant server replied with: "
+msgstr ""
+
+#: app/classes/HttpRequest.php:104
+msgid "Invalid URL provided."
+msgstr ""
+
+#: app/classes/HttpRequest.php:108
+msgid "Invalid Filename provided."
+msgstr ""
+
+#: app/classes/HttpRequest.php:114
+msgid "Could not create temporary file."
+msgstr ""
+
+#: app/classes/IconsGenerator.php:163
+msgid "Permission denied!"
+msgstr ""
+
+#: app/classes/IconsGenerator.php:168
+msgid "Icons added successfully!"
+msgstr ""
+
+#: app/classes/IconsGenerator.php:184
+msgid "Error generating icons!"
+msgstr ""
+
+#: app/classes/IconsGenerator.php:313
+msgid "Font zip file not found"
+msgstr ""
+
+#: app/classes/IconsGenerator.php:316 app/classes/IconsGenerator.php:355
+msgid "Can't open the zip file"
+msgstr ""
+
+#: app/classes/IconsGenerator.php:344
+msgid "Can't copy the style file"
+msgstr ""
+
+#: app/classes/IconsGenerator.php:370
+msgid "Can't move the font file"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:18 app/classes/RegisterSoftware.php:20
+#: app/functions/translations.php:43
+msgid "Softwares"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:19 app/classes/RegisterSoftware.php:21
+#: app/functions/translations.php:44 app/functions/translations.php:101
+msgid "Software"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:22
+msgid "Add New"
+msgstr "إضافة جديد"
+
+#: app/classes/RegisterSoftware.php:23
+msgid "Add New Software"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:24
+msgid "New Software"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:25
+msgid "Edit Software"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:26
+msgid "View Software"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:27
+msgid "All Softwares"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:28
+msgid "Search Softwares"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:29
+msgid "Parent Softwares"
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:30
+msgid "No softwares found."
+msgstr ""
+
+#: app/classes/RegisterSoftware.php:31
+msgid "No softwares found in Trash."
+msgstr ""
+
+#: app/classes/SoftwareMetabox.php:52
+msgid "Software details has been successfully removed!"
+msgstr ""
+
+#: app/classes/SoftwareMetabox.php:81
+msgid "Software details has been successfully saved!"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:11
+msgctxt "taxonomy general name"
+msgid "Apps categories"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:12
+msgctxt "taxonomy singular name"
+msgid "Apps category"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:13
+msgid "Search categories"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:14
+msgid "All categories"
+msgstr "جميع الفئات"
+
+#: app/classes/SoftwareTaxonomy.php:15 app/classes/SoftwareTaxonomy.php:16
+msgid "Parent category"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:17
+msgid "Edit category"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:18
+msgid "Update category"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:19
+msgid "Add New category"
+msgstr ""
+
+#: app/classes/SoftwareTaxonomy.php:20
+msgid "New category Name"
+msgstr ""
+
+#: app/classes/ThemeUpdater.php:82
+msgid "Failed to unzip the update file."
+msgstr ""
+
+#: app/functions/admin-ajax.php:6
+msgid "Error Occurred."
+msgstr ""
+
+#: app/functions/admin-ajax.php:12
+msgid "Activation Code Can't Be Empty"
+msgstr ""
+
+#: app/functions/admin-ajax.php:15
+msgid "Please Provide A valid Activation Code."
+msgstr ""
+
+#: app/functions/admin-ajax.php:17
+msgid "Congratulations! Your Theme Has Been Activated."
+msgstr ""
+
+#: app/functions/ajax.php:59 search.php:61
+msgid "No results found."
+msgstr ""
+
+#: app/functions/pagination.php:62 app/functions/translations.php:51
+#: comments.php:41
+msgid "Previous"
+msgstr "سابق"
+
+#: app/functions/pagination.php:92 app/functions/translations.php:50
+#: comments.php:41
+msgid "Next"
+msgstr "التالى"
+
+#: app/functions/setup.php:19
+msgid "Primary Menu"
+msgstr "القائمة الأساسية"
+
+#: app/functions/setup.php:20
+msgid "Footer Navigation"
+msgstr ""
+
+#: app/functions/setup.php:358
+msgid "Releases of"
+msgstr ""
+
+#: app/functions/translations.php:45
+msgid "Comment"
+msgstr "تعليق"
+
+#: app/functions/translations.php:46
+msgid "Comments %"
+msgstr ""
+
+#: app/functions/translations.php:49
+msgid "Articles"
+msgstr "مقالات"
+
+#: app/functions/translations.php:52
+msgid "Downloading"
+msgstr ""
+
+#: app/functions/translations.php:53
+msgid "Click on link below to redirect you to downloading page"
+msgstr ""
+
+#: app/functions/translations.php:55
+msgid "Notice"
+msgstr ""
+
+#: app/functions/translations.php:56
+msgid "Blog description"
+msgstr ""
+
+#: app/functions/translations.php:57 download.php:77
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+#: app/functions/translations.php:58
+msgid "Last update"
+msgstr ""
+
+#: app/functions/translations.php:59
+msgid "Useful Links"
+msgstr ""
+
+#: app/functions/translations.php:60
+msgid "You may like"
+msgstr ""
+
+#: app/functions/translations.php:62
+msgid "Follower"
+msgstr "متابع"
+
+#: app/functions/translations.php:63
+msgid "Google_plus followers"
+msgstr ""
+
+#: app/functions/translations.php:65 app/functions/translations.php:113
+msgid "Software name"
+msgstr ""
+
+#: app/functions/translations.php:68
+msgid "No More Posts"
+msgstr ""
+
+#: app/functions/translations.php:69
+msgid "View all results"
+msgstr ""
+
+#: app/functions/translations.php:70 app/parts/breadcrumbs.php:17
+#: app/parts/breadcrumbs.php:19 app/views/common/breadcrumbs.php:20
+#: app/views/common/breadcrumbs.php:22
+msgid "Home"
+msgstr "الرئيسية"
+
+#: app/functions/translations.php:71
+msgid "page"
+msgstr ""
+
+#: app/functions/translations.php:73
+msgid "Previous page"
+msgstr ""
+
+#: app/functions/translations.php:74
+msgid "Next page"
+msgstr ""
+
+#: app/functions/translations.php:75
+msgid "First"
+msgstr "الأول"
+
+#: app/functions/translations.php:76
+msgid "Last"
+msgstr "الاخير"
+
+#: app/functions/translations.php:77 app/views/blocks/partials/head.php:18
+msgid "More"
+msgstr "المزيد من المعلومات"
+
+#: app/functions/translations.php:78
+#, php-format
+msgid "%s ago"
+msgstr "%s مضت"
+
+#: app/functions/translations.php:79
+msgid "Menu"
+msgstr "قائمة"
+
+#: app/functions/translations.php:80
+msgid "Top menu"
+msgstr ""
+
+#: app/functions/translations.php:81
+msgid "Primary menu"
+msgstr "القائمة الأساسية"
+
+#: app/functions/translations.php:82
+msgid "Footer menu"
+msgstr ""
+
+#: app/functions/translations.php:83
+msgid "Welcome"
+msgstr "مرحبا"
+
+#: app/functions/translations.php:84
+msgid "Pages"
+msgstr "صفحات"
+
+#: app/functions/translations.php:85 app/widgets/category-widget.php:168
+#: app/widgets/footer-category-widget.php:101
+msgid "Categories"
+msgstr "الفئات"
+
+#: app/functions/translations.php:87
+msgid "Tags"
+msgstr "الوسوم"
+
+#: app/functions/translations.php:88
+msgid "Authors"
+msgstr "المؤلفون"
+
+#: app/functions/translations.php:89
+msgid "Archives"
+msgstr ""
+
+#: app/functions/translations.php:90
+msgid "Trending"
+msgstr "الشائع"
+
+#: app/functions/translations.php:91
+msgid "Notifications"
+msgstr ""
+
+#: app/functions/translations.php:92
+msgid "Show More"
+msgstr ""
+
+#: app/functions/translations.php:93
+msgid "Load More"
+msgstr "تحميل المزيد"
+
+#: app/functions/translations.php:94
+msgid "Show Less"
+msgstr ""
+
+#: app/functions/translations.php:95
+msgid "km/h"
+msgstr ""
+
+#: app/functions/translations.php:96
+msgid "mph"
+msgstr ""
+
+#: app/functions/translations.php:97
+msgid "Random posts"
+msgstr ""
+
+#: app/functions/translations.php:99
+msgid "Random"
+msgstr "عشوائي"
+
+#: app/functions/translations.php:100
+msgid "Post"
+msgstr "بريد"
+
+#: app/functions/translations.php:102
+msgid "Recent posts"
+msgstr ""
+
+#: app/functions/translations.php:103
+msgid "Popular posts"
+msgstr ""
+
+#: app/functions/translations.php:107
+msgid "Software block"
+msgstr ""
+
+#: app/functions/translations.php:108
+msgid "Block title"
+msgstr ""
+
+#: app/functions/translations.php:114
+msgid "Software author"
+msgstr ""
+
+#: app/functions/translations.php:115
+msgid "Author website"
+msgstr ""
+
+#: app/functions/translations.php:116
+msgid "Software filename"
+msgstr ""
+
+#: app/functions/translations.php:117
+msgid "Software language"
+msgstr ""
+
+#: app/functions/translations.php:118
+msgid "Software release"
+msgstr ""
+
+#: app/functions/translations.php:119
+msgid "Software size"
+msgstr ""
+
+#: app/functions/translations.php:120
+msgid "Software license"
+msgstr ""
+
+#: app/functions/translations.php:121
+msgid "Software schema"
+msgstr ""
+
+#: app/functions/translations.php:122
+msgid "Software version"
+msgstr ""
+
+#: app/functions/translations.php:123
+msgid "Software operating system"
+msgstr ""
+
+#: app/functions/translations.php:124
+msgid "Software logo"
+msgstr ""
+
+#: app/functions/translations.php:126
+msgid "Software download links"
+msgstr ""
+
+#: app/functions/translations.php:127
+msgid "Software screenshots"
+msgstr ""
+
+#: app/functions/translations.php:128 app/functions/translations.php:129
+msgid "Block icon"
+msgstr ""
+
+#: app/functions/translations.php:130
+msgid "Orderby"
+msgstr ""
+
+#: app/functions/translations.php:133
+msgid "at"
+msgstr ""
+
+#: app/functions/translations.php:134
+msgid "Likes"
+msgstr "الإعجابات"
+
+#: app/functions/translations.php:135
+msgid "Add comment"
+msgstr ""
+
+#: app/functions/translations.php:136
+msgid "Comment help"
+msgstr ""
+
+#: app/functions/translations.php:137
+msgid "Quotation"
+msgstr ""
+
+#: app/functions/translations.php:138
+msgid "Write comment here"
+msgstr ""
+
+#: app/functions/translations.php:139
+msgid "Your comment is awaiting moderation."
+msgstr "تعليقك ينتظر الموافقة عليه."
+
+#: app/functions/translations.php:141
+msgid "Similar softwares"
+msgstr ""
+
+#: app/functions/translations.php:143
+msgid "Website Performance"
+msgstr ""
+
+#: app/functions/translations.php:144
+msgid "Enable lazyload for scripts"
+msgstr ""
+
+#: app/functions/translations.php:145
+msgid "Enable lazyload for ads"
+msgstr ""
+
+#: app/functions/translations.php:146
+msgid "Enable lazyload for images"
+msgstr ""
+
+#: app/functions/translations.php:147
+msgid ""
+"This option will defer ads loading until user perform one of these actions: "
+"Click on the page, Scroll, Move the mouse over the page. This option may "
+"decrease your ads revenue, please test it."
+msgstr ""
+
+#: app/functions/translations.php:148
+msgid ""
+"This option will defer scripts loading until user perform one of these "
+"actions: Click on the page, Scroll, Move the mouse over the page"
+msgstr ""
+
+#: app/functions/translations.php:149
+msgid "Slider block"
+msgstr ""
+
+#: app/functions/translations.php:150
+msgid "Apps grid block"
+msgstr ""
+
+#: app/functions/translations.php:151
+msgid "Apps one column block"
+msgstr ""
+
+#: app/functions/translations.php:152
+msgid "Apps two columns block"
+msgstr ""
+
+#: app/functions/translations.php:153
+msgid "Posts grid block"
+msgstr ""
+
+#: app/functions/translations.php:154
+msgid "Posts one column block"
+msgstr ""
+
+#: app/parts/breadcrumbs.php:32 app/views/common/breadcrumbs.php:42
+msgid "Versions"
+msgstr "إصدارات"
+
+#: app/parts/not-found.php:2
+msgid "Not Found!"
+msgstr ""
+
+#: app/parts/not-found.php:3
+msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr "يبدو أنه لم يتم العثور على أي. حاول البحث مجددا؟"
+
+#: app/parts/share.php:40
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: app/parts/soft-screenshots.php:16 app/parts/soft-screenshots.php:17
+#: app/parts/soft-screenshots.php:19
+msgid "Software screenshot"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:369
+msgid "Buttons"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:373
+msgid "Button - Small - Red"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:381
+msgid "Button - Small - Blue"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:389
+msgid "Button - Small - Green"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:397
+msgid "Button - Medium - Red"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:405
+msgid "Button - Medium - Blue"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:413
+msgid "Button - Medium - Green"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:421
+msgid "Button - Large - Red"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:429
+msgid "Button - Large - Blue"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:437
+msgid "Button - Large - Green"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:447
+msgid "Custom List"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:451
+msgid "Pros"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:474
+msgid "Alerts"
+msgstr "التنبيهات"
+
+#: app/shortcodes/ShortcodeManager.php:478
+msgid "Alert - Success"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:487
+msgid "Alert - Info"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:496
+msgid "Alert - Warning"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:505
+msgid "Alert - Danger"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:520
+msgid "shortcode_ad1"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:529
+msgid "shortcode_ad2"
+msgstr ""
+
+#: app/shortcodes/ShortcodeManager.php:538
+msgid "shortcode_ad3"
+msgstr ""
+
+#: app/translations/dashboard.php:4
+msgid "Start typing"
+msgstr ""
+
+#: app/translations/dashboard.php:5
+msgid "Actions"
+msgstr "أنشطة"
+
+#: app/translations/dashboard.php:6
+msgid "No :name found"
+msgstr ""
+
+#: app/translations/dashboard.php:7
+msgid "No :name added yet"
+msgstr ""
+
+#: app/translations/dashboard.php:8
+msgid ":from - :to Of :of"
+msgstr ""
+
+#: app/translations/dashboard.php:9
+msgid "Items per page"
+msgstr ""
+
+#: app/translations/dashboard.php:10
+msgid "Retreiving items..."
+msgstr ""
+
+#: app/translations/dashboard.php:11
+msgid "Selected items: :number"
+msgstr ""
+
+#: app/translations/dashboard.php:12
+msgid "Confirm deletion"
+msgstr ""
+
+#: app/translations/dashboard.php:13
+msgid "Are you sure you want to delete this :item?"
+msgstr ""
+
+#: app/translations/dashboard.php:14
+msgid "Yes"
+msgstr "نعم"
+
+#: app/translations/dashboard.php:15
+msgid "No"
+msgstr "لا"
+
+#: app/translations/dashboard.php:16
+msgid "The :field field is required"
+msgstr ""
+
+#: app/translations/dashboard.php:17
+msgid "The :field must of type :type"
+msgstr ""
+
+#: app/translations/dashboard.php:18
+msgid "Data has been saved successfully"
+msgstr ""
+
+#: app/translations/dashboard.php:19
+msgid ":name is copied to clipboard!"
+msgstr ""
+
+#: app/translations/dashboard.php:20
+msgid "Not set"
+msgstr "غير مضبوط"
+
+#: app/translations/dashboard.php:21
+msgid "Duplicate"
+msgstr ""
+
+#: app/translations/dashboard.php:23
+msgid "Arrange"
+msgstr ""
+
+#: app/translations/dashboard.php:24
+msgid "Edit"
+msgstr "تعديل"
+
+#: app/translations/dashboard.php:26
+msgid "Value"
+msgstr "قيمة"
+
+#: app/translations/dashboard.php:27
+msgid "Select all"
+msgstr ""
+
+#: app/translations/dashboard.php:28
+msgid "Unselect all"
+msgstr ""
+
+#: app/translations/dashboard.php:29
+msgid "Multiple choices"
+msgstr ""
+
+#: app/translations/dashboard.php:30
+msgid "Installed icons"
+msgstr ""
+
+#: app/translations/dashboard.php:31
+msgid "Search in icons"
+msgstr ""
+
+#: app/translations/dashboard.php:32
+msgid "Add more"
+msgstr ""
+
+#: app/translations/dashboard.php:33
+msgid "Options are unavailable"
+msgstr ""
+
+#: app/translations/dashboard.php:34
+msgid "Press Ctrl + X keys to reset default value."
+msgstr ""
+
+#: app/views/blocks/partials/button-more.php:3
+msgid "Read more &raquo;"
+msgstr ""
+
+#: app/views/common/faq.php:4
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: app/widgets/ad-widget.php:13
+msgid "Width: 300px, Height: auto"
+msgstr ""
+
+#: app/widgets/ad-widget.php:15
+msgid "Responsive ad 300*auto"
+msgstr ""
+
+#: app/widgets/ad-widget.php:55
+msgid "Advertisement"
+msgstr ""
+
+#: app/widgets/ad-widget.php:68 app/widgets/post-widget.php:112
+#: app/widgets/software-widget.php:127
+msgid "Hide Title"
+msgstr ""
+
+#: app/widgets/ad-widget.php:72
+msgid "Hide Icon"
+msgstr ""
+
+#: app/widgets/ad-widget.php:76
+msgid "Ad code"
+msgstr ""
+
+#: app/widgets/ad-widget.php:80 app/widgets/category-widget.php:187
+#: app/widgets/post-widget.php:136 app/widgets/software-widget.php:155
+msgid "Widget icon"
+msgstr ""
+
+#: app/widgets/category-widget.php:15
+msgid "Category Widget"
+msgstr ""
+
+#: app/widgets/category-widget.php:60 app/widgets/footer-category-widget.php:48
+#, php-format
+msgid "View all posts in %s"
+msgstr ""
+
+#: app/widgets/category-widget.php:104
+msgid "Hide Category icon"
+msgstr ""
+
+#: app/widgets/category-widget.php:111
+msgid "Display format"
+msgstr ""
+
+#: app/widgets/category-widget.php:128
+#: app/widgets/footer-category-widget.php:73
+msgid "Check categories to display"
+msgstr ""
+
+#: app/widgets/category-widget.php:151
+#: app/widgets/footer-category-widget.php:92
+msgid "Software categories"
+msgstr ""
+
+#: app/widgets/footer-category-widget.php:14
+msgid "Footer Category Widget"
+msgstr ""
+
+#: app/widgets/footer-widget.php:13
+msgid "Footer Post widget"
+msgstr ""
+
+#: app/widgets/footer-widget.php:61
+msgid "Recent softwares"
+msgstr ""
+
+#: app/widgets/post-widget.php:13
+msgid "Post widget"
+msgstr ""
+
+#: app/widgets/post-widget.php:97
+msgid "Latest articles"
+msgstr ""
+
+#: app/widgets/software-widget.php:13
+msgid "Software widget"
+msgstr ""
+
+#: app/widgets/software-widget.php:111
+msgid "Latest software"
+msgstr ""
+
+#: app/widgets/software-widget.php:132
+msgid "Hide icon"
+msgstr ""
+
+#: app/widgets/tabbed-widget.php:13
+msgid "Tabs"
+msgstr ""
+
+#: app/widgets/tabbed-widget.php:127
+msgid "Hide title"
+msgstr ""
+
+#: app/widgets/tabbed-widget.php:130
+msgid "Check systems to display"
+msgstr ""
+
+#: app/widgets/tabbed-widget.php:133
+msgid "Systems"
+msgstr ""
+
+#: app/widgets/widgets.php:13
+msgid "Home page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:15
+msgid "The Home page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:19
+msgid "Software Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:21
+msgid "The Software page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:25
+msgid "Post Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:27
+msgid "The Post Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:31
+msgid "Category Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:33
+msgid "The normal category category Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:37
+msgid "Software category Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:39
+msgid "The Software category page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:43
+msgid "Developer Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:45
+msgid "The developer Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:49 app/widgets/widgets.php:51
+msgid "Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:55
+msgid "Download Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:57
+msgid "The Download Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:61
+msgid "Version Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:63
+msgid "The Version Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:67
+msgid "Footer Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:69
+msgid "The Footer Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:73
+msgid "Tags Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:75
+msgid "The Tags Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:79
+msgid "Search Page Widget Area"
+msgstr ""
+
+#: app/widgets/widgets.php:81
+msgid "The Search Page Page Widget Area"
+msgstr ""
+
+#: category.php:47 tag.php:43 taxonomy-categories.php:50
+#: taxonomy-developer.php:50
+msgid "There are currently no items in this category."
+msgstr ""
+
+#: download.php:72
+msgid "Your download will start shortly!"
+msgstr ""
+
+#: download.php:89 download.php:94
+msgid "More links"
+msgstr ""
+
+#: download.php:103
+msgid "Other versions"
+msgstr ""
+
+#: download.php:131
+msgid "Your download started successfully."
+msgstr ""
+
+#: download.php:132
+msgid "click here"
+msgstr ""
+
+#: download.php:133
+msgid "Your file is ready :link to start downloading."
+msgstr ""
+
+#: functions.php:10
+msgid "SoftDown"
+msgstr ""
+
+#: index.php:43
+msgid "There are currently no posts added yet."
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "big_int"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "num"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:243
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:244
+#: node_modules/yargs/build/lib/usage.js:321
+#: node_modules/yargs/build/lib/usage.js:323
+msgid "string"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "template_head"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "comment2"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "regexp"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "operator"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "eof"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "expand"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "punc"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "arrow"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "name"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "atom"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "keyword"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "("
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid ")"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid ":"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid ";"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid ","
+msgstr ","
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "]"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "}"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "{"
+msgstr ""
+
+#: node_modules/html-minifier-terser/node_modules/terser/dist/bundle.min.js:1
+msgid "["
+msgstr ""
+
+#: node_modules/moment/min/locales.min.js:1
+msgid "s"
+msgstr ""
+
+#: node_modules/moment/min/locales.min.js:1
+msgid "m"
+msgstr ""
+
+#: node_modules/moment/min/locales.min.js:1
+msgid "h"
+msgstr ""
+
+#: node_modules/moment/min/locales.min.js:1
+msgid "d"
+msgstr ""
+
+#: node_modules/moment/min/locales.min.js:1
+msgid "M"
+msgstr ""
+
+#: node_modules/moment/min/locales.min.js:1
+msgid "y"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs-parser/index.js:306
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:428
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:442
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:495
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:431
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:445
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:498
+#, javascript-format
+msgid "Not enough arguments following: %s"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs-parser/index.js:454
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:634
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:635
+#, javascript-format
+msgid "Invalid JSON config file: %s"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:169
+#: node_modules/yargs/build/lib/usage.js:198
+msgid "Commands:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:177
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:407
+#: node_modules/yargs/build/lib/usage.js:479
+msgid "default:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:179
+#: node_modules/yargs/build/lib/usage.js:219
+msgid "aliases:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:241
+#: node_modules/yargs/build/lib/usage.js:317
+msgid "boolean"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:242
+#: node_modules/yargs/build/lib/usage.js:319
+msgid "count"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:245
+#: node_modules/yargs/build/lib/usage.js:325
+msgid "array"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:246
+#: node_modules/yargs/build/lib/usage.js:327
+msgid "number"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:250
+#: node_modules/yargs/build/lib/usage.js:336
+msgid "required"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:251
+#: node_modules/yargs/build/lib/usage.js:338
+msgid "choices:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:270
+#: node_modules/yargs/build/lib/usage.js:357
+msgid "Examples:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/usage.js:385
+#: node_modules/yargs/build/lib/usage.js:462
+msgid "generated-value"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:27
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:50
+#, javascript-format
+msgid "Not enough non-option arguments: got %s, need at least %s"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:38
+#, javascript-format
+msgid "Too many non-option arguments: got %s, maximum of %s"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:186
+#: node_modules/yargs/build/lib/validation.js:160
+msgid "Invalid values:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:189
+#: node_modules/yargs/build/lib/validation.js:162
+#, javascript-format
+msgid "Argument: %s, Given: %s, Choices: %s"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:219
+#: node_modules/yargs/build/lib/yargs-factory.js:181
+#, javascript-format
+msgid "Argument check failed: %s"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:284
+#: node_modules/yargs/build/lib/validation.js:221
+msgid "Implications failed:"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:314
+#: node_modules/yargs/build/lib/validation.js:255
+#: node_modules/yargs/build/lib/validation.js:266
+#, javascript-format
+msgid "Arguments %s and %s are mutually exclusive"
+msgstr ""
+
+#: node_modules/purify-css/node_modules/yargs/lib/validation.js:333
+#: node_modules/yargs/build/lib/validation.js:285
+#, javascript-format
+msgid "Did you mean %s?"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "opera"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "firefox"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "win"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "android"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "mac os x"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "linux"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "sunos"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "freebsd"
+msgstr ""
+
+#: node_modules/tinymce/plugins/lists/plugin.min.js:9
+msgid "cros"
+msgstr ""
+
+#: node_modules/tinymce/themes/silver/theme.min.js:9
+msgid "Cannot set source of a broadcasted event"
+msgstr ""
+
+#: node_modules/tinymce/themes/silver/theme.min.js:9
+msgid "Cannot get source of a broadcasted event"
+msgstr ""
+
+#: node_modules/vuedraggable/dist/vuedraggable.umd.min.js:1
+msgid "hidden"
+msgstr ""
+
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:419
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:422
+#, javascript-format
+msgid "Argument unexpected for: %s"
+msgstr ""
+
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:963
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:964
+#, javascript-format
+msgid "Invalid configuration: %s, opts.count excludes opts.array."
+msgstr ""
+
+#: node_modules/yargs-parser/build/lib/yargs-parser.js:967
+#: node_modules/yargs/node_modules/yargs-parser/build/lib/yargs-parser.js:968
+#, javascript-format
+msgid "Invalid configuration: %s, opts.count excludes opts.narg."
+msgstr ""
+
+#: node_modules/yargs/build/lib/usage.js:92
+msgid "Positionals:"
+msgstr ""
+
+#: node_modules/yargs/build/lib/usage.js:189
+#: node_modules/yargs/build/lib/usage.js:192
+msgid "command"
+msgstr ""
+
+#: node_modules/yargs/build/lib/usage.js:217
+msgid "default"
+msgstr ""
+
+#: node_modules/yargs/build/lib/usage.js:223
+#: node_modules/yargs/build/lib/usage.js:329
+#, javascript-format
+msgid "deprecated: %s"
+msgstr ""
+
+#: node_modules/yargs/build/lib/usage.js:226
+#: node_modules/yargs/build/lib/usage.js:330
+msgid "deprecated"
+msgstr ""
+
+#: node_modules/yargs/build/lib/usage.js:245
+msgid "Options:"
+msgstr "الخيارات:"
+
+#: search.php:17
+msgid "Search Reasults for"
+msgstr ""
+
+#: single-software.php:34 single-software.php:81 single-software.php:105
+#: single.php:46
+msgid "Share this software"
+msgstr ""
+
+#: single-software.php:55
+msgid "Download from google play"
+msgstr ""
+
+#: single.php:27
+msgid "Share this post"
+msgstr "نشر هذا المقال"

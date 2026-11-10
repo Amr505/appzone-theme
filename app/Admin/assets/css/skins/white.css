@@ -1,0 +1,164 @@
+.white #footer .widget ul, .white #footer .widget div, .white #footer .widget .title{
+  color:#6d6e6f;
+}
+
+.white .footer_2, .white .totop, .white #footer #searchsubmit{
+  background-color:#6d6e6f;
+}
+
+.white .block-header .bicon, .white .widget-header .bicon, .white .block_grid .block-content ul li:hover .soft-infos, .white #submit, .white .col-link .dlink, .white .softs-tabs .active, .white .search-button, .white .sb-icon-search, .white .sb-icon-remove, .white .primary-menu .menu .mega-menu-block, .white .primary-menu .menu li:hover{
+  background-color:#6d6e6f;
+  color:#fff;
+}
+
+.white .widget_search #searchsubmit, .white .category_widget li:hover, .white .category_widget li.active, .white .social-mobile, .white .primary-menu, .white #footer{
+  background-color:#fff;
+}
+
+.white .footer_category_widget li a{
+  border-color:#6d6e6f;
+}
+
+.white .primary-menu .menu .mega-menu-block ul li, .white .primary-menu .menu li:hover{
+  border-color:#5e5f61;
+}
+
+.white .primary-menu .menu .mega-menu-block ul li.secondary-menu-active, .white .primary-menu .menu .mega-menu-block ul li:hover{
+  background-color:#5e5f61;
+}
+
+.white .software-header .free, .white .dl .btn, .white .dl{
+  background-color:#7cbc28;
+}
+
+.white{
+}
+.white .searchform .search-input{
+  background-color:#6d6e6f;
+}
+.white .searching .search-input{
+  color:#fff;
+}
+.white .primary-menu .menu{
+  color:#6d6e6f;
+}
+.white .primary-menu .menu .mega-menu-block::before{
+  border-color:transparent #6d6e6f transparent transparent;
+}
+.white .mobile .menu{
+  background-color:rgba(255, 255, 255, 0.97);
+}
+.white .social-mobile li{
+  background-color:#eaebef;
+}
+.white .social-menu li a{
+  color:#6d6e6f;
+}
+.white .social-menu li a:hover{
+  color:#000;
+}
+.white .footer_2 .social-menu li a{
+  color:#fff;
+}
+.white .block-header, .white .widget .widget-header, .white .widget_tabs .n-title{
+  border-bottom:2px solid #6d6e6f;
+}
+.white .softs-tabs{
+  color:#fff;
+}
+.white .col-link .bicon{
+  border-color:#545555;
+}
+.white .col-link .dlink:hover, .white .col-links .dlink:hover{
+  box-shadow:0 8px 8px -4px rgba(58, 59, 60, 0.49);
+}
+.white .col-link .dlink:hover, .white .col-links .dlink:hover{
+  box-shadow:0 0.5rem 1.5rem 0 rgba(109, 110, 111, 0.15), 0 0 0 0.25rem rgba(109, 110, 111, 0.15);
+}
+.white .dlink.temp-default .bicon, .white .dlink.temp-3 .bicon{
+  border-color:#545555;
+}
+.white .columns .col-label, .white .rows .col-label, .white .lines .col-label{
+  color:#000000;
+  background:rgba(56, 55, 55, 0.22);
+}
+.white .columns .col-val, .white .rows .col-val, .white .lines .col-val{
+  color:#585558;
+  background:rgba(56, 55, 55, 0.06);
+}
+.white .lines .col-label{
+  width:30%;
+  float:right;
+  text-align:right;
+  padding-right:10px;
+  background:linear-gradient(to left, rgba(56, 55, 55, 0.32), rgba(56, 55, 55, 0.07));
+}
+.white .lines .col-val{
+  width:70%;
+  float:right;
+  text-align:right;
+  padding-right:10px;
+}
+.white .lines .col-12{
+  margin-bottom:0;
+  padding:0;
+}
+.white .lines .col-3{
+  padding:0;
+  margin-bottom:5px;
+  width:100%;
+}
+.white #footer .widget .widget-header{
+  background-color:#6d6e6f;
+  border-bottom:1px solid #6d6e6f;
+  margin-bottom:2px;
+  color:#fff;
+  padding:0 15px;
+  border-radius:5px;
+}
+.white #footer .widget .title{
+  border-bottom:1px solid #6d6e6f;
+}
+.white #footer .widget li a:hover{
+  background-color:rgba(109, 110, 111, 0.11);
+  color:#1a77f4;
+}
+.white #footer #s{
+  border:1px solid hsla(86deg, 85%, 26%, 0.29);
+}
+.white #footer #searchsubmit{
+  color:#fff;
+}
+.white .totop{
+  color:#fff;
+}
+.white .block_grid .soft:hover .soft-infos .soft-title, .white .slider_block .soft:hover .soft-infos .soft-title{
+  color:#1a77f4;
+}
+
+@media screen and (max-width: 768px){
+  .white .primary-menu .menu li{
+    border-bottom:1px solid #eaebef;
+  }
+  .white .primary-menu .menu li:hover{
+    background-color:#6d6e6f;
+  }
+  .white .search-button{
+    color:#6d6e6f;
+    border-color:#eaebef;
+    background-color:transparent;
+  }
+  .white .gn-icon.opened{
+    border-bottom:1px solid #eaebef;
+    background:#fff;
+  }
+  .white .bar1, .white .bar2, .white .bar3{
+    background-color:#6d6e6f;
+  }
+  .white #load-results,
+  .white .search.is-open .search-input,
+  .white .go-i,
+  .white .softs-tabs li:hover:not(.active) .icon:before{
+    color:#fff;
+  }
+}

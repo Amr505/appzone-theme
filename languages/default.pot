@@ -1,0 +1,622 @@
+# WordPress Blank Pot
+# Copyright (C) 2014 ...
+# This file is distributed under the GNU General Public License v2 or later.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: "
+"Baramij 1.0\n"
+"POT-Creation-Date: "
+"2018-03-29 15:54+0000\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Your "
+"Name Redouane Zouazou\n"
+"Language-Team: "
+"zouazou_2007@hotmail."
+"com\n"
+"Report-Msgid-Bugs-To: "
+"Translator Name "
+"<translations@example."
+"com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/"
+"plain; charset=UTF-8\n"
+"Content-Transfer-"
+"Encoding: 8bit\n"
+"Plural-Forms: "
+"nplurals=2; plural=n != "
+"1;\n"
+"X-Textdomain-Support: "
+"yesX-Generator: Poedit "
+"1.6.4\n"
+"X-Poedit-SourceCharset: "
+"UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;esc_html_e;"
+"esc_html_x:1,2c;"
+"esc_html__;esc_attr_e;"
+"esc_attr_x:1,2c;"
+"esc_attr__;_ex:1,2c;"
+"_nx:4c,1,2;"
+"_nx_noop:4c,1,2;_x:1,2c;"
+"_n:1,2;_n_noop:1,2;"
+"__ngettext:1,2;"
+"__ngettext_noop:1,2;_c,"
+"_nc:4c,1,2\n"
+"X-Poedit-Basepath: ..\n"
+"Language: en_US\n"
+"X-Generator: Poedit "
+"2.0.3\n"
+"X-Poedit-"
+"SearchPath-0: .\n"
+
+#: 404.php:21
+msgid ""
+"Oops! That page "
+"can&rsquo;t be found."
+msgstr ""
+
+#: 404.php:24
+msgid ""
+"It looks like nothing "
+"was found at this "
+"location. Maybe try a "
+"search?"
+msgstr ""
+
+#: archive.php:45
+#: index.php:50
+#: search.php:43
+msgid "Previous page"
+msgstr ""
+
+#: archive.php:46
+#: index.php:51
+#: search.php:44
+msgid "Next page"
+msgstr ""
+
+#: archive.php:47
+#: index.php:52
+#: search.php:45
+msgid "Page"
+msgstr ""
+
+#: comments.php:36
+#, php-format
+msgctxt "comments title"
+msgid ""
+"One Reply to &ldquo;"
+"%s&rdquo;"
+msgstr ""
+
+#: comments.php:41
+#, php-format
+msgctxt "comments title"
+msgid ""
+"%1$s Reply to &ldquo;"
+"%2$s&rdquo;"
+msgid_plural ""
+"%1$s Replies to &ldquo;"
+"%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:60
+msgid "Reply"
+msgstr ""
+
+#: comments.php:66
+#: single.php:31
+msgid "Previous"
+msgstr ""
+
+#: comments.php:67
+#: single.php:32
+msgid "Next"
+msgstr ""
+
+#: comments.php:75
+msgid ""
+"Comments are closed."
+msgstr ""
+
+#: footer.php:25
+msgid ""
+"Footer Social Links Menu"
+msgstr ""
+
+#: functions.php:63
+#: functions.php:183
+#: template-parts/navigation/navigation-top.php:12
+msgid "Top Menu"
+msgstr ""
+
+#: functions.php:64
+#: functions.php:194
+msgid "Social Links Menu"
+msgstr ""
+
+#: functions.php:151
+msgctxt ""
+"Theme starter content"
+msgid "Espresso"
+msgstr ""
+
+#: functions.php:155
+msgctxt ""
+"Theme starter content"
+msgid "Sandwich"
+msgstr ""
+
+#: functions.php:159
+msgctxt ""
+"Theme starter content"
+msgid "Coffee"
+msgstr ""
+
+#: functions.php:269
+msgctxt ""
+"Libre Franklin font: on "
+"or off"
+msgid "on"
+msgstr ""
+
+#: functions.php:315
+#: sidebar.php:18
+msgid "Blog Sidebar"
+msgstr ""
+
+#: functions.php:317
+msgid ""
+"Add widgets here to "
+"appear in your sidebar "
+"on blog posts and "
+"archive pages."
+msgstr ""
+
+#: functions.php:325
+msgid "Footer 1"
+msgstr ""
+
+#: functions.php:327
+#: functions.php:337
+msgid ""
+"Add widgets here to "
+"appear in your footer."
+msgstr ""
+
+#: functions.php:335
+msgid "Footer 2"
+msgstr ""
+
+#: functions.php:363
+#: template-parts/page/content-front-page-panels.php:43
+#: template-parts/page/content-front-page.php:40
+#: template-parts/post/content-audio.php:83
+#: template-parts/post/content-gallery.php:70
+#: template-parts/post/content-image.php:59
+#: template-parts/post/content-video.php:82
+#: template-parts/post/content.php:56
+#, php-format
+msgid ""
+"Continue reading<span "
+"class=\"screen-reader-"
+"text\"> \"%s\"</span>"
+msgstr ""
+
+#: functions.php:445
+msgid "Expand child menu"
+msgstr ""
+
+#: functions.php:446
+msgid "Collapse child menu"
+msgstr ""
+
+#: functions.php:596
+msgctxt ""
+"Post type singular name"
+msgid "Software"
+msgstr ""
+
+#: functions.php:597
+msgctxt "Admin Menu text"
+msgid "Softwares"
+msgstr ""
+
+#: functions.php:598
+msgctxt ""
+"Add New on Toolbar"
+msgid "Software"
+msgstr ""
+
+#: functions.php:599
+msgid "Add New"
+msgstr ""
+
+#: functions.php:600
+msgid "Add New Software"
+msgstr ""
+
+#: functions.php:601
+msgid "New Software"
+msgstr ""
+
+#: functions.php:602
+msgid "Edit Software"
+msgstr ""
+
+#: functions.php:603
+msgid "View Software"
+msgstr ""
+
+#: functions.php:604
+msgid "All Softwares"
+msgstr ""
+
+#: functions.php:605
+msgid "Search Softwares"
+msgstr ""
+
+#: functions.php:606
+msgid "Parent Softwares:"
+msgstr ""
+
+#: functions.php:607
+msgid "No softwares found."
+msgstr ""
+
+#: functions.php:608
+msgid ""
+"No softwares found in "
+"Trash."
+msgstr ""
+
+#: functions.php:609
+msgctxt ""
+"Overrides the “Featured "
+"Image” phrase for this "
+"post type. Added in 4.3"
+msgid ""
+"Software Cover Image"
+msgstr ""
+
+#: functions.php:610
+msgctxt ""
+"Overrides the “Set "
+"featured image” phrase "
+"for this post type. "
+"Added in 4.3"
+msgid "Set cover image"
+msgstr ""
+
+#: functions.php:611
+msgctxt ""
+"Overrides the “Remove "
+"featured image” phrase "
+"for this post type. "
+"Added in 4.3"
+msgid "Remove cover image"
+msgstr ""
+
+#: functions.php:612
+msgctxt ""
+"Overrides the “Use as "
+"featured image” phrase "
+"for this post type. "
+"Added in 4.3"
+msgid "Use as cover image"
+msgstr ""
+
+#: functions.php:613
+msgctxt ""
+"The post type archive "
+"label used in nav menus. "
+"Default “Post Archives”. "
+"Added in 4.4"
+msgid "Software archives"
+msgstr ""
+
+#: functions.php:614
+msgctxt ""
+"Overrides the “Insert "
+"into post”/”Insert into "
+"page” phrase (used when "
+"inserting media into a "
+"post). Added in 4.4"
+msgid ""
+"Insert into software"
+msgstr ""
+
+#: functions.php:615
+msgctxt ""
+"Overrides the “Uploaded "
+"to this post”/”Uploaded "
+"to this page” phrase "
+"(used when viewing media "
+"attached to a post). "
+"Added in 4.4"
+msgid ""
+"Uploaded to this software"
+msgstr ""
+
+#: functions.php:616
+msgctxt ""
+"Screen reader text for "
+"the filter links heading "
+"on the post type listing "
+"screen. Default “Filter "
+"posts list”/”Filter "
+"pages list”. Added in 4.4"
+msgid ""
+"Filter softwares list"
+msgstr ""
+
+#: functions.php:617
+msgctxt ""
+"Screen reader text for "
+"the pagination heading "
+"on the post type listing "
+"screen. Default “Posts "
+"list navigation”/”Pages "
+"list navigation”. Added "
+"in 4.4"
+msgid ""
+"Softwares list navigation"
+msgstr ""
+
+#: functions.php:618
+msgctxt ""
+"Screen reader text for "
+"the items list heading "
+"on the post type listing "
+"screen. Default “Posts "
+"list”/”Pages list”. "
+"Added in 4.4"
+msgid "Softwares list"
+msgstr ""
+
+#: header.php:27
+msgid "Skip to content"
+msgstr ""
+
+#: inc/back-compat.php:39
+#: inc/back-compat.php:51
+#: inc/back-compat.php:66
+#, php-format
+msgid ""
+"Twenty Seventeen "
+"requires at least "
+"WordPress version 4.7. "
+"You are running version "
+"%s. Please upgrade and "
+"try again."
+msgstr ""
+
+#: inc/custom-header.php:49
+msgid ""
+"Default Header Image"
+msgstr ""
+
+#: inc/custom-header.php:119
+msgid ""
+"Play background video"
+msgstr ""
+
+#: inc/custom-header.php:120
+msgid ""
+"Pause background video"
+msgstr ""
+
+#: inc/customizer.php:46
+msgid "Color Scheme"
+msgstr ""
+
+#: inc/customizer.php:48
+msgid "Light"
+msgstr ""
+
+#: inc/customizer.php:49
+msgid "Dark"
+msgstr ""
+
+#: inc/customizer.php:50
+msgid "Custom"
+msgstr ""
+
+#: inc/customizer.php:66
+msgid "Theme Options"
+msgstr ""
+
+#: inc/customizer.php:77
+msgid "Page Layout"
+msgstr ""
+
+#: inc/customizer.php:80
+msgid ""
+"When the two-column "
+"layout is assigned, the "
+"page title is in one "
+"column and content is in "
+"the other."
+msgstr ""
+
+#: inc/customizer.php:82
+#: inc/customizer.php:131
+msgid "One Column"
+msgstr ""
+
+#: inc/customizer.php:83
+#: inc/customizer.php:132
+msgid "Two Column"
+msgstr ""
+
+#: inc/customizer.php:107
+#, php-format
+msgid ""
+"Front Page Section %d "
+"Content"
+msgstr ""
+
+#: inc/customizer.php:108
+msgid ""
+"Select pages to feature "
+"in each area from the "
+"dropdowns. Add an image "
+"to a section by setting "
+"a featured image in the "
+"page editor. Empty "
+"sections will not be "
+"displayed."
+msgstr ""
+
+#: inc/icon-functions.php:39
+msgid ""
+"Please define default "
+"parameters in the form "
+"of an array."
+msgstr ""
+
+#: inc/icon-functions.php:44
+msgid ""
+"Please define an SVG "
+"icon filename."
+msgstr ""
+
+#: inc/template-tags.php:21
+#, php-format
+msgid "by %s"
+msgstr ""
+
+#: inc/template-tags.php:51
+#, php-format
+msgid ""
+"<span class=\"screen-"
+"reader-text\">Posted on</"
+"span> %s"
+msgstr ""
+
+#: inc/template-tags.php:65
+msgid ", "
+msgstr ""
+
+#: inc/template-tags.php:84
+msgid "Categories"
+msgstr ""
+
+#: inc/template-tags.php:88
+msgid "Tags"
+msgstr ""
+
+#: inc/template-tags.php:116
+#, php-format
+msgid ""
+"Edit<span class=\"screen-"
+"reader-text\"> \"%s\"</"
+"span>"
+msgstr ""
+
+#: inc/template-tags.php:150
+#, php-format
+msgid ""
+"Front Page Section %1$s "
+"Placeholder"
+msgstr ""
+
+#: index.php:27
+msgid "Posts"
+msgstr ""
+
+#: search.php:19
+#, php-format
+msgid ""
+"Search Results for: %s"
+msgstr ""
+
+#: search.php:21
+#: template-parts/post/content-none.php:17
+msgid "Nothing Found"
+msgstr ""
+
+#: search.php:50
+msgid ""
+"Sorry, but nothing "
+"matched your search "
+"terms. Please try again "
+"with some different "
+"keywords."
+msgstr ""
+
+#: searchform.php:17
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:19
+msgctxt "placeholder"
+msgid "Search &hellip;"
+msgstr ""
+
+#: searchform.php:20
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: single.php:31
+msgid "Previous Post"
+msgstr ""
+
+#: single.php:32
+msgid "Next Post"
+msgstr ""
+
+#: template-parts/footer/footer-widgets.php:18
+msgid "Footer"
+msgstr ""
+
+#: template-parts/footer/site-info.php:13
+msgid ""
+"https://wordpress.org/"
+msgstr ""
+
+#: template-parts/footer/site-info.php:13
+#, php-format
+msgid ""
+"Proudly powered by %s"
+msgstr ""
+
+#: template-parts/header/site-branding.php:34
+#: template-parts/navigation/navigation-top.php:27
+msgid ""
+"Scroll down to content"
+msgstr ""
+
+#: template-parts/navigation/navigation-top.php:17
+msgid "Menu"
+msgstr ""
+
+#: template-parts/page/content-page.php:25
+#: template-parts/post/content-audio.php:88
+#: template-parts/post/content-gallery.php:75
+#: template-parts/post/content-image.php:64
+#: template-parts/post/content-video.php:87
+#: template-parts/post/content.php:61
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/post/content-none.php:23
+#, php-format
+msgid ""
+"Ready to publish your "
+"first post? <a href="
+"\"%1$s\">Get started "
+"here</a>."
+msgstr ""
+
+#: template-parts/post/content-none.php:27
+msgid ""
+"It seems we can&rsquo;t "
+"find what you&rsquo;re "
+"looking for. Perhaps "
+"searching can help."
+msgstr ""
