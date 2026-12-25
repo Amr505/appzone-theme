@@ -1,0 +1,177 @@
+/* AppZone visual layer — keeps SoftDown templates and functionality intact. */
+:root {
+  --az-bg: #f5f7fc;
+  --az-surface: #ffffff;
+  --az-surface-soft: #f8f7ff;
+  --az-text: #20243a;
+  --az-muted: #737b91;
+  --az-border: #e8eaf3;
+  --az-primary: #6d4aff;
+  --az-primary-strong: #5535e8;
+  --az-blue: #2785ed;
+  --az-shadow: 0 12px 34px rgba(37, 35, 79, .07);
+  --az-radius: 18px;
+  color-scheme: light;
+}
+html[data-appzone-theme="dark"] {
+  --az-bg: #11131b;
+  --az-surface: #1a1d29;
+  --az-surface-soft: #222033;
+  --az-text: #f0effa;
+  --az-muted: #a5a7bb;
+  --az-border: #303345;
+  --az-primary: #9a83ff;
+  --az-primary-strong: #b2a2ff;
+  --az-blue: #69aaff;
+  --az-shadow: 0 14px 38px rgba(0, 0, 0, .22);
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--az-bg) !important;
+  color: var(--az-text);
+  line-height: 1.65;
+  transition: background-color .2s ease, color .2s ease;
+}
+#wrapper { background: transparent; }
+a { transition: color .18s ease, opacity .18s ease; }
+a:hover { color: var(--az-primary); }
+.primary-menu {
+  background: var(--az-surface) !important;
+  border-bottom: 1px solid var(--az-border);
+  box-shadow: 0 5px 24px rgba(30, 30, 70, .045);
+}
+.primary-menu > .container { min-height: 76px; gap: 18px; }
+.primary-menu .logo strong { color: var(--az-text) !important; font-weight: 800; }
+.primary-menu .nav-container a,
+.primary-menu .nav-left button { color: var(--az-text); }
+.primary-menu .nav-container a:hover { color: var(--az-primary); }
+#search {
+  background: var(--az-surface);
+  border: 1px solid var(--az-border);
+  border-radius: 14px;
+  box-shadow: var(--az-shadow);
+}
+#search .search-input { color: var(--az-text); }
+.appzone-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  margin-inline-start: 10px;
+  padding: 0 13px;
+  border: 1px solid var(--az-border);
+  border-radius: 999px;
+  background: var(--az-surface-soft);
+  color: var(--az-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.appzone-theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--az-primary);
+  background: var(--az-surface);
+}
+.appzone-theme-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--az-primary) 35%, transparent); outline-offset: 3px; }
+.software-wrap, .page-block, .software-container, .sidebar .widget,
+#footer .widget, .page-content, .page-body, .software-page .software-header {
+  color: var(--az-text);
+}
+.software-wrap, .page-block, .sidebar .widget, #footer .widget,
+.software-page .software-details, .entry, .page-content {
+  background-color: var(--az-surface);
+  border-color: var(--az-border) !important;
+  border-radius: var(--az-radius);
+}
+.software-wrap, .page-block, .sidebar .widget, #footer .widget { box-shadow: var(--az-shadow); }
+.software-header, .b-title, .page-header, .page-body,
+.category-page:not(.category_grid) .post:not(:last-child),
+.category-page:not(.block_grid) .soft:not(:last-child) {
+  border-color: var(--az-border) !important;
+}
+.block-content > ul > li, .block-content .soft, .block-content .post,
+.software-item, .post-item {
+  border-color: var(--az-border) !important;
+}
+.block-content > ul > li, .block-content .soft, .block-content .post {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.block-content > ul > li:hover, .block-content .soft:hover, .block-content .post:hover {
+  transform: translateY(-2px);
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button, .button, a.button, input[type="submit"] {
+  border-radius: 10px;
+}
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border: 1px solid var(--az-border);
+  border-radius: 10px;
+  background: var(--az-surface);
+  color: var(--az-text);
+}
+.entry, .entry p, .entry li, .page-content, .page-body { color: var(--az-text); }
+.entry a { color: var(--az-primary); }
+.sidebar .widget, #footer .widget { padding: 18px; }
+#footer { color: var(--az-muted); }
+.footer_2 { border-top: 1px solid var(--az-border); }
+@media (max-width: 767px) {
+  .primary-menu > .container { min-height: 64px; }
+  .appzone-theme-toggle { min-height: 36px; padding-inline: 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+/* Dark mode surfaces and common theme components */
+html[data-appzone-theme="dark"] body,
+html[data-appzone-theme="dark"] #wrapper,
+html[data-appzone-theme="dark"] .content,
+html[data-appzone-theme="dark"] .container,
+html[data-appzone-theme="dark"] .software-container,
+html[data-appzone-theme="dark"] .block-content,
+html[data-appzone-theme="dark"] .software-wrap,
+html[data-appzone-theme="dark"] .page-block,
+html[data-appzone-theme="dark"] .sidebar .widget,
+html[data-appzone-theme="dark"] #footer .widget,
+html[data-appzone-theme="dark"] .entry,
+html[data-appzone-theme="dark"] .page-content,
+html[data-appzone-theme="dark"] .page-body,
+html[data-appzone-theme="dark"] .software-page .software-details,
+html[data-appzone-theme="dark"] .primary-menu,
+html[data-appzone-theme="dark"] #search {
+  background-color: var(--az-surface) !important;
+  color: var(--az-text) !important;
+  border-color: var(--az-border) !important;
+}
+html[data-appzone-theme="dark"] .block-content > ul > li,
+html[data-appzone-theme="dark"] .block-content .soft,
+html[data-appzone-theme="dark"] .block-content .post,
+html[data-appzone-theme="dark"] .software-item,
+html[data-appzone-theme="dark"] .post-item {
+  background-color: var(--az-surface) !important;
+  border-color: var(--az-border) !important;
+}
+html[data-appzone-theme="dark"] h1,
+html[data-appzone-theme="dark"] h2,
+html[data-appzone-theme="dark"] h3,
+html[data-appzone-theme="dark"] h4,
+html[data-appzone-theme="dark"] h5,
+html[data-appzone-theme="dark"] h6,
+html[data-appzone-theme="dark"] .post-title,
+html[data-appzone-theme="dark"] .software-title,
+html[data-appzone-theme="dark"] .primary-menu a,
+html[data-appzone-theme="dark"] .entry,
+html[data-appzone-theme="dark"] .entry p,
+html[data-appzone-theme="dark"] .entry li { color: var(--az-text); }
+html[data-appzone-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-appzone-theme="dark"] select,
+html[data-appzone-theme="dark"] textarea {
+  background: #171a25;
+  color: var(--az-text);
+  border-color: var(--az-border);
+}
