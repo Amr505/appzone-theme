@@ -371,3 +371,73 @@ html[data-appzone-theme="dark"] .software-page .software-wrap {
   .software-page .software-logo { flex-basis: 72px; width: 72px; height: 72px; }
   .software-page .software-content { padding: 12px; }
 }
+
+
+/* Match the actual SoftDown software-card markup */
+.block-content > ul > li.soft .soft-title {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.block-content > ul > li.soft .soft-title a { color: var(--az-text); }
+.block-content > ul > li.soft .excerpt-home {
+  margin: 2px 0 7px;
+  color: var(--az-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.block-content > ul > li.soft .block-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin: 5px 0 0;
+  color: var(--az-muted);
+  font-size: 11px;
+}
+.block-content > ul > li.soft .block-meta > span { float: none; margin: 0; }
+.block-content > ul > li.soft .dl {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+.block-content > ul > li.soft .dl a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--az-primary) 25%, var(--az-border));
+  border-radius: 10px;
+  background: var(--az-surface-soft);
+  color: var(--az-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+.block-content > ul > li.soft .dl a:hover {
+  background: var(--az-primary);
+  color: #fff;
+}
+.software-page .software-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin-top: 8px;
+  color: var(--az-muted);
+  font-size: 12px;
+}
+.software-page .software-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+html[data-appzone-theme="dark"] .block-content > ul > li.soft .soft-title a,
+html[data-appzone-theme="dark"] .block-content > ul > li.soft .soft-infos .stitle {
+  color: var(--az-text);
+}
+@media (max-width: 480px) {
+  .block-content > ul > li.soft .list { gap: 10px; }
+  .block-content > ul > li.soft .cover { flex-basis: 58px; width: 58px; height: 58px; }
+  .block-content > ul > li.soft .dl a { min-height: 32px; padding-inline: 9px; }
+}
