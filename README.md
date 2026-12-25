@@ -217,3 +217,40 @@ Included language packs in `languages/`:
 - English (Default `default.pot`)
 - Arabic (`ar`, `ar_MA`)
 - Portuguese (`pt`)
+
+---
+
+# AppZone Theme — Custom Edition
+
+This repository contains the AppZone visual redesign built on top of the original SoftDown theme. The original theme structure, PHP templates, download handlers, software post type, taxonomies, dashboard, and other core features are retained. AppZone adds a separate visual layer so the core templates can continue to be maintained independently.
+
+## AppZone visual features
+
+- Light interface using white surfaces with purple and blue accents.
+- Optional dark interface using charcoal surfaces and neon-purple accents.
+- Front-end theme switcher with the preference saved in the visitor's browser.
+- Redesigned software cards, homepage content sections, software detail layout, archive/category pages, navigation, search panel, and footer.
+- Responsive layouts and RTL-aware spacing.
+- Reduced-motion support for visitors who request less animation.
+
+## Installation
+
+1. Download the ZIP for the **appzone-redesign** branch from the repository's Branches page.
+2. In WordPress, open **Appearance → Themes → Add New → Upload Theme**.
+3. Upload the ZIP and activate **AppZone Theme**.
+4. Open **Settings → Permalinks** and click **Save Changes** once.
+5. Check the theme's own settings/dashboard and configure the site menus, homepage blocks, logo, widgets, and software download entries as needed.
+
+The ZIP must contain the theme files with `style.css` at the theme directory root. Do not upload the repository's source archive if it nests the theme one directory too deep; WordPress must detect `style.css` directly inside the uploaded theme folder.
+
+## Compatibility and testing notes
+
+- The AppZone layer is loaded from `assets/css/appzone-design.css` and `assets/js/appzone-theme.js`; the original SoftDown styles and scripts remain in place.
+- The dark/light preference is stored in the browser under `appzone-theme-preference`. Clearing the browser's site storage resets the preference to light.
+- After installing, test the homepage, navigation on desktop and mobile, search suggestions/results, category/archive pagination, a software detail page, download/version links, and the WordPress theme settings.
+- Clear any WordPress, server, CDN, and browser caches after updating the theme.
+- A successful source-code review does not replace a live WordPress compatibility test. Test on a staging site before using it on a production site.
+
+## Upstream attribution
+
+AppZone is derived from SoftDown. The original author attribution, GPL license notice, and upstream text domain are intentionally retained. Review the original license and upstream documentation before redistributing modified copies.
