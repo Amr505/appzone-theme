@@ -937,3 +937,40 @@ html[data-appzone-theme="dark"] #footer .footer_2 {
   #footer .footer_1 { padding-block: 20px; }
   #footer .footer_2 .container { justify-content: center; text-align: center; }
 }
+
+/* AppZone single application layout: neutralize SoftDown's negative sidebar
+   offsets, which otherwise leave the main application column compressed. */
+body.template-right-sidebar .software-page.sticky_content,
+body.template-left-sidebar .software-page.sticky_content,
+.software-page.sticky_content {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+body.template-right-sidebar .software-page .software-container,
+body.template-left-sidebar .software-page .software-container,
+.software-page .software-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.software-page .software-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+.software-page .software-content,
+.software-page .soft-content {
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .software-page .software-header {
+    align-items: center;
+  }
+  .software-page .software-content .soft-content {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
