@@ -83,10 +83,26 @@ function appzone_import_from_google_play($url) {
         foreach ($matches as $match) $meta[strtolower($match[2])] = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
+    // Google Play markup varies by locale and may expose only a subset of fields.
     $title = sanitize_text_field($meta['og:title'] ?? '');
     $description = wp_kses_post($meta['og:description'] ?? '');
     $image = esc_url_raw($meta['og:image'] ?? '');
+    $author = appzone_extract_play_value($html, ['author', 'og:article:author']);
+    $version = appzone_extract_play_value($html, ['softwareVersion', 'version']);
+    $release = appzone_extract_play_value($html, ['datePublished', 'uploadDate']);
+    $website = appzone_extract_play_value($html, ['url', 'applicationCategory']);
+    $size = appzone_extract_play_value($html, ['fileSize']);
     if (!$title) return ['success' => false, 'message' => 'لم نستطع استخراج اسم التطبيق. قد تكون Google غيّرت بنية الصفحة أو منعت الطلب.'];
+
+    // Avoid creating a second post for the same Play Store package.
+    $existing = get_posts([
+        'post_type' => 'software', 'post_status' => ['draft', 'publish', 'pending', 'private'],
+        'posts_per_page' => 1, 'fields' => 'ids',
+        'meta_key' => 'appzone_package_id', 'meta_value' => $package,
+    ]);
+    if (!empty($existing)) {
+        return ['success' => false, 'message' => 'هذا التطبيق مستورد مسبقاً. افتح المسودة/البرنامج الموجود وعدّل بياناته بدلاً من إنشاء نسخة مكررة.', 'edit_url' => get_edit_post_link((int) $existing[0], 'raw')];
+    }
 
     $post_id = wp_insert_post([
         'post_type' => 'software',
@@ -103,12 +119,54 @@ function appzone_import_from_google_play($url) {
     update_post_meta($post_id, 'appzone_import_source', 'google_play');
     update_post_meta($post_id, 'appzone_imported_at', current_time('mysql'));
 
+    // SoftDown stores the fields displayed in its software metabox in one array.
+    // These are the exact field names declared by SoftwareMetabox::getForm().
+    $logo_url = '';
     if ($image && function_exists('media_sideload_image')) {
         require_once ABSPATH . 'wp-admin/includes/media.php';
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/image.php';
         $attachment_id = media_sideload_image($image, $post_id, $title, 'id');
-        if (!is_wp_error($attachment_id)) set_post_thumbnail($post_id, $attachment_id);
+        if (!is_wp_error($attachment_id)) {
+            set_post_thumbnail($post_id, $attachment_id);
+            $logo_url = wp_get_attachment_url($attachment_id);
+        }
+    }
+
+    $software_infos = [
+        'name' => $title,
+        'package_id' => $package,
+        'author' => sanitize_text_field($author),
+        'website' => esc_url_raw($website),
+        'release' => appzone_normalize_date($release),
+        'version' => sanitize_text_field($version),
+        'size' => sanitize_text_field($size),
+        'license' => 'free',
+        'system' => 'android',
+        'schema_type' => 'MobileApplication',
+        'category_schema' => 'UtilitiesApplication',
+        'os' => [['option' => 'Android']],
+        'language' => [],
+        'logo' => $logo_url,
+        'screenshots' => [],
+        'links' => [],
+        'versions' => [],
+    ];
+    // Do not overwrite absent values with fabricated metadata; keep only populated fields
+    // except the core defaults required by the SoftDown editor.
+    $software_infos = array_filter($software_infos, function($value, $key) {
+        if (in_array($key, ['name', 'package_id', 'license', 'system', 'schema_type', 'category_schema', 'os', 'language', 'screenshots', 'links', 'versions'], true)) return true;
+        return $value !== '' && $value !== null;
+    }, ARRAY_FILTER_USE_BOTH);
+    update_post_meta($post_id, 'software_infos', $software_infos);
+
+    // If the developer taxonomy is enabled, create/link the developer term as well.
+    if ($author && taxonomy_exists('developer')) {
+        $term = term_exists($author, 'developer');
+        if (!$term) $term = wp_insert_term($author, 'developer');
+        if (!is_wp_error($term) && !empty($term['term_id'])) {
+            wp_set_object_terms($post_id, [(int) $term['term_id']], 'developer', false);
+        }
     }
 
     return [
@@ -116,4 +174,27 @@ function appzone_import_from_google_play($url) {
         'message' => 'تم إنشاء مسودة التطبيق. راجع البيانات والصورة وأكمل حقول SoftDown قبل النشر.',
         'edit_url' => get_edit_post_link($post_id, 'raw')
     ];
+}
+
+
+/** Extract a public metadata value from the Google Play HTML when present. */
+function appzone_extract_play_value($html, $keys) {
+    foreach ((array) $keys as $key) {
+        $quoted = preg_quote($key, '/');
+        $patterns = [
+            '/<(?:meta|[^>]+)\\b(?:itemprop|property|name)=["\\\']' . $quoted . '["\\\'][^>]*\\bcontent=["\\\']([^"\\\']*)["\\\']/i',
+            '/<(?:meta|[^>]+)\\bcontent=["\\\']([^"\\\']*)["\\\'][^>]*\\b(?:itemprop|property|name)=["\\\']' . $quoted . '["\\\']/i',
+        ];
+        foreach ($patterns as $pattern) {
+            if (preg_match($pattern, $html, $m)) return html_entity_decode(trim($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+    }
+    return '';
+}
+
+/** Convert a supported store date to the HTML date input format. */
+function appzone_normalize_date($value) {
+    if (!$value) return '';
+    $timestamp = strtotime($value);
+    return $timestamp ? gmdate('Y-m-d', $timestamp) : '';
 }
