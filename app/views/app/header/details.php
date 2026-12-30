@@ -7,6 +7,7 @@
 <?php endif;?>
 <div class="software-details flex-1">
     <?php if($layout == 1): ?>
+        <h1 class="post-title"><?php the_title()?></h1>
 		<?php do_action('soft_breadcrumbs', null); ?>
     <?php endif; ?>
     <?php if($layout != 1): ?>
