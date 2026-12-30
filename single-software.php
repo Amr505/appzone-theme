@@ -32,6 +32,9 @@ get_header();
                   </div>
                   <div class="appzone-download-action">
                     <?php get_template_part( 'app/views/buttons/default', null, soft_option('top_dl_btn')); ?>
+                    <?php if(soft_info('system') == 'android'): ?>
+                      <a class="appzone-install-link" href="#appzone-installation">طريقة التثبيت</a>
+                    <?php endif; ?>
                   </div>
                 </section>
               <?php endif; ?>
@@ -71,7 +74,7 @@ get_header();
               <?php endif; ?>
 
               <?php if(soft_info('system') == 'android'): ?>
-                <section class="appzone-section appzone-installation">
+                <section class="appzone-section appzone-installation" id="appzone-installation">
                   <h2 class="appzone-section-title">طريقة التثبيت</h2>
                   <ol>
                     <li>اضغط على زر التحميل لتنزيل ملف التطبيق.</li>
