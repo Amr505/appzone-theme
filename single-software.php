@@ -39,15 +39,15 @@ get_header();
               <section class="appzone-stats" aria-label="<?php esc_attr_e('Application summary', 'sd'); ?>">
                 <div class="appzone-stat">
                   <strong><?php echo esc_html(soft_rating()->prepare(null)->average()); ?></strong>
-                  <span><?php esc_html_e('Rating', 'sd'); ?></span>
+                  <span>التقييم</span>
                 </div>
                 <div class="appzone-stat">
                   <strong><?php echo esc_html(soft_info('version', '—')); ?></strong>
-                  <span><?php esc_html_e('Version', 'sd'); ?></span>
+                  <span>الإصدار</span>
                 </div>
                 <div class="appzone-stat">
                   <strong><?php echo esc_html(soft_info('size', '—')); ?></strong>
-                  <span><?php esc_html_e('File size', 'sd'); ?></span>
+                  <span>حجم الملف</span>
                 </div>
               </section>
 
@@ -58,7 +58,7 @@ get_header();
               <?php endif; ?>
 
               <section class="appzone-section appzone-description">
-                <h2 class="appzone-section-title"><?php esc_html_e('About this app', 'sd'); ?></h2>
+                <h2 class="appzone-section-title">عن التطبيق</h2>
                 <div class="soft-content entry">
                   <?php the_content(); ?>
                 </div>
@@ -72,18 +72,18 @@ get_header();
 
               <?php if(soft_info('system') == 'android'): ?>
                 <section class="appzone-section appzone-installation">
-                  <h2 class="appzone-section-title"><?php esc_html_e('Installation guide', 'sd'); ?></h2>
+                  <h2 class="appzone-section-title">طريقة التثبيت</h2>
                   <ol>
-                    <li><?php esc_html_e('Download the APK file using the download button.', 'sd'); ?></li>
-                    <li><?php esc_html_e('Open the downloaded file and allow installation if your device asks for permission.', 'sd'); ?></li>
-                    <li><?php esc_html_e('Follow the on-screen steps to complete installation.', 'sd'); ?></li>
+                    <li>اضغط على زر التحميل لتنزيل ملف التطبيق.</li>
+                    <li>افتح الملف الذي تم تنزيله واسمح بالتثبيت إذا طلب جهازك ذلك.</li>
+                    <li>اتبع التعليمات الظاهرة على الشاشة لإكمال التثبيت.</li>
                   </ol>
                 </section>
               <?php endif; ?>
 
               <?php if(soft_option('rating.enabled') && soft_option('rating.top')): ?>
                 <section class="appzone-section appzone-rating-panel">
-                  <h2 class="appzone-section-title"><?php esc_html_e('Ratings and reviews', 'sd'); ?></h2>
+                  <h2 class="appzone-section-title">التقييمات والمراجعات</h2>
                   <?php soft_rating()->prepare(null)->box('medium'); ?>
                 </section>
               <?php endif; ?>
@@ -97,7 +97,7 @@ get_header();
 
               <?php if(soft_option('bottom_dl_btn.enable')) :?>
                 <section class="appzone-section appzone-bottom-download" id="bottom-dl">
-                  <h2 class="appzone-section-title"><?php esc_html_e('Download', 'sd'); ?> <?php echo esc_html(soft_info('name')); ?></h2>
+                  <h2 class="appzone-section-title">تحميل <?php echo esc_html(soft_info('name')); ?></h2>
                   <?php get_template_part( 'app/views/buttons/default', null, soft_option('bottom_dl_btn')); ?>
                 </section>
               <?php endif; ?>
