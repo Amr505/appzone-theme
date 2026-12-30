@@ -335,7 +335,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
             }
 
             // Uptodown uses a language-specific app subdomain for each canonical listing.
-            if (!preg_match('#https?://([a-z0-9-]+)\\.en\\.uptodown\\.com/android(?:/[^"\\'\\s<>]*)?#i', $search_html, $match)) {
+            if (!preg_match('#https?://([a-z0-9-]+)\\.en\\.uptodown\\.com/android#i', $search_html, $match)) {
                 return $empty;
             }
             $app_url = 'https://' . strtolower($match[1]) . '.en.uptodown.com/android';
