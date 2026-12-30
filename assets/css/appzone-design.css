@@ -1288,3 +1288,29 @@ html[data-appzone-theme="dark"] .appzone-single-main #comments > .block__inner {
   .appzone-stat strong { font-size: 14px; }
   .appzone-single-main .software-infos .cols > ul { grid-template-columns: 1fr; }
 }
+
+.appzone-download-action .appzone-install-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-inline-start: 8px;
+  padding: 9px 15px;
+  border: 1px solid var(--az-border);
+  border-radius: 10px;
+  background: var(--az-surface);
+  color: var(--az-text);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.appzone-download-action .appzone-install-link:hover {
+  border-color: var(--az-primary);
+  color: var(--az-primary);
+}
+@media (max-width: 767px) {
+  .appzone-download-action .appzone-install-link {
+    width: 100%;
+    margin: 8px 0 0;
+  }
+}
