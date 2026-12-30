@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AppZone Smart Importer
  * Description: Imports public Google Play listing details into SoftDown software drafts.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: AppZone
  * Text Domain: appzone-smart-importer
  */
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 if (!class_exists('AppZone_Smart_Importer')) {
     final class AppZone_Smart_Importer {
-        const VERSION = '1.3.0';
+        const VERSION = '1.3.1';
         const NONCE_ACTION = 'appzone_si_import';
         const META_PACKAGE = 'appzone_package_id';
 
