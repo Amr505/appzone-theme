@@ -318,7 +318,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
             }
 
             // Google Play does not expose every field in JSON-LD on every locale.
-            // Try stable embedded data keys before falling back to visible labels.
+            // Try stable embedded data keys when JSON-LD does not contain these fields.
             if (empty($structured['version'])) {
                 $structured['version'] = self::extract_embedded_value($html, array('softwareVersion', 'currentVersion', 'version'));
             }
