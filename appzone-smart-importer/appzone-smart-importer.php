@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AppZone Smart Importer
  * Description: Imports public Google Play listing details into SoftDown software drafts.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: AppZone
  * Text Domain: appzone-smart-importer
  */
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 if (!class_exists('AppZone_Smart_Importer')) {
     final class AppZone_Smart_Importer {
-        const VERSION = '1.1.0';
+        const VERSION = '1.2.0';
         const NONCE_ACTION = 'appzone_si_import';
         const META_PACKAGE = 'appzone_package_id';
 
@@ -161,6 +161,17 @@ if (!class_exists('AppZone_Smart_Importer')) {
             }
 
             $data = self::parse_listing($html);
+            if (empty($data['version']) || empty($data['size'])) {
+                $fallback = self::lookup_apkmirror_metadata($package);
+                if (!empty($fallback['version']) && empty($data['version'])) {
+                    $data['version'] = $fallback['version'];
+                    $data['version_source'] = $fallback['source'];
+                }
+                if (!empty($fallback['size']) && empty($data['size'])) {
+                    $data['size'] = $fallback['size'];
+                    $data['size_source'] = $fallback['source'];
+                }
+            }
             if (empty($data['title'])) {
                 return array('success' => false, 'message' => 'لم نستطع استخراج اسم التطبيق من صفحة المتجر.');
             }
@@ -185,13 +196,17 @@ if (!class_exists('AppZone_Smart_Importer')) {
 
             $logo_url = '';
             $screenshots = array();
+            $media_report = array('icon_found' => !empty($data['image']), 'icon_saved' => false, 'screenshots_found' => count($data['screenshots']), 'screenshots_saved' => 0, 'media_errors' => array());
             self::load_media_helpers();
 
             if (!empty($data['image'])) {
-                $logo_id = media_sideload_image($data['image'], $post_id, $data['title'], 'id');
+                $logo_id = self::download_image_to_media($data['image'], $post_id, $data['title'] . ' icon');
                 if (!is_wp_error($logo_id)) {
                     set_post_thumbnail($post_id, $logo_id);
                     $logo_url = wp_get_attachment_url($logo_id);
+                    $media_report['icon_saved'] = (bool) $logo_url;
+                } else {
+                    $media_report['media_errors'][] = 'الأيقونة: ' . $logo_id->get_error_message();
                 }
             }
 
@@ -199,14 +214,18 @@ if (!class_exists('AppZone_Smart_Importer')) {
                 if (!$shot_url || $shot_url === $data['image'] || !wp_http_validate_url($shot_url)) {
                     continue;
                 }
-                $shot_id = media_sideload_image($shot_url, $post_id, $data['title'] . ' screenshot', 'id');
+                $shot_id = self::download_image_to_media($shot_url, $post_id, $data['title'] . ' screenshot');
                 if (!is_wp_error($shot_id)) {
                     $local_url = wp_get_attachment_url($shot_id);
                     if ($local_url) {
                         $screenshots[] = $local_url;
+                        $media_report['screenshots_saved']++;
                     }
+                } else {
+                    $media_report['media_errors'][] = 'لقطة شاشة: ' . $shot_id->get_error_message();
                 }
             }
+            update_post_meta($post_id, 'appzone_media_import_report', $media_report);
 
             $software_infos = array(
                 'name' => $data['title'],
@@ -238,11 +257,15 @@ if (!class_exists('AppZone_Smart_Importer')) {
             }
 
             update_post_meta($post_id, 'software_infos', $software_infos);
+            update_post_meta($post_id, 'appzone_field_sources', array(
+                'version' => !empty($data['version_source']) ? $data['version_source'] : (!empty($data['version']) ? 'Google Play page' : 'not_found'),
+                'size' => !empty($data['size_source']) ? $data['size_source'] : (!empty($data['size']) ? 'Google Play page' : 'not_found')
+            ));
             self::assign_developer($post_id, $data['author']);
 
             return array(
                 'success' => true,
-                'message' => 'تم إنشاء مسودة التطبيق. راجع البيانات والصور قبل النشر.',
+                'message' => 'تم إنشاء المسودة. الأيقونة: ' . ($media_report['icon_saved'] ? 'تم حفظها' : 'لم تُحفظ') . '، لقطات الشاشة: ' . (int) $media_report['screenshots_saved'] . '/' . (int) $media_report['screenshots_found'] . '. الإصدار: ' . (!empty($data['version']) ? $data['version'] : 'غير متاح') . '، الحجم: ' . (!empty($data['size']) ? $data['size'] : 'غير متاح') . '. راجع المسودة قبل النشر.',
                 'edit_url' => get_edit_post_link($post_id, 'raw')
             );
         }
@@ -257,6 +280,61 @@ if (!class_exists('AppZone_Smart_Importer')) {
             if (!function_exists('wp_generate_attachment_metadata')) {
                 require_once ABSPATH . 'wp-admin/includes/image.php';
             }
+        }
+
+        /** Download extensionless Google Play image URLs into the Media Library. */
+        private static function download_image_to_media($url, $post_id, $description) {
+            if (!wp_http_validate_url($url)) {
+                return new WP_Error('appzone_invalid_image_url', 'رابط الصورة غير صالح.');
+            }
+            $parts = wp_parse_url($url);
+            $host = isset($parts['host']) ? strtolower($parts['host']) : '';
+            if (empty($parts['scheme']) || strtolower($parts['scheme']) !== 'https' || !preg_match('/(^|\\.)googleusercontent\\.com$/', $host)) {
+                return new WP_Error('appzone_image_host', 'مصدر الصورة غير مسموح.');
+            }
+            $response = wp_remote_get($url, array('timeout' => 25, 'redirection' => 3, 'limit_response_size' => 12582912, 'headers' => array('User-Agent' => 'Mozilla/5.0 AppZoneSmartImporter/1.2')));
+            if (is_wp_error($response)) return $response;
+            if ((int) wp_remote_retrieve_response_code($response) !== 200) {
+                return new WP_Error('appzone_image_http', 'استجابة الصورة HTTP ' . (int) wp_remote_retrieve_response_code($response));
+            }
+            $body = wp_remote_retrieve_body($response);
+            if (!$body || strlen($body) > 12582912) return new WP_Error('appzone_image_size', 'الصورة فارغة أو تتجاوز الحد المسموح.');
+            $image_info = function_exists('getimagesizefromstring') ? @getimagesizefromstring($body) : false;
+            $mime = is_array($image_info) && !empty($image_info['mime']) ? strtolower($image_info['mime']) : '';
+            $extensions = array('image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif');
+            if (!isset($extensions[$mime])) return new WP_Error('appzone_image_type', 'نوع الملف ليس صورة مدعومة.');
+            $upload = wp_upload_bits(sanitize_file_name($description . '.' . $extensions[$mime]), null, $body);
+            if (!empty($upload['error'])) return new WP_Error('appzone_image_upload', $upload['error']);
+            $attachment = array('post_mime_type' => $mime, 'post_title' => sanitize_text_field($description), 'post_content' => '', 'post_status' => 'inherit');
+            $attachment_id = wp_insert_attachment($attachment, $upload['file'], $post_id, true);
+            if (is_wp_error($attachment_id)) {
+                @unlink($upload['file']);
+                return $attachment_id;
+            }
+            $metadata = wp_generate_attachment_metadata($attachment_id, $upload['file']);
+            if (is_array($metadata)) wp_update_attachment_metadata($attachment_id, $metadata);
+            return $attachment_id;
+        }
+
+        /** Accept APKMirror metadata only when its result page contains the exact package ID. */
+        private static function lookup_apkmirror_metadata($package) {
+            $empty = array('version' => '', 'size' => '', 'source' => '');
+            $search_url = add_query_arg(array('post_type' => 'app_release', 'searchtype' => 'apk', 's' => $package), 'https://www.apkmirror.com/');
+            $response = wp_remote_get($search_url, array('timeout' => 18, 'redirection' => 3, 'headers' => array('User-Agent' => 'Mozilla/5.0 AppZoneSmartImporter/1.2')));
+            if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) return $empty;
+            $html = wp_remote_retrieve_body($response);
+            if (!is_string($html) || stripos($html, $package) === false) return $empty;
+            $plain = wp_strip_all_tags($html);
+            $version = '';
+            $size = '';
+            if (preg_match('/Version:\\s*([A-Za-z0-9._+() -]{1,80})/i', $plain, $m)) $version = trim($m[1]);
+            if (preg_match('/(?:File\\s*size|Download\\s*size):\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))/i', $plain, $m)) $size = trim($m[1]);
+            if ($version || $size) {
+                $empty['version'] = $version;
+                $empty['size'] = $size;
+                $empty['source'] = 'APKMirror (exact package match; size may be variant-specific)';
+            }
+            return $empty;
         }
 
         private static function assign_developer($post_id, $author) {
