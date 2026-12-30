@@ -371,7 +371,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
         private static function extract_embedded_value($html, $keys) {
             foreach ($keys as $key) {
                 $quoted_key = preg_quote($key, '/');
-                $pattern = '/["\\']' . $quoted_key . '["\\']\\s*:\\s*["\\']([^"\\']{1,100})["\\']/i';
+                $pattern = "~[\\\"']" . $quoted_key . "[\\\"']\\s*:\\s*[\\\"']([^\\\"']{1,100})[\\\"']~i";
                 if (preg_match($pattern, $html, $match)) {
                     $value = html_entity_decode(stripcslashes($match[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
                     $value = trim(wp_strip_all_tags($value));
