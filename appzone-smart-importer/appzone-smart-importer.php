@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AppZone Smart Importer
  * Description: Imports public Google Play listing details into SoftDown software drafts.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: AppZone
  * Text Domain: appzone-smart-importer
  */
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 if (!class_exists('AppZone_Smart_Importer')) {
     final class AppZone_Smart_Importer {
-        const VERSION = '1.0.0';
+        const VERSION = '1.1.0';
         const NONCE_ACTION = 'appzone_si_import';
         const META_PACKAGE = 'appzone_package_id';
 
@@ -307,7 +307,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
                 }
             }
 
-            $structured = array('author' => '', 'version' => '', 'date' => '', 'size' => '', 'screenshots' => array(), 'website' => '');
+            $structured = array('name' => '', 'description' => '', 'image' => '', 'author' => '', 'version' => '', 'date' => '', 'size' => '', 'screenshots' => array(), 'website' => '');
             if (preg_match_all('/<script\b[^>]*type=["\']application\/ld\+json["\'][^>]*>(.*?)<\/script>/is', $html, $blocks)) {
                 foreach ($blocks[1] as $block) {
                     $json = json_decode(html_entity_decode(trim($block), ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
@@ -315,6 +315,18 @@ if (!class_exists('AppZone_Smart_Importer')) {
                         self::walk_structured_data($json, $structured);
                     }
                 }
+            }
+
+            // Google Play does not expose every field in JSON-LD on every locale.
+            // Try stable embedded data keys before falling back to visible labels.
+            if (empty($structured['version'])) {
+                $structured['version'] = self::extract_embedded_value($html, array('softwareVersion', 'currentVersion', 'version'));
+            }
+            if (empty($structured['size'])) {
+                $structured['size'] = self::extract_embedded_value($html, array('fileSize', 'applicationSize', 'appSize', 'size'));
+            }
+            if (empty($structured['date'])) {
+                $structured['date'] = self::extract_embedded_value($html, array('datePublished', 'uploadDate'));
             }
 
             $title = isset($meta['og:title']) ? $meta['og:title'] : '';
@@ -325,7 +337,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
             if (!$description && !empty($structured['description'])) {
                 $description = $structured['description'];
             }
-            $image = isset($meta['og:image']) ? $meta['og:image'] : '';
+            $image = isset($meta['og:image']) ? $meta['og:image'] : (isset($meta['image']) ? $meta['image'] : '');
             if (!$image && !empty($structured['image'])) {
                 $image = $structured['image'];
             }
@@ -350,6 +362,25 @@ if (!class_exists('AppZone_Smart_Importer')) {
                 'website' => esc_url_raw($structured['website']),
                 'screenshots' => $screenshots
             );
+        }
+
+        /**
+         * Read scalar values embedded in Google's page data.
+         * The keys are deliberately allow-listed to avoid guessing unrelated numbers.
+         */
+        private static function extract_embedded_value($html, $keys) {
+            foreach ($keys as $key) {
+                $quoted_key = preg_quote($key, '/');
+                $pattern = '/["\\']' . $quoted_key . '["\\']\\s*:\\s*["\\']([^"\\']{1,100})["\\']/i';
+                if (preg_match($pattern, $html, $match)) {
+                    $value = html_entity_decode(stripcslashes($match[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $value = trim(wp_strip_all_tags($value));
+                    if ($value !== '') {
+                        return sanitize_text_field($value);
+                    }
+                }
+            }
+            return '';
         }
 
         private static function parse_attributes($tag) {
