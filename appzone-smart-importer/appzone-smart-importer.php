@@ -323,12 +323,17 @@ if (!class_exists('AppZone_Smart_Importer')) {
             $response = wp_remote_get($search_url, array('timeout' => 18, 'redirection' => 3, 'headers' => array('User-Agent' => 'Mozilla/5.0 AppZoneSmartImporter/1.2')));
             if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) return $empty;
             $html = wp_remote_retrieve_body($response);
-            if (!is_string($html) || stripos($html, $package) === false) return $empty;
-            $plain = wp_strip_all_tags($html);
+            if (!is_string($html)) return $empty;
+            // Search forms echo the query in HTML attributes; strip markup before matching.
+            $plain = preg_replace('/\\s+/', ' ', wp_strip_all_tags($html));
+            $package_pos = stripos($plain, $package);
+            if ($package_pos === false) return $empty;
+            // Extract only the nearby text around the exact package ID, not arbitrary first results.
+            $context = substr($plain, max(0, $package_pos - 900), 2200);
             $version = '';
             $size = '';
-            if (preg_match('/Version:\\s*([A-Za-z0-9._+() -]{1,80})/i', $plain, $m)) $version = trim($m[1]);
-            if (preg_match('/(?:File\\s*size|Download\\s*size):\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))/i', $plain, $m)) $size = trim($m[1]);
+            if (preg_match('/Version:\\s*([A-Za-z0-9._+() -]{1,80})/i', $context, $m)) $version = trim($m[1]);
+            if (preg_match('/(?:File\\s*size|Download\\s*size):\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))/i', $context, $m)) $size = trim($m[1]);
             if ($version || $size) {
                 $empty['version'] = $version;
                 $empty['size'] = $size;
