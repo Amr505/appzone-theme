@@ -27,6 +27,7 @@ load_template(THEME_DIR . '/app/Classes/RegisterSoftware.php', true, true);
 load_template(THEME_DIR . '/app/Classes/SoftwareTaxonomy.php', true, true);
 load_template(THEME_DIR . '/app/Classes/DeveloperTaxonomy.php', true, true);
 load_template(THEME_DIR . '/app/functions/setup.php', true, true);
+load_template(THEME_DIR . '/app/functions/appzone-importer.php', true, true);
 load_template(THEME_DIR . '/app/Admin/app.php', true, true);
 load_template(THEME_DIR . '/app/Admin/api.php', true, true);
 load_template(THEME_DIR . '/app/widgets/widgets.php', true, true);
