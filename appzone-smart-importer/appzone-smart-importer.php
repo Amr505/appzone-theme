@@ -563,33 +563,35 @@ if (!class_exists('AppZone_Smart_Importer')) {
 
         private static function extract_screenshots($html, $icon) {
             $found = array();
-            if (preg_match_all('/<(?:img|meta)\b[^>]*>/i', $html, $tags)) {
+            // Google Play includes icon images in metadata and recommendation cards.
+            // Accept only IMG elements whose accessible label identifies a screenshot.
+            if (preg_match_all('/<img\\b[^>]*>/i', $html, $tags)) {
                 foreach ($tags[0] as $tag) {
                     $attrs = self::parse_attributes($tag);
+                    $alt = isset($attrs['alt']) ? trim($attrs['alt']) : '';
+                    if ($alt === '' || !preg_match('/(?:screenshot|لقطة شاشة)/iu', $alt)) {
+                        continue;
+                    }
                     $candidates = array();
-                    foreach (array('src', 'data-src', 'data-original', 'content') as $key) {
-                        if (!empty($attrs[$key])) {
-                            $candidates[] = $attrs[$key];
-                        }
+                    foreach (array('src', 'data-src', 'data-original') as $key) {
+                        if (!empty($attrs[$key])) $candidates[] = $attrs[$key];
                     }
                     if (!empty($attrs['srcset'])) {
-                        $first = trim(explode(',', $attrs['srcset'])[0]);
-                        $first = preg_replace('/\s+\d+(?:\.\d+)?[wx]$/i', '', $first);
-                        if ($first !== '') {
-                            $candidates[] = $first;
+                        foreach (explode(',', $attrs['srcset']) as $item) {
+                            $candidate = trim(preg_replace('/\\s+\\d+(?:\\.\\d+)?[wx]$/i', '', trim($item)));
+                            if ($candidate !== '') $candidates[] = $candidate;
                         }
                     }
                     foreach ($candidates as $candidate) {
                         $candidate = html_entity_decode(trim($candidate), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                        if (strpos($candidate, 'play-lh.googleusercontent.com') === false || $candidate === $icon) {
+                        if (strpos($candidate, 'play-lh.googleusercontent.com') === false || $candidate === $icon || !wp_http_validate_url($candidate)) {
                             continue;
                         }
-                        if (wp_http_validate_url($candidate)) {
-                            $found[] = $candidate;
-                        }
+                        $found[] = $candidate;
                     }
                 }
             }
+            // Never treat generic META/OG images as screenshots.
             return array_slice(array_values(array_unique($found)), 0, 12);
         }
 
