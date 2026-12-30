@@ -84,7 +84,7 @@ get_header();
                 </section>
               <?php endif; ?>
 
-              <?php if(soft_option('rating.enabled') && soft_option('rating.top')): ?>
+              <?php if(soft_option('rating.enabled')): ?>
                 <section class="appzone-section appzone-rating-panel">
                   <h2 class="appzone-section-title">التقييمات والمراجعات</h2>
                   <?php soft_rating()->prepare(null)->box('medium'); ?>
