@@ -51,6 +51,9 @@ if (!class_exists('AppZone_Smart_Importer')) {
                 <?php if ($message !== '') : ?>
                     <div class="notice <?php echo $status === 'success' ? 'notice-success' : 'notice-error'; ?> is-dismissible">
                         <p><?php echo esc_html($message); ?></p>
+                        <?php if (!empty($_GET['appzone_si_edit'])) : ?>
+                            <p><a class="button button-primary" href="<?php echo esc_url(wp_unslash($_GET['appzone_si_edit'])); ?>">فتح المسودة ومراجعتها</a></p>
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
                 <div style="max-width:760px;background:#fff;padding:24px;border:1px solid #dcdcde;border-radius:10px;margin-top:18px">
