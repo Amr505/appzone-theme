@@ -83,15 +83,19 @@ function appzone_import_from_google_play($url) {
         foreach ($matches as $match) $meta[strtolower($match[2])] = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
-    // Google Play markup varies by locale and may expose only a subset of fields.
-    $title = sanitize_text_field($meta['og:title'] ?? '');
-    $description = wp_kses_post($meta['og:description'] ?? '');
-    $image = esc_url_raw($meta['og:image'] ?? '');
-    $author = appzone_extract_play_value($html, ['author', 'og:article:author']);
-    $version = appzone_extract_play_value($html, ['softwareVersion', 'version']);
-    $release = appzone_extract_play_value($html, ['datePublished', 'uploadDate']);
-    $website = ''; // Do not treat the store page URL or category as the developer website.
-    $size = appzone_extract_play_value($html, ['fileSize']);
+    // Parse structured metadata first; Google Play does not expose every field consistently.
+    $structured = appzone_parse_play_structured_data($html);
+    $title = sanitize_text_field($meta['og:title'] ?? ($structured['name'] ?? ''));
+    $description = wp_kses_post($meta['og:description'] ?? ($structured['description'] ?? ''));
+    $image = esc_url_raw($meta['og:image'] ?? ($structured['image'] ?? ''));
+    $author = sanitize_text_field($structured['author'] ?? appzone_extract_play_value($html, ['author']));
+    $version = sanitize_text_field($structured['version'] ?? appzone_extract_play_value($html, ['softwareVersion', 'version']));
+    $release = $structured['date'] ?? appzone_extract_play_value($html, ['datePublished', 'uploadDate']);
+    $website = esc_url_raw($structured['website'] ?? '');
+    $size = sanitize_text_field($structured['size'] ?? appzone_extract_play_value($html, ['fileSize']));
+    $language = $structured['language'] ?? [];
+    $screenshots = $structured['screenshots'] ?? [];
+    if (empty($screenshots)) $screenshots = appzone_extract_play_screenshots($html, $image);
     if (!$title) return ['success' => false, 'message' => 'لم نستطع استخراج اسم التطبيق. قد تكون Google غيّرت بنية الصفحة أو منعت الطلب.'];
 
     // Avoid creating a second post for the same Play Store package.
@@ -119,18 +123,24 @@ function appzone_import_from_google_play($url) {
     update_post_meta($post_id, 'appzone_import_source', 'google_play');
     update_post_meta($post_id, 'appzone_imported_at', current_time('mysql'));
 
-    // SoftDown stores the fields displayed in its software metabox in one array.
-    // These are the exact field names declared by SoftwareMetabox::getForm().
+    // SoftDown's image fields store attachment URLs in software_infos.
     $logo_url = '';
-    if ($image && function_exists('media_sideload_image')) {
-        require_once ABSPATH . 'wp-admin/includes/media.php';
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        require_once ABSPATH . 'wp-admin/includes/image.php';
+    $screenshot_urls = [];
+    require_once ABSPATH . 'wp-admin/includes/media.php';
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    if ($image) {
         $attachment_id = media_sideload_image($image, $post_id, $title, 'id');
         if (!is_wp_error($attachment_id)) {
             set_post_thumbnail($post_id, $attachment_id);
             $logo_url = wp_get_attachment_url($attachment_id);
         }
+    }
+    foreach (array_slice(array_unique((array) $screenshots), 0, 12) as $shot_url) {
+        $shot_url = esc_url_raw($shot_url);
+        if (!$shot_url || $shot_url === $image || !wp_http_validate_url($shot_url)) continue;
+        $shot_id = media_sideload_image($shot_url, $post_id, $title . ' screenshot', 'id');
+        if (!is_wp_error($shot_id)) $screenshot_urls[] = wp_get_attachment_url($shot_id);
     }
 
     $software_infos = [
@@ -146,9 +156,9 @@ function appzone_import_from_google_play($url) {
         'schema_type' => 'MobileApplication',
         'category_schema' => 'UtilitiesApplication',
         'os' => [['option' => 'Android']],
-        'language' => [],
+        'language' => array_map(function($lang) { return ['option' => sanitize_text_field($lang)]; }, (array) $language),
         'logo' => $logo_url,
-        'screenshots' => [],
+        'screenshots' => $screenshot_urls,
         'links' => [],
         'versions' => [],
     ];
@@ -171,11 +181,80 @@ function appzone_import_from_google_play($url) {
 
     return [
         'success' => true,
-        'message' => 'تم إنشاء مسودة التطبيق. راجع البيانات والصورة وأكمل حقول SoftDown قبل النشر.',
+        'message' => 'تم إنشاء المسودة. تم استيراد البيانات المتاحة من صفحة المتجر؛ قد تبقى بعض الحقول فارغة إذا لم تعرضها Google Play علناً.',
         'edit_url' => get_edit_post_link($post_id, 'raw')
     ];
 }
 
+
+
+/** Read JSON-LD and page metadata into normalized Google Play fields. */
+function appzone_parse_play_structured_data($html) {
+    $out = ['screenshots' => [], 'language' => []];
+    if (preg_match_all('/<script[^>]*type=["\\']application\\/ld\\+json["\\'][^>]*>(.*?)<\\/script>/is', $html, $blocks)) {
+        foreach ($blocks[1] as $block) {
+            $data = json_decode(html_entity_decode(trim($block), ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
+            if (is_array($data)) appzone_walk_play_data($data, $out);
+        }
+    }
+    return $out;
+}
+
+function appzone_walk_play_data($data, &$out) {
+    if (!is_array($data)) return;
+    foreach ($data as $key => $value) {
+        $k = strtolower((string) $key);
+        if (is_array($value)) {
+            if ($k === 'author' && !empty($value['name'])) {
+                $out['author'] = $value['name'];
+                if (!empty($value['url'])) $out['website'] = $value['url'];
+            } elseif ($k === 'publisher' && !empty($value['name']) && empty($out['author'])) {
+                $out['author'] = $value['name'];
+            } elseif ($k === 'developer' && !empty($value['name'])) {
+                $out['author'] = $value['name'];
+                if (!empty($value['url'])) $out['website'] = $value['url'];
+            } elseif ($k === 'screenshot' || $k === 'screenshots') {
+                foreach ($value as $item) {
+                    $url = is_array($item) ? ($item['url'] ?? ($item['contentUrl'] ?? '')) : $item;
+                    if (is_string($url) && preg_match('#^https?://#i', $url)) $out['screenshots'][] = $url;
+                }
+            } elseif ($k === 'image') {
+                $url = is_array($value) ? ($value['url'] ?? '') : $value;
+                if (is_string($url) && preg_match('#^https?://#i', $url) && empty($out['image'])) $out['image'] = $url;
+            } elseif ($k === 'inLanguage' || $k === 'applicationSubCategory') {
+                foreach ((array) $value as $item) if (is_string($item)) $out['language'][] = $item;
+            }
+            appzone_walk_play_data($value, $out);
+            continue;
+        }
+        if (!is_string($value) && !is_numeric($value)) continue;
+        $value = trim((string) $value);
+        if ($value === '') continue;
+        if ($k === 'name' && empty($out['name'])) $out['name'] = $value;
+        if ($k === 'description' && empty($out['description'])) $out['description'] = $value;
+        if ($k === 'softwareversion' || $k === 'version') $out['version'] = $value;
+        if ($k === 'filesize') $out['size'] = $value;
+        if ($k === 'datepublished' || $k === 'uploaddate') $out['date'] = $value;
+        if ($k === 'inlanguage') $out['language'][] = $value;
+        if ($k === 'author' && empty($out['author'])) $out['author'] = $value;
+    }
+    $out['screenshots'] = array_values(array_unique($out['screenshots']));
+    $out['language'] = array_values(array_unique($out['language']));
+}
+
+/** Fallback: collect Google Play CDN image URLs embedded in screenshot image elements. */
+function appzone_extract_play_screenshots($html, $icon = '') {
+    $found = [];
+    if (preg_match_all('/<(?:img|meta)[^>]*(?:src|content)=["\\']([^"\\']+)["\\'][^>]*>/i', $html, $matches)) {
+        foreach ($matches[1] as $url) {
+            $url = html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if (strpos($url, 'play-lh.googleusercontent.com') === false) continue;
+            if ($icon && $url === $icon) continue;
+            $found[] = $url;
+        }
+    }
+    return array_slice(array_values(array_unique($found)), 0, 12);
+}
 
 /** Extract a public metadata value from the Google Play HTML when present. */
 function appzone_extract_play_value($html, $keys) {
