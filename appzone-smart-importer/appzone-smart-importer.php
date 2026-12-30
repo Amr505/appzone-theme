@@ -210,7 +210,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
                 }
             }
 
-            foreach (array_slice(array_unique($data['screenshots']), 0, 8) as $shot_url) {
+            foreach (array_slice(array_unique($data['screenshots']), 0, 12) as $shot_url) {
                 if (!$shot_url || $shot_url === $data['image'] || !wp_http_validate_url($shot_url)) {
                     continue;
                 }
