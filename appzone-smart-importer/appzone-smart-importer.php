@@ -1,0 +1,489 @@
+<?php
+/**
+ * Plugin Name: AppZone Smart Importer
+ * Description: Imports public Google Play listing details into SoftDown software drafts.
+ * Version: 1.0.0
+ * Author: AppZone
+ * Text Domain: appzone-smart-importer
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+if (!class_exists('AppZone_Smart_Importer')) {
+    final class AppZone_Smart_Importer {
+        const VERSION = '1.0.0';
+        const NONCE_ACTION = 'appzone_si_import';
+        const META_PACKAGE = 'appzone_package_id';
+
+        public static function init() {
+            add_action('admin_menu', array(__CLASS__, 'register_menu'), 99);
+            add_action('admin_post_appzone_si_import', array(__CLASS__, 'handle_import'));
+        }
+
+        public static function register_menu() {
+            if (!post_type_exists('software')) {
+                return;
+            }
+
+            add_submenu_page(
+                'edit.php?post_type=software',
+                'AppZone Smart Importer',
+                'استيراد تطبيق',
+                'edit_posts',
+                'appzone-smart-importer',
+                array(__CLASS__, 'render_page')
+            );
+        }
+
+        public static function render_page() {
+            if (!current_user_can('edit_posts')) {
+                return;
+            }
+
+            $status = isset($_GET['appzone_si_status']) ? sanitize_key(wp_unslash($_GET['appzone_si_status'])) : '';
+            $message = isset($_GET['appzone_si_message']) ? sanitize_text_field(wp_unslash($_GET['appzone_si_message'])) : '';
+            ?>
+            <div class="wrap" dir="rtl">
+                <h1>AppZone Smart Importer</h1>
+                <p>أدخل رابط التطبيق من Google Play لاستيراد البيانات المتاحة وإنشاء مسودة في قسم التطبيقات.</p>
+                <?php if ($message !== '') : ?>
+                    <div class="notice <?php echo $status === 'success' ? 'notice-success' : 'notice-error'; ?> is-dismissible">
+                        <p><?php echo esc_html($message); ?></p>
+                    </div>
+                <?php endif; ?>
+                <div style="max-width:760px;background:#fff;padding:24px;border:1px solid #dcdcde;border-radius:10px;margin-top:18px">
+                    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                        <input type="hidden" name="action" value="appzone_si_import">
+                        <?php wp_nonce_field(self::NONCE_ACTION, 'appzone_si_nonce'); ?>
+                        <label for="appzone-si-play-url"><strong>رابط التطبيق في Google Play</strong></label>
+                        <p>
+                            <input id="appzone-si-play-url" name="play_url" type="url" required class="large-text"
+                                placeholder="https://play.google.com/store/apps/details?id=com.example.app">
+                        </p>
+                        <p class="description">سيتم إنشاء مسودة فقط. راجع البيانات والصور وحقوق استخدامها قبل النشر.</p>
+                        <?php submit_button('استخراج البيانات وإنشاء مسودة'); ?>
+                    </form>
+                </div>
+                <div style="max-width:760px;margin-top:18px">
+                    <p><strong>ملاحظة:</strong> هذه النسخة تستورد بيانات صفحة المتجر العامة فقط. لا تقوم بتنزيل ملفات APK تلقائياً.</p>
+                </div>
+            </div>
+            <?php
+        }
+
+        public static function handle_import() {
+            if (!current_user_can('edit_posts')) {
+                wp_die('ليس لديك صلاحية لتنفيذ هذا الإجراء.');
+            }
+
+            check_admin_referer(self::NONCE_ACTION, 'appzone_si_nonce');
+
+            $url = isset($_POST['play_url']) ? esc_url_raw(trim(wp_unslash($_POST['play_url']))) : '';
+            $result = self::import_from_google_play($url);
+
+            $args = array(
+                'post_type' => 'software',
+                'page' => 'appzone-smart-importer',
+                'appzone_si_status' => !empty($result['success']) ? 'success' : 'error',
+                'appzone_si_message' => isset($result['message']) ? $result['message'] : 'تعذر إكمال عملية الاستيراد.'
+            );
+
+            if (!empty($result['edit_url'])) {
+                $args['appzone_si_edit'] = esc_url_raw($result['edit_url']);
+            }
+
+            $redirect = add_query_arg($args, admin_url('edit.php'));
+            wp_safe_redirect($redirect);
+            exit;
+        }
+
+        private static function import_from_google_play($url) {
+            if (!$url || !wp_http_validate_url($url)) {
+                return array('success' => false, 'message' => 'الرابط غير صالح.');
+            }
+
+            $parts = wp_parse_url($url);
+            $host = isset($parts['host']) ? strtolower($parts['host']) : '';
+            $path = isset($parts['path']) ? $parts['path'] : '';
+
+            if (!in_array($host, array('play.google.com', 'www.play.google.com'), true) || $path !== '/store/apps/details') {
+                return array('success' => false, 'message' => 'أدخل رابط صفحة تطبيق من Google Play فقط.');
+            }
+
+            $query = array();
+            parse_str(isset($parts['query']) ? $parts['query'] : '', $query);
+            $package = isset($query['id']) ? sanitize_text_field($query['id']) : '';
+
+            if (!$package || !preg_match('/^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+$/', $package)) {
+                return array('success' => false, 'message' => 'لم يتم العثور على معرّف الحزمة في الرابط.');
+            }
+
+            $existing = get_posts(array(
+                'post_type' => 'software',
+                'post_status' => array('draft', 'publish', 'pending', 'private'),
+                'posts_per_page' => 1,
+                'fields' => 'ids',
+                'meta_key' => self::META_PACKAGE,
+                'meta_value' => $package
+            ));
+
+            if (!empty($existing)) {
+                return array(
+                    'success' => false,
+                    'message' => 'هذا التطبيق مستورد مسبقاً. لم يتم إنشاء نسخة مكررة.',
+                    'edit_url' => get_edit_post_link((int) $existing[0], 'raw')
+                );
+            }
+
+            $play_url = 'https://play.google.com/store/apps/details?id=' . rawurlencode($package) . '&hl=en&gl=US';
+            $response = wp_remote_get($play_url, array(
+                'timeout' => 20,
+                'redirection' => 3,
+                'headers' => array('User-Agent' => 'Mozilla/5.0 (compatible; AppZoneSmartImporter/1.0)')
+            ));
+
+            if (is_wp_error($response)) {
+                return array('success' => false, 'message' => 'تعذر الاتصال بصفحة Google Play: ' . $response->get_error_message());
+            }
+
+            if ((int) wp_remote_retrieve_response_code($response) !== 200) {
+                return array('success' => false, 'message' => 'لم يتمكن المستورد من قراءة صفحة التطبيق. قد تكون الصفحة غير متاحة أو محجوبة.');
+            }
+
+            $html = wp_remote_retrieve_body($response);
+            if (!is_string($html) || $html === '') {
+                return array('success' => false, 'message' => 'صفحة Google Play فارغة أو غير متاحة.');
+            }
+
+            $data = self::parse_listing($html);
+            if (empty($data['title'])) {
+                return array('success' => false, 'message' => 'لم نستطع استخراج اسم التطبيق من صفحة المتجر.');
+            }
+
+            $post_id = wp_insert_post(array(
+                'post_type' => 'software',
+                'post_status' => 'draft',
+                'post_title' => $data['title'],
+                'post_content' => $data['description']
+            ), true);
+
+            if (is_wp_error($post_id)) {
+                return array('success' => false, 'message' => 'فشل إنشاء المسودة: ' . $post_id->get_error_message());
+            }
+
+            update_post_meta($post_id, 'soft_post_type', 'software');
+            update_post_meta($post_id, 'soft_system', 'android');
+            update_post_meta($post_id, self::META_PACKAGE, $package);
+            update_post_meta($post_id, 'appzone_source_url', esc_url_raw($url));
+            update_post_meta($post_id, 'appzone_import_source', 'google_play');
+            update_post_meta($post_id, 'appzone_imported_at', current_time('mysql'));
+
+            $logo_url = '';
+            $screenshots = array();
+            self::load_media_helpers();
+
+            if (!empty($data['image'])) {
+                $logo_id = media_sideload_image($data['image'], $post_id, $data['title'], 'id');
+                if (!is_wp_error($logo_id)) {
+                    set_post_thumbnail($post_id, $logo_id);
+                    $logo_url = wp_get_attachment_url($logo_id);
+                }
+            }
+
+            foreach (array_slice(array_unique($data['screenshots']), 0, 8) as $shot_url) {
+                if (!$shot_url || $shot_url === $data['image'] || !wp_http_validate_url($shot_url)) {
+                    continue;
+                }
+                $shot_id = media_sideload_image($shot_url, $post_id, $data['title'] . ' screenshot', 'id');
+                if (!is_wp_error($shot_id)) {
+                    $local_url = wp_get_attachment_url($shot_id);
+                    if ($local_url) {
+                        $screenshots[] = $local_url;
+                    }
+                }
+            }
+
+            $software_infos = array(
+                'name' => $data['title'],
+                'package_id' => $package,
+                'author' => $data['author'],
+                'website' => $data['website'],
+                'release' => self::normalize_date($data['date']),
+                'version' => $data['version'],
+                'size' => $data['size'],
+                'license' => 'free',
+                'system' => 'android',
+                'schema_type' => 'MobileApplication',
+                'category_schema' => 'UtilitiesApplication',
+                'os' => array(array('option' => 'Android')),
+                'language' => array(),
+                'logo' => $logo_url,
+                'screenshots' => $screenshots,
+                'links' => array(),
+                'versions' => array()
+            );
+
+            foreach ($software_infos as $key => $value) {
+                if (in_array($key, array('name', 'package_id', 'license', 'system', 'schema_type', 'category_schema', 'os', 'language', 'screenshots', 'links', 'versions'), true)) {
+                    continue;
+                }
+                if ($value === '' || $value === null) {
+                    unset($software_infos[$key]);
+                }
+            }
+
+            update_post_meta($post_id, 'software_infos', $software_infos);
+            self::assign_developer($post_id, $data['author']);
+
+            return array(
+                'success' => true,
+                'message' => 'تم إنشاء مسودة التطبيق. راجع البيانات والصور قبل النشر.',
+                'edit_url' => get_edit_post_link($post_id, 'raw')
+            );
+        }
+
+        private static function load_media_helpers() {
+            if (!function_exists('media_sideload_image')) {
+                require_once ABSPATH . 'wp-admin/includes/media.php';
+            }
+            if (!function_exists('download_url')) {
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+            }
+            if (!function_exists('wp_generate_attachment_metadata')) {
+                require_once ABSPATH . 'wp-admin/includes/image.php';
+            }
+        }
+
+        private static function assign_developer($post_id, $author) {
+            if (!$author || !taxonomy_exists('developer')) {
+                return;
+            }
+
+            $term = term_exists($author, 'developer');
+            if (!$term) {
+                $term = wp_insert_term($author, 'developer');
+            }
+            if (is_wp_error($term) || !$term) {
+                return;
+            }
+
+            $term_id = is_array($term) && isset($term['term_id']) ? (int) $term['term_id'] : (int) $term;
+            if ($term_id < 1) {
+                return;
+            }
+
+            wp_set_object_terms($post_id, array($term_id), 'developer', false);
+            if (function_exists('soft_option') && soft_option('enable_developer')) {
+                $infos = get_post_meta($post_id, 'software_infos', true);
+                if (!is_array($infos)) {
+                    $infos = array();
+                }
+                $infos['developer'] = $term_id;
+                update_post_meta($post_id, 'software_infos', $infos);
+            }
+        }
+
+        private static function parse_listing($html) {
+            $meta = array();
+            if (preg_match_all('/<meta\b[^>]*>/i', $html, $tags)) {
+                foreach ($tags[0] as $tag) {
+                    $attrs = self::parse_attributes($tag);
+                    $key = '';
+                    if (!empty($attrs['property'])) {
+                        $key = strtolower($attrs['property']);
+                    } elseif (!empty($attrs['name'])) {
+                        $key = strtolower($attrs['name']);
+                    } elseif (!empty($attrs['itemprop'])) {
+                        $key = strtolower($attrs['itemprop']);
+                    }
+                    if ($key && isset($attrs['content'])) {
+                        $meta[$key] = html_entity_decode($attrs['content'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    }
+                }
+            }
+
+            $structured = array('author' => '', 'version' => '', 'date' => '', 'size' => '', 'screenshots' => array(), 'website' => '');
+            if (preg_match_all('/<script\b[^>]*type=["\']application\/ld\+json["\'][^>]*>(.*?)<\/script>/is', $html, $blocks)) {
+                foreach ($blocks[1] as $block) {
+                    $json = json_decode(html_entity_decode(trim($block), ENT_QUOTES | ENT_HTML5, 'UTF-8'), true);
+                    if (is_array($json)) {
+                        self::walk_structured_data($json, $structured);
+                    }
+                }
+            }
+
+            $title = isset($meta['og:title']) ? $meta['og:title'] : '';
+            if (!$title && !empty($structured['name'])) {
+                $title = $structured['name'];
+            }
+            $description = isset($meta['og:description']) ? $meta['og:description'] : '';
+            if (!$description && !empty($structured['description'])) {
+                $description = $structured['description'];
+            }
+            $image = isset($meta['og:image']) ? $meta['og:image'] : '';
+            if (!$image && !empty($structured['image'])) {
+                $image = $structured['image'];
+            }
+
+            if (empty($structured['website'])) {
+                $structured['website'] = self::extract_developer_website($html);
+            }
+
+            $screenshots = $structured['screenshots'];
+            if (empty($screenshots)) {
+                $screenshots = self::extract_screenshots($html, $image);
+            }
+
+            return array(
+                'title' => sanitize_text_field($title),
+                'description' => wp_kses_post($description),
+                'image' => esc_url_raw($image),
+                'author' => sanitize_text_field($structured['author']),
+                'version' => sanitize_text_field($structured['version']),
+                'date' => sanitize_text_field($structured['date']),
+                'size' => sanitize_text_field($structured['size']),
+                'website' => esc_url_raw($structured['website']),
+                'screenshots' => $screenshots
+            );
+        }
+
+        private static function parse_attributes($tag) {
+            $attrs = array();
+            if (preg_match_all('/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(["\'])(.*?)\2/s', $tag, $matches, PREG_SET_ORDER)) {
+                foreach ($matches as $match) {
+                    $attrs[strtolower($match[1])] = html_entity_decode($match[3], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                }
+            }
+            return $attrs;
+        }
+
+        private static function walk_structured_data($data, &$out) {
+            if (!is_array($data)) {
+                return;
+            }
+
+            foreach ($data as $key => $value) {
+                $name = strtolower((string) $key);
+
+                if (($name === 'author' || $name === 'developer' || $name === 'publisher') && is_array($value) && !empty($value['name'])) {
+                    if (empty($out['author'])) {
+                        $out['author'] = $value['name'];
+                    }
+                    if (empty($out['website']) && !empty($value['url'])) {
+                        $out['website'] = $value['url'];
+                    }
+                } elseif (($name === 'screenshot' || $name === 'screenshots') && is_array($value)) {
+                    foreach ($value as $item) {
+                        $candidate = is_array($item) ? (isset($item['url']) ? $item['url'] : (isset($item['contentUrl']) ? $item['contentUrl'] : '')) : $item;
+                        if (is_string($candidate) && preg_match('#^https?://#i', $candidate)) {
+                            $out['screenshots'][] = $candidate;
+                        }
+                    }
+                } elseif ($name === 'image' && empty($out['image'])) {
+                    $candidate = is_array($value) ? (isset($value['url']) ? $value['url'] : '') : $value;
+                    if (is_string($candidate) && preg_match('#^https?://#i', $candidate)) {
+                        $out['image'] = $candidate;
+                    }
+                } elseif (is_string($value) || is_numeric($value)) {
+                    $value = trim((string) $value);
+                    if ($value === '') {
+                        continue;
+                    }
+                    if ($name === 'name' && empty($out['name'])) {
+                        $out['name'] = $value;
+                    } elseif ($name === 'description' && empty($out['description'])) {
+                        $out['description'] = $value;
+                    } elseif (($name === 'softwareversion' || $name === 'version') && empty($out['version'])) {
+                        $out['version'] = $value;
+                    } elseif ($name === 'filesize' && empty($out['size'])) {
+                        $out['size'] = $value;
+                    } elseif (($name === 'datepublished' || $name === 'uploaddate') && empty($out['date'])) {
+                        $out['date'] = $value;
+                    } elseif ($name === 'author' && empty($out['author'])) {
+                        $out['author'] = $value;
+                    }
+                }
+
+                if (is_array($value)) {
+                    self::walk_structured_data($value, $out);
+                }
+            }
+
+            $out['screenshots'] = array_values(array_unique($out['screenshots']));
+        }
+
+        private static function extract_developer_website($html) {
+            if (!preg_match_all('/<a\b[^>]*\bhref\s*=\s*(["\'])(.*?)\1[^>]*>(.*?)<\/a>/is', $html, $matches, PREG_SET_ORDER)) {
+                return '';
+            }
+
+            foreach ($matches as $match) {
+                $label = trim(wp_strip_all_tags(html_entity_decode($match[3], ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                if (!preg_match('/(?:website|الموقع الإلكتروني|موقع الويب)/iu', $label)) {
+                    continue;
+                }
+
+                $href = html_entity_decode(trim($match[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $parts = wp_parse_url($href);
+                if (!empty($parts['query'])) {
+                    $params = array();
+                    parse_str($parts['query'], $params);
+                    if (!empty($params['q'])) {
+                        $href = $params['q'];
+                    } elseif (!empty($params['url'])) {
+                        $href = $params['url'];
+                    }
+                }
+
+                if (wp_http_validate_url($href)) {
+                    return esc_url_raw($href);
+                }
+            }
+            return '';
+        }
+
+        private static function extract_screenshots($html, $icon) {
+            $found = array();
+            if (preg_match_all('/<(?:img|meta)\b[^>]*>/i', $html, $tags)) {
+                foreach ($tags[0] as $tag) {
+                    $attrs = self::parse_attributes($tag);
+                    $candidates = array();
+                    foreach (array('src', 'data-src', 'data-original', 'content') as $key) {
+                        if (!empty($attrs[$key])) {
+                            $candidates[] = $attrs[$key];
+                        }
+                    }
+                    if (!empty($attrs['srcset'])) {
+                        $first = trim(explode(',', $attrs['srcset'])[0]);
+                        $first = preg_replace('/\s+\d+(?:\.\d+)?[wx]$/i', '', $first);
+                        if ($first !== '') {
+                            $candidates[] = $first;
+                        }
+                    }
+                    foreach ($candidates as $candidate) {
+                        $candidate = html_entity_decode(trim($candidate), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                        if (strpos($candidate, 'play-lh.googleusercontent.com') === false || $candidate === $icon) {
+                            continue;
+                        }
+                        if (wp_http_validate_url($candidate)) {
+                            $found[] = $candidate;
+                        }
+                    }
+                }
+            }
+            return array_slice(array_values(array_unique($found)), 0, 12);
+        }
+
+        private static function normalize_date($value) {
+            if (!$value) {
+                return '';
+            }
+            $timestamp = strtotime($value);
+            return $timestamp ? gmdate('Y-m-d', $timestamp) : '';
+        }
+    }
+
+    AppZone_Smart_Importer::init();
+}
