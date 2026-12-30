@@ -66,7 +66,7 @@ function appzone_import_from_google_play($url) {
         return ['success' => false, 'message' => 'لم يتم العثور على معرّف الحزمة في الرابط.'];
     }
 
-    $request = wp_remote_get('https://play.google.com/store/apps/details?id=' . rawurlencode($package) . '&hl=en&gl=US', [
+    $request = wp_remote_get('https://play.google.com/store/apps/details?id=' . rawurlencode($package) . '&hl=ar&gl=US', [
         'timeout' => 20,
         'redirection' => 3,
         'headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; AppZoneImporter/1.0)']
@@ -91,7 +91,7 @@ function appzone_import_from_google_play($url) {
     $author = sanitize_text_field($structured['author'] ?? appzone_extract_play_value($html, ['author']));
     $version = sanitize_text_field($structured['version'] ?? appzone_extract_play_value($html, ['softwareVersion', 'version']));
     $release = $structured['date'] ?? appzone_extract_play_value($html, ['datePublished', 'uploadDate']);
-    $website = esc_url_raw($structured['website'] ?? '');
+    $website = esc_url_raw($structured['website'] ?? appzone_extract_developer_website($html));
     $size = sanitize_text_field($structured['size'] ?? appzone_extract_play_value($html, ['fileSize']));
     $language = $structured['language'] ?? [];
     $screenshots = $structured['screenshots'] ?? [];
@@ -147,6 +147,7 @@ function appzone_import_from_google_play($url) {
         'name' => $title,
         'package_id' => $package,
         'author' => sanitize_text_field($author),
+        'developer' => 0,
         'website' => esc_url_raw($website),
         'release' => appzone_normalize_date($release),
         'version' => sanitize_text_field($version),
@@ -174,8 +175,13 @@ function appzone_import_from_google_play($url) {
     if ($author && taxonomy_exists('developer')) {
         $term = term_exists($author, 'developer');
         if (!$term) $term = wp_insert_term($author, 'developer');
-        if (!is_wp_error($term) && !empty($term['term_id'])) {
-            wp_set_object_terms($post_id, [(int) $term['term_id']], 'developer', false);
+        if (!is_wp_error($term)) {
+            $developer_id = is_array($term) ? (int) ($term['term_id'] ?? 0) : (int) $term;
+            if ($developer_id) {
+                $software_infos['developer'] = $developer_id;
+                update_post_meta($post_id, 'software_infos', $software_infos);
+                wp_set_object_terms($post_id, [$developer_id], 'developer', false);
+            }
         }
     }
 
@@ -187,6 +193,32 @@ function appzone_import_from_google_play($url) {
 }
 
 
+
+
+/** Extract the developer's official website from the dedicated Play Store website link. */
+function appzone_extract_developer_website($html) {
+    if (!class_exists('DOMDocument')) return '';
+    $previous = libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $loaded = $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    if (!$loaded) return '';
+    $xpath = new DOMXPath($dom);
+    foreach ($xpath->query('//a[@href]') as $anchor) {
+        $label = trim(preg_replace('/\\s+/u', ' ', $anchor->textContent));
+        if (!preg_match('/website|الموقع الإلكتروني|موقع الويب/i', $label)) continue;
+        $href = html_entity_decode($anchor->getAttribute('href'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $parts = wp_parse_url($href);
+        if (!empty($parts['query'])) {
+            parse_str($parts['query'], $query);
+            if (!empty($query['q'])) $href = $query['q'];
+            elseif (!empty($query['url'])) $href = $query['url'];
+        }
+        if (wp_http_validate_url($href)) return esc_url_raw($href);
+    }
+    return '';
+}
 
 /** Read JSON-LD and page metadata into normalized Google Play fields. */
 function appzone_parse_play_structured_data($html) {
@@ -221,7 +253,7 @@ function appzone_walk_play_data($data, &$out) {
             } elseif ($k === 'image') {
                 $url = is_array($value) ? ($value['url'] ?? '') : $value;
                 if (is_string($url) && preg_match('#^https?://#i', $url) && empty($out['image'])) $out['image'] = $url;
-            } elseif ($k === 'inLanguage' || $k === 'applicationSubCategory') {
+            } elseif ($k === 'inLanguage') {
                 foreach ((array) $value as $item) if (is_string($item)) $out['language'][] = $item;
             }
             appzone_walk_play_data($value, $out);
@@ -245,9 +277,11 @@ function appzone_walk_play_data($data, &$out) {
 /** Fallback: collect Google Play CDN image URLs embedded in screenshot image elements. */
 function appzone_extract_play_screenshots($html, $icon = '') {
     $found = [];
-    if (preg_match_all('/<(?:img|meta)[^>]*(?:src|content)=["\\']([^"\\']+)["\\'][^>]*>/i', $html, $matches)) {
+    if (preg_match_all('/<(?:img|meta)[^>]*(?:src|data-src|data-original|content|srcset)=["\\']([^"\\']+)["\\'][^>]*>/i', $html, $matches)) {
         foreach ($matches[1] as $url) {
             $url = html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if (strpos($url, ',') !== false) $url = trim(explode(',', $url)[0]);
+            $url = preg_replace('/\\s+\\d+w$/', '', $url);
             if (strpos($url, 'play-lh.googleusercontent.com') === false) continue;
             if ($icon && $url === $icon) continue;
             $found[] = $url;
