@@ -90,7 +90,7 @@ function appzone_import_from_google_play($url) {
     $author = appzone_extract_play_value($html, ['author', 'og:article:author']);
     $version = appzone_extract_play_value($html, ['softwareVersion', 'version']);
     $release = appzone_extract_play_value($html, ['datePublished', 'uploadDate']);
-    $website = appzone_extract_play_value($html, ['url', 'applicationCategory']);
+    $website = ''; // Do not treat the store page URL or category as the developer website.
     $size = appzone_extract_play_value($html, ['fileSize']);
     if (!$title) return ['success' => false, 'message' => 'لم نستطع استخراج اسم التطبيق. قد تكون Google غيّرت بنية الصفحة أو منعت الطلب.'];
 
