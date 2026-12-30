@@ -12,7 +12,7 @@ get_header();
   ?>
     <?php soft_banner('header', "software", true); ?>
 
-    <div class="appzone-single-layout">
+    <div class="appzone-single-layout<?php echo (soft_option('single_template', 'left') !== 'none' && soft_option('software_template') !== 'none' && is_active_sidebar('software-page-widget')) ? ' has-sidebar' : ' no-sidebar'; ?>">
       <main class="appzone-single-main">
         <div class="app software-page sticky_content<?php echo !soft_info('logo') ? ' no-logo' : '';?>">
           <div class="software-container">
@@ -125,7 +125,7 @@ get_header();
         </div>
       </main>
 
-      <?php if(soft_option('single_template', 'left') !== 'none'): ?>
+      <?php if(soft_option('single_template', 'left') !== 'none' && soft_option('software_template') !== 'none' && is_active_sidebar('software-page-widget')): ?>
         <aside class="appzone-single-sidebar">
           <?php get_sidebar(); ?>
         </aside>
