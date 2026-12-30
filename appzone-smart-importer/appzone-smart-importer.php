@@ -317,8 +317,8 @@ if (!class_exists('AppZone_Smart_Importer')) {
         }
 
         /**
-         * Look up an exact Android package on Uptodown and read metadata from its download page.
-         * Never accept a result unless the download page repeats the exact package name.
+         * Search Uptodown and inspect candidate download pages until the exact package is found.
+         * Search pages also contain unrelated navigation links, so never trust the first app link.
          */
         private static function lookup_uptodown_metadata($package) {
             $empty = array('version' => '', 'size' => '', 'source' => '');
@@ -334,47 +334,53 @@ if (!class_exists('AppZone_Smart_Importer')) {
                 return $empty;
             }
 
-            // Uptodown uses a language-specific app subdomain for each canonical listing.
-            if (!preg_match('#https?://([a-z0-9-]+)\\.en\\.uptodown\\.com/android#i', $search_html, $match)) {
-                return $empty;
-            }
-            $app_url = 'https://' . strtolower($match[1]) . '.en.uptodown.com/android';
-            $download_url = $app_url . '/download';
-            $download_response = wp_remote_get($download_url, array('timeout' => 20, 'redirection' => 4, 'headers' => $headers));
-            if (is_wp_error($download_response) || (int) wp_remote_retrieve_response_code($download_response) !== 200) {
+            // The search page includes unrelated app links in its header and recommendations.
+            // Test each distinct Uptodown Android candidate and accept only an exact package match.
+            if (!preg_match_all('#https?://([a-z0-9-]+)\\.en\\.uptodown\\.com/android#i', $search_html, $matches)) {
                 return $empty;
             }
 
-            $html = wp_remote_retrieve_body($download_response);
-            if (!is_string($html) || $html === '') {
-                return $empty;
+            $hosts = array_values(array_unique(array_map('strtolower', $matches[1])));
+            foreach (array_slice($hosts, 0, 20) as $slug) {
+                $download_url = 'https://' . $slug . '.en.uptodown.com/android/download';
+                $response = wp_remote_get($download_url, array('timeout' => 20, 'redirection' => 4, 'headers' => $headers));
+                if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
+                    continue;
+                }
+
+                $html = wp_remote_retrieve_body($response);
+                if (!is_string($html) || $html === '') {
+                    continue;
+                }
+
+                // Convert layout boundaries to spaces before stripping tags so label/value pairs remain readable.
+                $plain_html = preg_replace('/<\\/(?:p|div|li|tr|td|th|h[1-6])\\s*>/i', " ", $html);
+                $plain = html_entity_decode(wp_strip_all_tags($plain_html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $plain = preg_replace('/\\s+/', ' ', $plain);
+
+                // Uptodown's download page explicitly lists "Package Name | <package>".
+                $package_pattern = '/Package Name\\s*(?:\\|\\s*)?' . preg_quote($package, '/') . '(?![A-Za-z0-9_.])/i';
+                if (!preg_match($package_pattern, $plain)) {
+                    continue;
+                }
+
+                $version = '';
+                $size = '';
+                if (preg_match('/Information about\\s+.{1,120}?\\s+([0-9]+(?:\\.[0-9A-Za-z]+){1,5})\\b/i', $plain, $version_match)) {
+                    $version = trim($version_match[1]);
+                }
+                if (preg_match('/\\bSize\\b\\s*(?:\\|\\s*)?([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))\\b/i', $plain, $size_match)) {
+                    $size = trim($size_match[1]);
+                }
+
+                if ($version !== '' || $size !== '') {
+                    $empty['version'] = $version;
+                    $empty['size'] = $size;
+                    $empty['source'] = 'Uptodown (exact package match; listed file variant)';
+                    return $empty;
+                }
             }
 
-            // Verify the package ID on the actual app download page before reading any metadata.
-            $plain_html = preg_replace('/<\\/(?:p|div|li|tr|td|th|h[1-6])\\s*>/i', "\\n", $html);
-            $plain = html_entity_decode(wp_strip_all_tags($plain_html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-            $plain = preg_replace('/\\s+/', ' ', $plain);
-            if (stripos($plain, 'Package Name') === false || stripos($plain, $package) === false) {
-                return $empty;
-            }
-            if (!preg_match('/Package Name\\s*(?:\\|\\s*)?' . preg_quote($package, '/') . '(?:\\s|$)/i', $plain)) {
-                return $empty;
-            }
-
-            $version = '';
-            $size = '';
-            if (preg_match('/Information about\\s+.{1,120}?\\b([0-9]+(?:\\.[0-9A-Za-z]+){1,5})\\b/i', $plain, $version_match)) {
-                $version = trim($version_match[1]);
-            }
-            if (preg_match('/\\bSize\\b\\s*(?:\\|\\s*)?([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))\\b/i', $plain, $size_match)) {
-                $size = trim($size_match[1]);
-            }
-
-            if ($version !== '' || $size !== '') {
-                $empty['version'] = $version;
-                $empty['size'] = $size;
-                $empty['source'] = 'Uptodown (exact package match; size is for the listed APK/XAPK variant)';
-            }
             return $empty;
         }
 
