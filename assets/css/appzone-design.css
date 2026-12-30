@@ -1314,3 +1314,7 @@ html[data-appzone-theme="dark"] .appzone-single-main #comments > .block__inner {
     margin: 8px 0 0;
   }
 }
+
+.appzone-single-layout.no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
