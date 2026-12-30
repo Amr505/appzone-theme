@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AppZone Smart Importer
  * Description: Imports public Google Play listing details into SoftDown software drafts.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: AppZone
  * Text Domain: appzone-smart-importer
  */
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 if (!class_exists('AppZone_Smart_Importer')) {
     final class AppZone_Smart_Importer {
-        const VERSION = '1.2.0';
+        const VERSION = '1.3.0';
         const NONCE_ACTION = 'appzone_si_import';
         const META_PACKAGE = 'appzone_package_id';
 
@@ -162,7 +162,7 @@ if (!class_exists('AppZone_Smart_Importer')) {
 
             $data = self::parse_listing($html);
             if (empty($data['version']) || empty($data['size'])) {
-                $fallback = self::lookup_apkmirror_metadata($package);
+                $fallback = self::lookup_uptodown_metadata($package);
                 if (!empty($fallback['version']) && empty($data['version'])) {
                     $data['version'] = $fallback['version'];
                     $data['version_source'] = $fallback['source'];
@@ -316,28 +316,64 @@ if (!class_exists('AppZone_Smart_Importer')) {
             return $attachment_id;
         }
 
-        /** Accept APKMirror metadata only when its result page contains the exact package ID. */
-        private static function lookup_apkmirror_metadata($package) {
+        /**
+         * Look up an exact Android package on Uptodown and read metadata from its download page.
+         * Never accept a result unless the download page repeats the exact package name.
+         */
+        private static function lookup_uptodown_metadata($package) {
             $empty = array('version' => '', 'size' => '', 'source' => '');
-            $search_url = add_query_arg(array('post_type' => 'app_release', 'searchtype' => 'apk', 's' => $package), 'https://www.apkmirror.com/');
-            $response = wp_remote_get($search_url, array('timeout' => 18, 'redirection' => 3, 'headers' => array('User-Agent' => 'Mozilla/5.0 AppZoneSmartImporter/1.2')));
-            if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) return $empty;
-            $html = wp_remote_retrieve_body($response);
-            if (!is_string($html)) return $empty;
-            // Search forms echo the query in HTML attributes; strip markup before matching.
-            $plain = preg_replace('/\\s+/', ' ', wp_strip_all_tags($html));
-            $package_pos = stripos($plain, $package);
-            if ($package_pos === false) return $empty;
-            // Extract only the nearby text around the exact package ID, not arbitrary first results.
-            $context = substr($plain, max(0, $package_pos - 900), 2200);
+            $search_url = add_query_arg('query', $package, 'https://en.uptodown.com/android/search');
+            $headers = array('User-Agent' => 'Mozilla/5.0 (compatible; AppZoneSmartImporter/1.3)');
+            $search_response = wp_remote_get($search_url, array('timeout' => 20, 'redirection' => 4, 'headers' => $headers));
+            if (is_wp_error($search_response) || (int) wp_remote_retrieve_response_code($search_response) !== 200) {
+                return $empty;
+            }
+
+            $search_html = wp_remote_retrieve_body($search_response);
+            if (!is_string($search_html) || $search_html === '' || strpos($search_html, 'data-list-name="empty-search"') !== false) {
+                return $empty;
+            }
+
+            // Uptodown uses a language-specific app subdomain for each canonical listing.
+            if (!preg_match('#https?://([a-z0-9-]+)\\.en\\.uptodown\\.com/android(?:/[^"\\'\\s<>]*)?#i', $search_html, $match)) {
+                return $empty;
+            }
+            $app_url = 'https://' . strtolower($match[1]) . '.en.uptodown.com/android';
+            $download_url = $app_url . '/download';
+            $download_response = wp_remote_get($download_url, array('timeout' => 20, 'redirection' => 4, 'headers' => $headers));
+            if (is_wp_error($download_response) || (int) wp_remote_retrieve_response_code($download_response) !== 200) {
+                return $empty;
+            }
+
+            $html = wp_remote_retrieve_body($download_response);
+            if (!is_string($html) || $html === '') {
+                return $empty;
+            }
+
+            // Verify the package ID on the actual app download page before reading any metadata.
+            $plain_html = preg_replace('/<\\/(?:p|div|li|tr|td|th|h[1-6])\\s*>/i', "\\n", $html);
+            $plain = html_entity_decode(wp_strip_all_tags($plain_html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $plain = preg_replace('/\\s+/', ' ', $plain);
+            if (stripos($plain, 'Package Name') === false || stripos($plain, $package) === false) {
+                return $empty;
+            }
+            if (!preg_match('/Package Name\\s*(?:\\|\\s*)?' . preg_quote($package, '/') . '(?:\\s|$)/i', $plain)) {
+                return $empty;
+            }
+
             $version = '';
             $size = '';
-            if (preg_match('/Version:\\s*([A-Za-z0-9._+() -]{1,80})/i', $context, $m)) $version = trim($m[1]);
-            if (preg_match('/(?:File\\s*size|Download\\s*size):\\s*([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))/i', $context, $m)) $size = trim($m[1]);
-            if ($version || $size) {
+            if (preg_match('/Information about\\s+.{1,120}?\\b([0-9]+(?:\\.[0-9A-Za-z]+){1,5})\\b/i', $plain, $version_match)) {
+                $version = trim($version_match[1]);
+            }
+            if (preg_match('/\\bSize\\b\\s*(?:\\|\\s*)?([0-9]+(?:\\.[0-9]+)?\\s*(?:KB|MB|GB))\\b/i', $plain, $size_match)) {
+                $size = trim($size_match[1]);
+            }
+
+            if ($version !== '' || $size !== '') {
                 $empty['version'] = $version;
                 $empty['size'] = $size;
-                $empty['source'] = 'APKMirror (exact package match; size may be variant-specific)';
+                $empty['source'] = 'Uptodown (exact package match; size is for the listed APK/XAPK variant)';
             }
             return $empty;
         }
