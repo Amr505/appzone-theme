@@ -1638,3 +1638,138 @@ body .homepage .blocks .row-block > .block.slider_block .block-content.scrollabl
     flex-basis: calc(50% - 5px);
   }
 }
+
+
+/* ==========================================================
+   AppZone homepage — second-pass block layout refinement
+   Scope: homepage Page Builder only. No data or block order changes.
+   ========================================================== */
+body .homepage .blocks .row-block {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0 !important;
+  align-items: start;
+}
+body .homepage .blocks .row-block > .block {
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body .homepage .blocks .row-block > .block > .block__inner {
+  height: 100%;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 22px rgba(20, 25, 40, .055) !important;
+}
+body .homepage .blocks .row-block > .block .block-header {
+  min-height: 58px;
+  padding: 10px 16px !important;
+  border-bottom: 1px solid #eceef1 !important;
+  background: #fff !important;
+}
+body .homepage .blocks .row-block > .block .block-header h1,
+body .homepage .blocks .row-block > .block .block-header h2,
+body .homepage .blocks .row-block > .block .block-header h3,
+body .homepage .blocks .row-block > .block .block-header h4 {
+  color: #252a34 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+body .homepage .blocks .row-block > .block .block-header .bicon {
+  background: #fff1eb !important;
+  color: #e65b2f !important;
+}
+body .homepage .blocks .row-block > .block .block-header .more {
+  border-color: #f2c4b5 !important;
+  background: #fff7f3 !important;
+  color: #d94c24 !important;
+}
+body .homepage .blocks .row-block > .block .block-header .more:hover {
+  border-color: #df552d !important;
+  background: #df552d !important;
+  color: #fff !important;
+}
+body .homepage .blocks .row-block > .block .block-content {
+  padding: 14px !important;
+  gap: 11px;
+}
+/* Keep content-heavy and horizontal sections full-width. */
+body .homepage .blocks .row-block > .block.slider_block,
+body .homepage .blocks .row-block > .block.block_category,
+body .homepage .blocks .row-block > .block.block_grid_post,
+body .homepage .blocks .row-block > .block.block_post_grid,
+body .homepage .blocks .row-block > .block.block_one_column,
+body .homepage .blocks .row-block > .block.block_post_one_column {
+  grid-column: 1 / -1;
+}
+/* Consistent app tiles across every homepage software block. */
+body .homepage .blocks .row-block > .block .block-content > li.soft {
+  border-color: #eceef1 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+}
+body .homepage .blocks .row-block > .block .block-content > li.soft:hover {
+  border-color: #ed9b7f !important;
+  box-shadow: 0 9px 22px rgba(190, 75, 40, .10) !important;
+}
+body .homepage .blocks .row-block > .block .block-content > li.soft .cover {
+  background: #f7f8fa !important;
+}
+body .homepage .blocks .row-block > .block .block-content > li.soft .soft-title,
+body .homepage .blocks .row-block > .block .block-content > li.soft .soft-title a {
+  color: #252a34 !important;
+}
+body .homepage .blocks .row-block > .block .block-content > li.soft .block-meta,
+body .homepage .blocks .row-block > .block .block-content > li.soft .excerpt-home {
+  color: #7a8290 !important;
+}
+/* Category tiles use the same orange accent as action links. */
+body .homepage .blocks .row-block > .block.block_category .block-content > li > a {
+  border-color: #eceef1 !important;
+  background: #f8f9fb !important;
+  color: #343a46 !important;
+}
+body .homepage .blocks .row-block > .block.block_category .block-content > li > a:hover {
+  border-color: #e77852 !important;
+  background: #fff5f0 !important;
+  color: #d94c24 !important;
+}
+body .homepage .blocks .row-block > .block.block_category .category-icon {
+  color: #e65b2f !important;
+}
+/* Respect the selected dark theme without changing its palette globally. */
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block > .block__inner,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-header,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-content > li.soft {
+  border-color: var(--az-border) !important;
+  background: var(--az-surface) !important;
+}
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-header h1,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-header h2,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-header h3,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-header h4,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-content > li.soft .soft-title,
+html[data-appzone-theme="dark"] body .homepage .blocks .row-block > .block .block-content > li.soft .soft-title a {
+  color: var(--az-text) !important;
+}
+@media (max-width: 900px) {
+  body .homepage .blocks .row-block { gap: 16px; }
+}
+@media (max-width: 640px) {
+  body .homepage .blocks .row-block {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  body .homepage .blocks .row-block > .block,
+  body .homepage .blocks .row-block > .block.slider_block,
+  body .homepage .blocks .row-block > .block.block_category,
+  body .homepage .blocks .row-block > .block.block_grid_post,
+  body .homepage .blocks .row-block > .block.block_post_grid,
+  body .homepage .blocks .row-block > .block.block_one_column,
+  body .homepage .blocks .row-block > .block.block_post_one_column {
+    grid-column: 1;
+  }
+}
