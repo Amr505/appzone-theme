@@ -5775,281 +5775,114 @@ a.shortc-button.large {
   }
 }
 
-/* AppZone single software page refinement */
-.appzone-single-container {
-  max-width: 1180px;
+
+/* ==========================================================
+   APPZONE — Modern single application page
+   Scoped to the single software page; keeps theme functionality.
+   ========================================================== */
+.appzone-single-container{max-width:1240px;padding-left:22px;padding-right:22px}
+.appzone-single-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.appzone-single-layout.has-sidebar{grid-template-columns:minmax(0,1fr) 290px}
+.appzone-single-main,.appzone-app-page,.appzone-single-main .software-container{min-width:0}
+.appzone-app-page{display:flex;flex-direction:column;gap:22px;color:#202938}
+.appzone-app-page>*{min-width:0}
+.appzone-app-page .software-header{
+ position:relative;display:flex;align-items:center;gap:24px;min-height:190px;margin:0;padding:34px;
+ overflow:hidden;border:1px solid #e6eaf2;border-radius:24px;
+ background:radial-gradient(circle at 8% 10%,rgba(116,88,255,.12),transparent 34%),linear-gradient(135deg,#fff 0%,#f8f9ff 100%);
+ box-shadow:0 14px 38px rgba(31,42,68,.07)
 }
-.appzone-single-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
+.appzone-app-page .software-header:after{content:"";position:absolute;left:-55px;bottom:-100px;width:230px;height:230px;border-radius:50%;background:rgba(116,88,255,.055);pointer-events:none}
+.appzone-app-page .software-header .software-logo{position:relative;z-index:1;flex:0 0 112px;width:112px;height:112px;margin:0!important;padding:8px;border:1px solid #e7eaf2;border-radius:25px;background:#fff;box-shadow:0 10px 26px rgba(30,41,59,.1)}
+.appzone-app-page .software-header .software-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:18px}
+.appzone-app-page .software-header .software-details{position:relative;z-index:1;min-width:0}
+.appzone-app-page .software-header .post-title{margin:0 0 9px;color:#172033;font-size:clamp(25px,3vw,36px);font-weight:800;line-height:1.35;letter-spacing:-.5px}
+.appzone-app-page .software-header #crumbs{margin:0 0 12px;color:#929bad;font-size:12px}
+.appzone-app-page .software-header .software-meta{display:flex;flex-wrap:wrap;gap:8px 14px;color:#687386;font-size:13px}
+.appzone-app-page .software-header .ribbon{z-index:2;top:18px;right:18px;left:auto;border-radius:7px;font-size:11px}
+.appzone-download-panel,.appzone-stats,.appzone-section,.appzone-screenshots,.appzone-share{
+ margin:0;background:#fff;border:1px solid #e8ecf3;border-radius:20px;box-shadow:0 8px 28px rgba(31,42,68,.045)
 }
-.appzone-single-layout.has-sidebar {
-  grid-template-columns: minmax(0, 1fr) 300px;
+.appzone-download-panel{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px;background:linear-gradient(115deg,#fff 0%,#fbfaff 100%)}
+.appzone-download-copy{display:flex;flex-direction:column;gap:8px;min-width:0;color:#202b3d}
+.appzone-download-copy strong{font-size:18px;font-weight:750;line-height:1.5}
+.appzone-download-copy span{color:#8993a4;font-size:13px;line-height:1.6}
+.appzone-download-action{display:flex;flex:0 0 245px;flex-direction:column;align-items:stretch;gap:10px;width:245px}
+.appzone-download-action>.dlink,.appzone-bottom-download>.dlink{
+ display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%!important;min-width:0;height:auto!important;min-height:52px;margin:0!important;padding:0 18px!important;
+ border:0;border-radius:12px;background:linear-gradient(135deg,#6b55e8,#5140c9);color:#fff!important;
+ box-shadow:0 8px 18px rgba(91,72,211,.22);font-size:15px;font-weight:750;line-height:1.4;text-align:center;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
 }
-.appzone-single-main,
-.appzone-app-page,
-.appzone-single-main .software-container {
-  min-width: 0;
+.appzone-download-action>.dlink:hover,.appzone-bottom-download>.dlink:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 12px 24px rgba(91,72,211,.28)}
+.appzone-download-action .dlink .dtext,.appzone-bottom-download .dlink .dtext{padding:12px 8px;line-height:1.4}
+.appzone-download-action .dlink .bicon,.appzone-bottom-download .dlink .bicon{display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;border-right:1px solid rgba(255,255,255,.25)}
+.appzone-install-link{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #e4e7f0;border-radius:11px;background:#fff;color:#596579!important;font-size:13px;font-weight:700;transition:.2s ease}
+.appzone-install-link:hover{border-color:#c9c1ff;background:#f7f5ff;color:#5946d2!important}
+.appzone-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 12px}
+.appzone-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 14px;text-align:center}
+.appzone-stat+.appzone-stat{border-right:1px solid #edf0f5}
+.appzone-stat strong{color:#202a3b;font-size:clamp(17px,2vw,22px);font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.appzone-stat span{color:#929bad;font-size:12px;font-weight:600}
+.appzone-screenshots{padding:22px 24px 18px;overflow:hidden}
+.appzone-screenshots .sharing{margin:0;border:0}
+.appzone-screenshots .sharing>.title{margin:0 0 17px;padding:0 0 14px;border-bottom:1px solid #edf0f5;color:#202b3d;font-size:18px;font-weight:800}
+.appzone-screenshots .screenshots{position:relative;height:310px;margin:0;padding:8px 0 18px;border:0;background:transparent}
+.appzone-screenshots .screenshots ul{display:flex;align-items:center;gap:14px;height:100%;margin:0;padding:0;list-style:none}
+.appzone-screenshots .screenshots .screenshot{display:flex;align-items:center;justify-content:center;flex:0 0 auto;height:275px;margin:0;padding:7px;border:1px solid #e8ebf2;border-radius:17px;background:#f8f9fc;overflow:hidden;box-shadow:0 4px 12px rgba(31,42,68,.06)}
+.appzone-screenshots .screenshots img{display:block;width:auto;max-width:190px;height:258px;object-fit:contain;border-radius:11px}
+.appzone-screenshots .scroll-control{z-index:3;top:42%;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #e7eaf1;border-radius:50%;background:#fff;box-shadow:0 5px 15px rgba(31,42,68,.12)}
+.appzone-screenshots .scroll-control span{font-size:16px;color:#3d4960}
+.appzone-section{padding:26px 28px}
+.appzone-section-title{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding:0 0 15px;border-bottom:1px solid #edf0f5;color:#202b3d;font-size:19px;font-weight:800;line-height:1.5}
+.appzone-section-title:before{content:"";display:block;flex:0 0 4px;width:4px;height:22px;border-radius:4px;background:linear-gradient(180deg,#806cf3,#5140c9)}
+.appzone-description .soft-content,.appzone-description .entry{color:#566174;font-size:15px;line-height:2.05}
+.appzone-description .entry p{margin:0 0 14px}
+.appzone-file-info .software-infos{margin:0;border:0}
+.appzone-file-info .software-infos>.title{margin:0 0 17px;color:#202b3d;font-size:18px;font-weight:800}
+.appzone-file-info .software-infos .cols ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.appzone-file-info .software-infos .spec{width:auto!important;min-width:0;margin:0;padding:0!important}
+.appzone-file-info .software-infos .spec-wrapper{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:11px 14px;border:1px solid #edf0f5;border-radius:11px;background:#fafbfe}
+.appzone-file-info .software-infos .col-label{display:flex;align-items:center;gap:8px;color:#8993a4;font-size:12px}
+.appzone-file-info .software-infos .col-val{color:#344054;font-size:13px;font-weight:700;text-align:left}
+.appzone-installation ol{margin:0;padding:0 22px 0 0;list-style:decimal;color:#596579;font-size:14px;line-height:2}
+.appzone-installation ol li{margin:0 0 8px;padding-right:4px;list-style:decimal}
+.appzone-rating-panel .total-score{color:#475467}
+.appzone-bottom-download{text-align:center;background:linear-gradient(135deg,#fbfaff,#fff)}
+.appzone-bottom-download>.dlink{max-width:460px;margin:0 auto!important}
+.appzone-share{padding:22px 26px}
+.appzone-share .title{margin:0 0 15px;color:#202b3d;font-size:17px;font-weight:800}
+.appzone-single-layout .appzone-single-sidebar{min-width:0}
+.appzone-related-apps{margin-top:28px}
+.appzone-app-page #comments,.appzone-app-page .comments-area{margin-top:4px;padding:26px 28px;border:1px solid #e8ecf3;border-radius:20px;background:#fff;box-shadow:0 8px 28px rgba(31,42,68,.045)}
+.appzone-app-page #comment{min-height:170px;border:1px solid #e4e8f0;border-radius:12px;background:#fafbfe}
+.appzone-app-page #submit{border:0;border-radius:10px;background:#5d49d6;color:#fff;padding:12px 24px;font-weight:700}
+.appzone-app-page a{transition:color .2s ease}
+@media(max-width:1000px){.appzone-single-layout.has-sidebar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .appzone-single-container{padding-left:13px;padding-right:13px}
+ .appzone-app-page{gap:15px}
+ .appzone-app-page .software-header{min-height:0;gap:15px;padding:22px 17px;border-radius:18px}
+ .appzone-app-page .software-header .software-logo{flex-basis:76px;width:76px;height:76px;padding:5px;border-radius:18px}
+ .appzone-app-page .software-header .software-logo img{border-radius:13px}
+ .appzone-app-page .software-header .post-title{font-size:23px}
+ .appzone-app-page .software-header .software-meta{gap:6px 9px;font-size:11px}
+ .appzone-download-panel{flex-direction:column;align-items:stretch;gap:16px;padding:19px}
+ .appzone-download-action{flex:1 1 auto;width:100%}
+ .appzone-download-copy strong{font-size:16px}
+ .appzone-stats{padding:10px 3px}
+ .appzone-stat{padding:8px 5px}
+ .appzone-stat strong{font-size:16px}
+ .appzone-stat span{font-size:10px}
+ .appzone-screenshots{padding:17px 13px 12px}
+ .appzone-screenshots .screenshots{height:255px}
+ .appzone-screenshots .screenshots .screenshot{height:225px}
+ .appzone-screenshots .screenshots img{height:209px;max-width:150px}
+ .appzone-section{padding:20px 17px;border-radius:16px}
+ .appzone-section-title{font-size:17px;margin-bottom:15px}
+ .appzone-description .entry{font-size:14px}
+ .appzone-file-info .software-infos .cols ul{grid-template-columns:1fr}
+ .appzone-share{padding:19px 17px}
+ .appzone-app-page #comments,.appzone-app-page .comments-area{padding:19px 16px}
 }
-.appzone-app-page {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.appzone-app-page > * {
-  min-width: 0;
-}
-.appzone-app-page .software-header {
-  margin: 0;
-  padding: 26px;
-  border: 1px solid #e8edf4;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 5px 22px rgba(28, 43, 68, .045);
-}
-.appzone-app-page .software-header .post-title {
-  font-size: clamp(23px, 2.2vw, 30px);
-  line-height: 1.45;
-  font-weight: 700;
-  color: #182230;
-}
-.appzone-download-panel,
-.appzone-stats,
-.appzone-section,
-.appzone-screenshots {
-  background: #fff;
-  border: 1px solid #e8edf4;
-  border-radius: 16px;
-  box-shadow: 0 5px 22px rgba(28, 43, 68, .04);
-}
-.appzone-download-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  padding: 18px 22px;
-}
-.appzone-download-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-  color: #1d2939;
-}
-.appzone-download-copy strong {
-  font-size: 16px;
-  line-height: 1.5;
-}
-.appzone-download-copy span {
-  color: #7b8794;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.appzone-download-action {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 9px;
-  width: min(100%, 230px);
-}
-.appzone-download-action > .dlink,
-.appzone-bottom-download > .dlink {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  height: auto;
-  margin: 0;
-  border-radius: 10px;
-  line-height: 1.35;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4px 10px rgba(190, 65, 37, .12);
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-}
-.appzone-download-action > .dlink:hover,
-.appzone-bottom-download > .dlink:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow: 0 7px 16px rgba(190, 65, 37, .18);
-}
-.appzone-download-action .dlink .dtext,
-.appzone-bottom-download .dlink .dtext {
-  padding: 10px 14px;
-  line-height: 1.4;
-}
-.appzone-install-link {
-  display: flex;
-  min-height: 42px;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 14px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  color: #344054;
-  background: #f8fafc;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background .2s ease, border-color .2s ease;
-}
-.appzone-install-link:hover {
-  background: #eef4ff;
-  border-color: #c9d8f5;
-  color: #175cd3;
-}
-.appzone-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 16px 8px;
-}
-.appzone-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 0;
-  padding: 8px 12px;
-  text-align: center;
-}
-.appzone-stat + .appzone-stat {
-  border-right: 1px solid #edf1f6;
-}
-.appzone-stat strong {
-  color: #182230;
-  font-size: 19px;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-.appzone-stat span {
-  color: #8490a0;
-  font-size: 12px;
-}
-.appzone-screenshots {
-  padding: 18px;
-  overflow: hidden;
-}
-.appzone-screenshots .screenshots {
-  height: 300px;
-  border: 0;
-  padding: 8px 0 14px;
-}
-.appzone-screenshots .screenshots .screenshot {
-  height: 270px;
-  margin-left: 10px;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.appzone-screenshots .screenshots img {
-  height: 270px;
-  width: auto;
-  max-width: 190px;
-  object-fit: contain;
-  border-radius: 12px;
-}
-.appzone-section {
-  padding: 22px 24px;
-  margin: 0;
-}
-.appzone-section-title {
-  margin: 0 0 17px;
-  padding: 0 0 13px;
-  border-bottom: 1px solid #edf1f6;
-  color: #1d2939;
-  font-size: 18px;
-  line-height: 1.5;
-  font-weight: 700;
-}
-.appzone-description .soft-content,
-.appzone-description .entry {
-  color: #475467;
-  font-size: 14px;
-  line-height: 2;
-}
-.appzone-description .entry p {
-  margin: 0 0 12px;
-}
-.appzone-installation ol {
-  padding-right: 22px;
-  list-style: decimal;
-  color: #475467;
-  line-height: 2;
-}
-.appzone-installation ol li {
-  list-style: decimal;
-  margin: 0 0 7px;
-}
-.appzone-rating-panel .total-score {
-  color: #475467;
-}
-.appzone-bottom-download {
-  text-align: center;
-}
-.appzone-bottom-download > .dlink {
-  max-width: 420px;
-  margin: 0 auto;
-}
-.appzone-share {
-  padding: 18px 22px;
-  border: 1px solid #e8edf4;
-  border-radius: 16px;
-  background: #fff;
-}
-.appzone-single-layout .appzone-single-sidebar {
-  min-width: 0;
-}
-@media (max-width: 900px) {
-  .appzone-single-layout.has-sidebar {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .appzone-app-page {
-    gap: 13px;
-  }
-  .appzone-app-page .software-header {
-    padding: 20px 16px;
-    border-radius: 14px;
-  }
-  .appzone-download-panel {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 16px;
-    gap: 14px;
-  }
-  .appzone-download-action {
-    width: 100%;
-  }
-  .appzone-stats {
-    padding: 10px 2px;
-  }
-  .appzone-stat {
-    padding: 7px 5px;
-  }
-  .appzone-stat strong {
-    font-size: 15px;
-  }
-  .appzone-stat span {
-    font-size: 11px;
-  }
-  .appzone-section {
-    padding: 18px 16px;
-    border-radius: 14px;
-  }
-  .appzone-section-title {
-    font-size: 16px;
-  }
-  .appzone-screenshots {
-    padding: 12px;
-  }
-  .appzone-screenshots .screenshots {
-    height: 250px;
-  }
-  .appzone-screenshots .screenshots .screenshot,
-  .appzone-screenshots .screenshots img {
-    height: 220px;
-  }
-}
+@media(prefers-reduced-motion:reduce){.appzone-app-page *{transition:none!important}}
